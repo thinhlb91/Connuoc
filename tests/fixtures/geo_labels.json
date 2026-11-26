@@ -1,0 +1,919 @@
+{
+"note": "100 tin ô nhiễm mới nhất (lấy 25/11/2026), gắn nhãn TAY theo tiêu đề: water = nêu tên vùng nước cụ thể; area = chỉ nêu xã/phường/bãi biển; none = tin chung (chính sách, chỉ tỉnh, hồ không tên). Dùng đo định vị M2 (tools/geo_eval.js, test g1). multi = tin chính sách nhắc nhiều vùng nước (không tính vào chỉ số). from_body = tên nơi chỉ có trong thân bài (job tin đã trích).",
+"items": [
+{
+"id": "chihon125tidongcaitaokenhchintevandenkitbocmuihoi",
+"title": "Chi hơn 125 tỉ đồng cải tạo, kênh Chín Tế vẫn đen kịt, bốc mùi hôi",
+"province": "Vĩnh Long",
+"had_coords": false,
+"label": "water",
+"type": "kenh",
+"name": "Chín Tế",
+"prov_true": "Vĩnh Long",
+"place_text": "kênh Chín Tế"
+},
+{
+"id": "nguoinuoicalongbetrensonggianhlolangvicachetbatthuong",
+"title": "Người nuôi cá lồng bè trên sông Gianh lo lắng vì cá chết bất thường",
+"province": null,
+"had_coords": false,
+"label": "water",
+"type": "song",
+"name": "Gianh",
+"prov_true": "Quảng Trị",
+"place_text": "sông Gianh"
+},
+{
+"id": "canuoi4namchettrangbenguoiphunumatluontienchuabenhchochong",
+"title": "Cá nuôi 4 năm chết trắng bè, người phụ nữ mất luôn tiền chữa bệnh cho chồng",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "nuocdenngogravemdoravinhnhaphudentudacircu",
+"title": "Nước đen ngòm đổ ra vịnh Nha Phu đến từ đâu?",
+"province": "Khánh Hòa",
+"had_coords": true,
+"label": "water",
+"type": "vinh",
+"name": "Nha Phu",
+"prov_true": "Khánh Hòa",
+"place_text": "vịnh Nha Phu"
+},
+{
+"id": "tphcmdaynhanhcaitaohangloatkenhrachonhiem",
+"title": "TPHCM đẩy nhanh cải tạo hàng loạt kênh rạch ô nhiễm",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "tomhumchethangloattrenvinhxuandainguoinuoibanthaogiaconmotnua",
+"title": "Tôm hùm chết hàng loạt trên vịnh Xuân Đài, người nuôi bán tháo giá còn một nửa",
+"province": "Đắk Lắk",
+"had_coords": true,
+"label": "water",
+"type": "vinh",
+"name": "Xuân Đài",
+"prov_true": "Đắk Lắk",
+"place_text": "vịnh Xuân Đài"
+},
+{
+"id": "lolangtancuongcachetnoitrangsongcong",
+"title": "Lo lắng Tân Cương: Cá chết nổi trắng sông Công",
+"province": null,
+"had_coords": false,
+"label": "water",
+"type": "song",
+"name": "Công",
+"prov_true": "Thái Nguyên",
+"place_text": null
+},
+{
+"id": "tphochiminhquyetlietcaitaohangloatkenhrachonhiem",
+"title": "TP Hồ Chí Minh quyết liệt cải tạo hàng loạt kênh rạch ô nhiễm",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "chutichhdndtphcmdenghigiamsatnghiemviecxulyonhiemkenhrach",
+"title": "Chủ tịch HĐND TP.HCM đề nghị giám sát nghiêm việc xử lý ô nhiễm kênh rạch",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "kiemsoatnguonthaigiamapluconhiemchosongsaigon",
+"title": "Kiểm soát nguồn thải, giảm áp lực ô nhiễm cho sông Sài Gòn",
+"province": "TP.HCM",
+"had_coords": true,
+"label": "water",
+"type": "song",
+"name": "Sài Gòn",
+"prov_true": "TP.HCM",
+"place_text": "sông Sài Gòn"
+},
+{
+"id": "78nguonxathaichuaquaxulyrasongcaubay",
+"title": "78 nguồn xả thải chưa qua xử lý ra sông Cầu Bây",
+"province": "Hà Nội",
+"had_coords": false,
+"label": "water",
+"type": "song",
+"name": "Cầu Bây",
+"prov_true": "Hà Nội",
+"place_text": "sông Cầu Bây"
+},
+{
+"id": "vinhlongonhiemnangkenhchintegayanhhuongcuocsongnguoidan",
+"title": "Vĩnh Long: Ô nhiễm nặng kênh Chín Tế gây ảnh hưởng cuộc sống người dân",
+"province": "Vĩnh Long",
+"had_coords": false,
+"label": "water",
+"type": "kenh",
+"name": "Chín Tế",
+"prov_true": "Vĩnh Long",
+"place_text": "kênh Chín Tế"
+},
+{
+"id": "rachonhiemotrungtamtphcmsethaydoithenao",
+"title": "Rạch ô nhiễm ở trung tâm TP HCM sẽ thay đổi thế nào?",
+"province": "TP.HCM",
+"had_coords": true,
+"label": "water",
+"place_text": "rạch Văn Thánh",
+"type": "rach",
+"name": "Văn Thánh",
+"prov_true": "TP.HCM",
+"from_body": true
+},
+{
+"id": "giaiphaptongthedehoisinh3luuvucsongonhiemomienbac",
+"title": "Giải pháp tổng thể để hồi sinh 3 lưu vực sông ô nhiễm ở miền Bắc",
+"province": null,
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "canuoilongbeovinhvungrochethangloatsaumualon",
+"title": "Cá nuôi lồng bè ở vịnh Vũng Rô chết hàng loạt sau mưa lớn",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "water",
+"type": "vinh",
+"name": "Vũng Rô",
+"prov_true": "Đắk Lắk",
+"place_text": "vịnh Vũng Rô"
+},
+{
+"id": "conganphuongtrianhotronguoidankhacphuchauquacachethangloattrenhotrian",
+"title": "Công an phường Trị An hỗ trợ người dân khắc phục hậu quả cá chết hàng loạt trên hồ Trị An",
+"province": "Đồng Nai",
+"had_coords": true,
+"label": "water",
+"type": "ho",
+"name": "Trị An",
+"prov_true": "Đồng Nai",
+"place_text": "hồ Trị An"
+},
+{
+"id": "phathiencachetlalietobaibiennguoidansungsotruocthubisongdanhdatvaobo",
+"title": "Phát hiện cá chết la liệt ở bãi biển, người dân sững sờ trước thứ bị sóng đánh dạt vào bờ",
+"province": null,
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "chihon8500tydongtphcmmuongiaiquyetconrachdangonhiemtramtrong",
+"title": "Chi hơn 8.500 tỷ đồng, TP.HCM muốn giải quyết con rạch đang ô nhiễm trầm trọng",
+"province": "TP.HCM",
+"had_coords": true,
+"label": "water",
+"place_text": "rạch Văn Thánh",
+"type": "rach",
+"name": "Văn Thánh",
+"prov_true": "TP.HCM",
+"from_body": true
+},
+{
+"id": "tinvuichonguoidantphcmtuyenrachonhiemsapduoclotxac",
+"title": "Tin vui cho người dân TP.HCM: Tuyến rạch ô nhiễm sắp được lột xác",
+"province": "TP.HCM",
+"had_coords": true,
+"label": "water",
+"place_text": "rạch Văn Thánh",
+"type": "rach",
+"name": "Văn Thánh",
+"prov_true": "TP.HCM",
+"from_body": true
+},
+{
+"id": "muonhoisinhkenhrachphaichanonhiemtunguon",
+"title": "Muốn hồi sinh kênh rạch, phải chặn ô nhiễm từ nguồn",
+"province": null,
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "lamsonglaicacdongsongonhiemkhongthechixulyphanngon",
+"title": "Làm “sống lại” các dòng sông ô nhiễm: Không thể chỉ xử lý phần ngọn",
+"province": "Hà Nội",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "tphcmdautuhon15000tydongbien3tuyenkenhonhiemthanhkhonggiandothimoi",
+"title": "TP.HCM đầu tư hơn 15.000 tỷ đồng biến 3 tuyến kênh ô nhiễm thành không gian đô thị mới",
+"province": "TP.HCM",
+"had_coords": true,
+"label": "multi",
+"place_text": "rạch Bà Tàng"
+},
+{
+"id": "thanhphohochiminhnolucgiamonhiemgiamngaptaicackhudancu",
+"title": "Thành phố Hồ Chí Minh: Nỗ lực giảm ô nhiễm, giảm ngập tại các khu dân cư",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachettranghoocongvien",
+"title": "Cá chết trắng hồ ở công viên",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "tphcmdukienchihon15200tydongcaitaocactuyenkenhrachonhiemnangcaochatluongdothi",
+"title": "TP.HCM dự kiến chi hơn 15.200 tỷ đồng cải tạo các tuyến kênh, rạch ô nhiễm nâng cao chất lượng đô thị",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachetnoitranghodieuhoacongvienkybahungyen",
+"title": "Cá chết nổi trắng hồ điều hòa công viên Kỳ Bá, Hưng Yên",
+"province": "Hưng Yên",
+"had_coords": false,
+"label": "water",
+"type": "ho",
+"name": "công viên Kỳ Bá",
+"prov_true": "Hưng Yên",
+"place_text": null
+},
+{
+"id": "khacphuctinhtrangcachettaihodieuhoacongvienkyba",
+"title": "Khắc phục tình trạng cá chết tại hồ điều hòa Công viên Kỳ Bá",
+"province": "Hưng Yên",
+"had_coords": false,
+"label": "water",
+"type": "ho",
+"name": "công viên Kỳ Bá",
+"prov_true": "Hưng Yên",
+"place_text": null
+},
+{
+"id": "cachethangloatohodieuhoacongvienkyba",
+"title": "Cá chết hàng loạt ở hồ điều hòa công viên Kỳ Bá",
+"province": null,
+"had_coords": false,
+"label": "water",
+"type": "ho",
+"name": "công viên Kỳ Bá",
+"prov_true": "Hưng Yên",
+"place_text": null
+},
+{
+"id": "tphcmdukienchihon15000tydongcaitaokenhrachonhiem",
+"title": "TP.HCM dự kiến chi hơn 15.000 tỷ đồng cải tạo kênh rạch ô nhiễm",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "tphcmdukienchihon15000tydongcaitaoloatkenhrachonhiem",
+"title": "TPHCM dự kiến chi hơn 15.000 tỷ đồng cải tạo loạt kênh, rạch ô nhiễm",
+"province": "TP.HCM",
+"had_coords": true,
+"label": "multi",
+"place_text": "rạch Bàu Trâu"
+},
+{
+"id": "conrachnuocdenbocmuihoinhieunamtruocduancaitaogan9300tydong",
+"title": "Con rạch nước đen, bốc mùi hôi nhiều năm trước dự án cải tạo gần 9.300 tỷ đồng",
+"province": "TP.HCM",
+"had_coords": true,
+"label": "water",
+"place_text": "rạch Bà Lớn",
+"type": "rach",
+"name": "Bà Lớn",
+"prov_true": "TP.HCM",
+"from_body": true
+},
+{
+"id": "rachcaucutonhiemtacnghennhieunamsapduocdautu2300tydongcaitao",
+"title": "Rạch Cầu Cụt ô nhiễm, tắc nghẽn nhiều năm sắp được đầu tư 2.300 tỷ đồng cải tạo",
+"province": "TP.HCM",
+"had_coords": true,
+"label": "water",
+"type": "rach",
+"name": "Cầu Cụt",
+"prov_true": "TP.HCM",
+"place_text": "rạch Cầu Cụt"
+},
+{
+"id": "hoisinhnhungdongsongonhiemohanoi",
+"title": "Hồi sinh những dòng sông ô nhiễm ở Hà Nội",
+"province": "Hà Nội",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "dieutracachettranghogancumcongnghiepco4congtydaunoixathaitraiphep",
+"title": "Điều tra cá chết trắng hồ gần cụm công nghiệp có 4 công ty đấu nối xả thải trái phép",
+"province": "Tây Ninh",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachetohoeatrumlodauhieuxathaitraiphep",
+"title": "Cá chết ở hồ Ea Trum: Lộ dấu hiệu xả thải trái phép",
+"province": null,
+"had_coords": false,
+"label": "water",
+"type": "ho",
+"name": "Ea Trum",
+"prov_true": "Đắk Lắk",
+"place_text": "hồ Ea Trum"
+},
+{
+"id": "muoncuusonghoonhiemphaibatdautunuocthaimoinha",
+"title": "Muốn cứu sông hồ ô nhiễm, phải bắt đầu từ nước thải mỗi nhà",
+"province": "Hà Nội",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "ocbuoudenchethangloatduoiaonghivantutuichatlongchuathuoctrusau",
+"title": "Ốc bươu đen chết hàng loạt dưới ao, nghi vấn từ túi chất lỏng chứa thuốc trừ sâu",
+"province": "Nghệ An",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cuocsongcuanguoidanthudobennhungdongsongonhiem",
+"title": "Cuộc sống của người dân Thủ đô bên những dòng sông ô nhiễm",
+"province": null,
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "vucachettaivenbienquangtriloaitrunguyennhanonhiemnguonnuoc",
+"title": "Vụ cá chết tại ven biển Quảng Trị: Loại trừ nguyên nhân ô nhiễm nguồn nước",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "khanhhoadong5cuaxadocbaitamphiabacnhatrangchongonhiembien",
+"title": "Khánh Hòa đóng 5 cửa xả dọc bãi tắm phía bắc Nha Trang, chống ô nhiễm biển",
+"province": "Khánh Hòa",
+"had_coords": false,
+"label": "area",
+"name": "Nha Trang",
+"prov_true": "Khánh Hòa",
+"place_text": null
+},
+{
+"id": "quangtricabienchetkhongphaidoonhiemmoitruongnuoc",
+"title": "Quảng Trị: Cá biển chết không phải do ô nhiễm môi trường nước",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachimvayvangchethangloatovinhvanphong",
+"title": "Cá chim vây vàng chết hàng loạt ở vịnh Vân Phong",
+"province": "Khánh Hòa",
+"had_coords": true,
+"label": "water",
+"type": "vinh",
+"name": "Vân Phong",
+"prov_true": "Khánh Hòa",
+"place_text": "vịnh Vân Phong"
+},
+{
+"id": "cachethangloattaihodieuhoaodaklaknhungchuaronguyennhan",
+"title": "Cá chết hàng loạt tại hồ điều hòa ở Đắk Lắk nhưng chưa rõ nguyên nhân",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachetbatthuongvenbienquangtrilapdoankiemtratimnguyennhan",
+"title": "Cá chết bất thường ven biển Quảng Trị: Lập đoàn kiểm tra, tìm nguyên nhân",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cancanhrachonhiemngapracthaiotphcmsapduocdautu2300tidongcaitao",
+"title": "Cận cảnh rạch ô nhiễm, ngập rác thải ở TPHCM sắp được đầu tư 2.300 tỉ đồng cải tạo",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "chuaronguyennhancachetdatvaobobienoquangtri",
+"title": "Chưa rõ nguyên nhân cá chết dạt vào bờ biển ở Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "laymaunuocbientimnguyennhancachetoquangtri",
+"title": "Lấy mẫu nước biển tìm nguyên nhân cá chết ở Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "laymaunuocbientimnguyennhancachethangloatoquangtri",
+"title": "Lấy mẫu nước biển tìm nguyên nhân cá chết hàng loạt ở Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "xacdinhnguyennhancachettroidatvaobobienquangtri",
+"title": "Xác định nguyên nhân cá chết trôi dạt vào bờ biển Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "khantruongtruytimnguyennhancachethangloatvenbienquangtri",
+"title": "Khẩn trương truy tìm nguyên nhân cá chết hàng loạt ven biển Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "camoichetdatvaobobienquangtri",
+"title": "Cá mòi chết dạt vào bờ biển Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "batthuongcachetlalietbocmuihoithoidoc1kmbobienquangtri",
+"title": "Bất thường: Cá chết la liệt, bốc mùi hôi thối dọc 1km bờ biển Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "hatinhlaymaulamronguyennhancachettaivungbienphuongvungangthiencam",
+"title": "Hà Tĩnh lấy mẫu làm rõ nguyên nhân cá chết tại vùng biển phường Vũng Áng, Thiên Cầm",
+"province": "Hà Tĩnh",
+"had_coords": false,
+"label": "area",
+"name": "Vũng Áng",
+"prov_true": "Hà Tĩnh",
+"place_text": null
+},
+{
+"id": "cachethangloattroidathon1kmbobienoquangtri",
+"title": "Cá chết hàng loạt trôi dạt hơn 1km bờ biển ở Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "khoang40kgcamoichetdatvaobobienquangtringhidodau",
+"title": "Khoảng 40kg cá mòi chết dạt vào bờ biển Quảng Trị, nghi do đâu?",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "ngay110ubndxadongtrachtinhquangtrichobietdiaphuongdangkiemtraxacminhnguyennhanca",
+"title": "Ngày 1.10, UBND xã Đông Trạch, tỉnh Quảng Trị cho biết, địa phương đang kiểm tra, xác minh nguyên nhân cá chết hàng loạt trôi dạt vào bờ biển thôn Tân Lý, kéo dài khoảng 1km.",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "area",
+"name": "Đông Trạch",
+"prov_true": "Quảng Trị",
+"place_text": null
+},
+{
+"id": "cachethangloattroidatvaobobienxadongtrach",
+"title": "Cá chết hàng loạt trôi dạt vào bờ biển xã Đông Trạch",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "area",
+"name": "Đông Trạch",
+"prov_true": "Quảng Trị",
+"place_text": null
+},
+{
+"id": "cachettroidatvaobobienhaixaoquangtri",
+"title": "Cá chết trôi dạt vào bờ biển hai xã ở Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachethangloattraidaihon1kmbobienoquangtri",
+"title": "Cá chết hàng loạt trải dài hơn 1km bờ biển ở Quảng Trị",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "hanoicachetbocmuihoithoiohocongviennghiado",
+"title": "Hà Nội: Cá chết, bốc mùi hôi thối ở hồ công viên Nghĩa Đô",
+"province": "Hà Nội",
+"had_coords": true,
+"label": "water",
+"type": "ho",
+"name": "công viên Nghĩa Đô",
+"prov_true": "Hà Nội",
+"place_text": "hồ công viên Nghĩa Đô"
+},
+{
+"id": "cachetnoitranghocongviennghiadohanoibocmuitanhhoinongnac",
+"title": "Cá chết nổi trắng hồ Công viên Nghĩa Đô, Hà Nội bốc mùi tanh hôi nồng nặc",
+"province": "Hà Nội",
+"had_coords": true,
+"label": "water",
+"type": "ho",
+"name": "công viên Nghĩa Đô",
+"prov_true": "Hà Nội",
+"place_text": "hồ công viên Nghĩa Đô"
+},
+{
+"id": "cachethangloatohocongviennghiado",
+"title": "Cá chết hàng loạt ở hồ công viên Nghĩa Đô",
+"province": "Hà Nội",
+"had_coords": true,
+"label": "water",
+"type": "ho",
+"name": "công viên Nghĩa Đô",
+"prov_true": "Hà Nội",
+"place_text": "hồ công viên Nghĩa Đô"
+},
+{
+"id": "hocongviennghiadocachetbocmuicasongngoingopkendacmatnuoc",
+"title": "Hồ Công viên Nghĩa Đô: Cá chết bốc mùi, cá sống ngoi ngóp ken đặc mặt nước",
+"province": "Hà Nội",
+"had_coords": true,
+"label": "water",
+"type": "ho",
+"name": "công viên Nghĩa Đô",
+"prov_true": "Hà Nội",
+"place_text": "hồ công viên Nghĩa Đô"
+},
+{
+"id": "daklakkhuyencaokhongsudungcachethangloattaihodieuhoahoson",
+"title": "Đắk Lắk: Khuyến cáo không sử dụng cá chết hàng loạt tại hồ điều hòa Hồ Sơn",
+"province": "Đắk Lắk",
+"had_coords": true,
+"label": "water",
+"type": "ho",
+"name": "Hồ Sơn",
+"prov_true": "Đắk Lắk",
+"place_text": "hồ Sơn"
+},
+{
+"id": "nuocthaihangcahanggadentiemruaxeamanhonhiemtucongrasong",
+"title": "Nước thải hàng cá, hàng gà đến tiệm rửa xe - ám ảnh ô nhiễm từ cống ra sông",
+"province": "Hà Nội",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "dunghoatdongcosotaichenhuaxathaionhiemrasongohungyen",
+"title": "Dừng hoạt động cơ sở tái chế nhựa xả thải ô nhiễm ra sông ở Hưng Yên",
+"province": "Hưng Yên",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "datimranguyennhancachethangloattrensongtrakhucoquangngai",
+"title": "Đã tìm ra nguyên nhân cá chết hàng loạt trên sông Trà Khúc ở Quảng Ngãi",
+"province": "Quảng Ngãi",
+"had_coords": false,
+"label": "water",
+"type": "song",
+"name": "Trà Khúc",
+"prov_true": "Quảng Ngãi",
+"place_text": "sông Trà Khúc"
+},
+{
+"id": "mucnuocsonglonnhatquangngaihathapkhiencachethangloat",
+"title": "Mực nước sông lớn nhất Quảng Ngãi hạ thấp khiến cá chết hàng loạt",
+"province": "Quảng Ngãi",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "catieptucchetohogancumcongnghiepodaklak",
+"title": "Cá tiếp tục chết ở hồ gần cụm công nghiệp ở Đắk Lắk",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "nhungdongsongchetgiualonghanoinuocdendaccongxathaibuavay",
+"title": "Những dòng sông “chết” giữa lòng Hà Nội: Nước đen đặc, cống xả thải bủa vây",
+"province": "Hà Nội",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "ngheannuockenhhaothanhcovinhonhiemnang",
+"title": "Nghệ An: Nước kênh hào Thành cổ Vinh ô nhiễm nặng",
+"province": "Nghệ An",
+"had_coords": false,
+"label": "water",
+"type": "kenh",
+"name": "hào Thành cổ Vinh",
+"prov_true": "Nghệ An",
+"place_text": null
+},
+{
+"id": "cachethangloattrensongtrakhucchutichubndtinhyeucaukiemtra",
+"title": "Cá chết hàng loạt trên sông Trà Khúc: Chủ tịch UBND tỉnh yêu cầu kiểm tra",
+"province": "Quảng Ngãi",
+"had_coords": false,
+"label": "water",
+"type": "song",
+"name": "Trà Khúc",
+"prov_true": "Quảng Ngãi",
+"place_text": "sông Trà Khúc"
+},
+{
+"id": "quangtrilamronguyennhancachethangloattrensongsalung",
+"title": "Quảng Trị: Làm rõ nguyên nhân cá chết hàng loạt trên sông Sa Lung",
+"province": "Quảng Trị",
+"had_coords": false,
+"label": "water",
+"type": "song",
+"name": "Sa Lung",
+"prov_true": "Quảng Trị",
+"place_text": "sông Sa Lung"
+},
+{
+"id": "xacminhnguyennhancachethangloattaihothuyloiodaklak",
+"title": "Xác minh nguyên nhân cá chết hàng loạt tại hồ thủy lợi ở Đắk Lắk",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachettranghothuyloinguoidanlongainguonnuoc",
+"title": "Cá chết trắng hồ thủy lợi, người dân lo ngại nguồn nước",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachetbatthuongtaihouoctinhlendenhangtan",
+"title": "Cá chết bất thường tại hồ, ước tính lên đến hàng tấn",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "hangtancachetsaukhimucnuocsongmabatngogiamsau",
+"title": "Hàng tấn cá chết sau khi mực nước sông Mã bất ngờ giảm sâu",
+"province": "Thanh Hóa",
+"had_coords": false,
+"label": "water",
+"type": "song",
+"name": "Mã",
+"prov_true": "Thanh Hóa",
+"place_text": "sông Mã"
+},
+{
+"id": "cachettranghogancumcongnghiepodaklak",
+"title": "Cá chết trắng hồ gần cụm công nghiệp ở Đắk Lắk",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachettrangbocmuinongnactronghothuyloiodaklak",
+"title": "Cá chết trắng, bốc mùi nồng nặc trong hồ thủy lợi ở Đắk Lắk",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "lamronguyennhanhamucnuocsongdotngotkhiengan10tancanuoichet",
+"title": "Làm rõ nguyên nhân hạ mực nước sông đột ngột khiến gần 10 tấn cá nuôi chết",
+"province": "Thanh Hóa",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "daklakcachethangloatbatthuongtaihoeatrum",
+"title": "Đắk Lắk: Cá chết hàng loạt bất thường tại hồ Ea Trum",
+"province": "Đắk Lắk",
+"had_coords": false,
+"label": "water",
+"type": "ho",
+"name": "Ea Trum",
+"prov_true": "Đắk Lắk",
+"place_text": "hồ Ea Trum"
+},
+{
+"id": "canthosietxulyonhiemsongkenhrach",
+"title": "Cần Thơ siết xử lý ô nhiễm sông, kênh, rạch",
+"province": "Cần Thơ",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "xacminhthongtincachettaihochuanhamaythuydiencamthuy1",
+"title": "Xác minh thông tin cá chết tại hồ chứa Nhà máy Thủy điện Cẩm Thủy 1",
+"province": "Thanh Hóa",
+"had_coords": false,
+"label": "water",
+"type": "ho",
+"name": "Cẩm Thủy",
+"prov_true": "Thanh Hóa",
+"place_text": null
+},
+{
+"id": "phuchoinguonnuocbisuythoaionhiemcacsongbachunghainhuedaynguhuyenkhe",
+"title": "Phục hồi nguồn nước bị suy thoái, ô nhiễm các sông Bắc Hưng Hải, Nhuệ - Đáy, Ngũ Huyện Khê",
+"province": "Hà Nội",
+"had_coords": false,
+"label": "multi",
+"place_text": "sông Bắc Hưng Hải"
+},
+{
+"id": "taptrungthuchiencaitaokhacphucxulyonhiemsongkenhrach",
+"title": "Tập trung thực hiện cải tạo, khắc phục, xử lý ô nhiễm sông, kênh, rạch",
+"province": "Cần Thơ",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "chinhthucthongxemottuyenduongcuasieuduan17200tythayaodongkenhonhiemnhattphcm",
+"title": "Chính thức thông xe một tuyến đường của siêu dự án 17.200 tỷ 'thay áo' dòng kênh ô nhiễm nhất TP. HCM",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachetdaydacvenhodieuhoaohatinh",
+"title": "Cá chết dày đặc ven hồ điều hòa ở Hà Tĩnh",
+"province": "Hà Tĩnh",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachethangloatdattrangmephodieuhoaohatinh",
+"title": "Cá chết hàng loạt, dạt trắng mép hồ điều hòa ở Hà Tĩnh",
+"province": "Hà Tĩnh",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "batthuonghientuongcachethangloatohobongson",
+"title": "Bất thường hiện tượng cá chết hàng loạt ở hồ Bồng Sơn",
+"province": "Hà Tĩnh",
+"had_coords": false,
+"label": "water",
+"type": "ho",
+"name": "Bồng Sơn",
+"prov_true": "Hà Tĩnh",
+"place_text": "hồ Bồng Sơn"
+},
+{
+"id": "cachetnoidaihangchucmettaihodieuhoa",
+"title": "Cá chết nổi dài hàng chục mét tại hồ điều hòa",
+"province": "Đồng Nai",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "tuvungsinhlayvenrachonhiemnhattphcmthanhtuyenduongmoi",
+"title": "Từ vùng sình lầy ven rạch ô nhiễm nhất TPHCM thành tuyến đường mới",
+"province": "TP.HCM",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachetnoilenhbenhtronghodieuhoaocongvientrungtamhatinh",
+"title": "Cá chết nổi lềnh bềnh trong hồ điều hòa ở công viên trung tâm Hà Tĩnh",
+"province": "Hà Tĩnh",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "ngheantinhphuonganngamhoakenhbacsaunhieunamonhiem",
+"title": "Nghệ An tính phương án ngầm hóa Kênh Bắc sau nhiều năm ô nhiễm",
+"province": "Nghệ An",
+"had_coords": false,
+"label": "water",
+"type": "kenh",
+"name": "Bắc",
+"prov_true": "Nghệ An",
+"place_text": "kênh Bắc"
+},
+{
+"id": "hangchuctancatamchettranghosaumualuolangsonthiethaitienty",
+"title": "Hàng chục tấn cá tầm chết trắng hồ sau mưa lũ ở Lạng Sơn, thiệt hại tiền tỷ",
+"province": "Lạng Sơn",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "catamchetphukinmathonguoidanlangsonmattrangtienti",
+"title": "Cá tầm chết phủ kín mặt hồ, người dân Lạng Sơn mất trắng tiền tỉ",
+"province": "Lạng Sơn",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachethangloatbocmuitainhieuhodieuhoaohaiphong",
+"title": "Cá chết hàng loạt, bốc mùi tại nhiều hồ điều hòa ở Hải Phòng",
+"province": "Hải Phòng",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "cachethangloattaicachodieuhoahaiphongkhantruongkhacphuc",
+"title": "Cá chết hàng loạt tại các hồ điều hòa, Hải Phòng khẩn trương khắc phục",
+"province": "Hải Phòng",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "dexuatngamhoa34kmkenhonhiemnhatovinh",
+"title": "Đề xuất ngầm hóa 3,4 km kênh ô nhiễm nhất ở Vinh",
+"province": "Nghệ An",
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "songcanhkenhnuocbocmuihoithoinguoidanphaideokhautrangkhingu",
+"title": "Sống cạnh kênh nước bốc mùi hôi thối, người dân phải đeo khẩu trang khi ngủ",
+"province": null,
+"had_coords": false,
+"label": "none",
+"place_text": null
+},
+{
+"id": "dexuatngamhoakenhnuocdenongheandemoduong10lanxe",
+"title": "Đề xuất ngầm hóa kênh nước đen ở Nghệ An để mở đường 10 làn xe",
+"province": "Nghệ An",
+"had_coords": false,
+"label": "none",
+"place_text": null
+}
+]
+}

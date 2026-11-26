@@ -1,0 +1,6 @@
+{
+  "_ghi_chu": "Chép thành config.local.json (KHÔNG commit – đã .gitignore) rồi điền giá trị thật. Hoặc dùng biến môi trường CN_SUPABASE_URL, CN_SUPABASE_KEY, CN_API_URL. Xem server/config.js.",
+  "CN_SUPABASE_URL": "https://<ma-du-an>.supabase.co",
+  "CN_SUPABASE_KEY": "sb_publishable_<khoa-cong-khai-chi-doc>",
+  "CN_API_URL": "https://<may-chu-api>"
+}

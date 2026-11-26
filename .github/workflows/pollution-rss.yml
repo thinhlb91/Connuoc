@@ -1,0 +1,46 @@
+# 2 lần/ngày: tin ô nhiễm nguồn nước (Google News + RSS báo Việt Nam) → CSDL (bảng pollution_news, nhật ký pollution_runs).
+# RSS xuất bản sinh thẳng từ CSDL: hàm pollution_rss.
+name: Tin ô nhiễm nguồn nước
+on:
+  schedule:
+    - cron: '10 23 * * *'   # 06:10 giờ Việt Nam
+    - cron: '10 10 * * *'   # 17:10 giờ Việt Nam
+  workflow_dispatch:
+    inputs:
+      reprocess:
+        description: 'Đọc lại toàn bộ tin (1 = có)'
+        required: false
+        default: ''
+concurrency:
+  group: pollution-rss
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lấy trạng thái mới nhất từ CSDL
+        run: node tools/db_sync.js pull pollution geocache places_vn
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Quét RSS
+        run: node tools/stocking_rss.js
+        env:
+          TOPIC: onhiem
+          REPROCESS: ${{ github.event.inputs.reprocess }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Ghi kết quả vào CSDL
+        run: node tools/db_sync.js push pollution geocache
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

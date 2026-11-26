@@ -1,0 +1,5 @@
+# do XcodeGen sinh ra từ project.yml
+ConNuoc.xcodeproj/
+ConNuoc/Info.plist
+build/
+DerivedData/

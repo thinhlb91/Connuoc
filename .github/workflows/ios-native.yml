@@ -1,0 +1,89 @@
+# App iOS NATIVE (SwiftUI) – thư mục ios-native/. Thay cho bản Capacitor (mobile/ios) khi nộp App Store.
+# CHỈ CHẠY KHI BẤM TAY (repo private: máy Mac tốn gấp 10 lần phút Actions): Actions → "App iOS native" → Run workflow
+# • testflight = 0: build thử cho máy ảo (kiểm tra biên dịch, không cần khoá Apple)
+# • testflight = 1: ký tự động + đẩy lên TestFlight
+#   bằng 4 secret giống workflow "App di động" (APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_KEY_P8, APPLE_TEAM_ID).
+name: App iOS native
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Phiên bản hiển thị (vd 2.0.0)'
+        required: false
+        default: '2.0.0'
+      testflight:
+        description: 'Ký và đẩy lên TestFlight (1 = có)'
+        required: false
+        default: '0'
+permissions:
+  contents: read
+concurrency:
+  group: ios-native-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+  VERSION_NAME: ${{ github.event.inputs.version || '2.0.0' }}
+  VERSION_CODE: ${{ github.run_number }}
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chèn địa chỉ máy chủ / CSDL vào app (GitHub Secrets → chỗ giữ chỗ __CN_…__)
+        run: node server/config.js apply ios-native
+      - name: Chọn Xcode mới nhất (App Store yêu cầu Xcode 26 trở lên)
+        run: |
+          X=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | sort -V | tail -1)
+          [ -z "$X" ] && X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Kiểm tra engine.js đã build
+        run: test -s ios-native/ConNuoc/Resources/engine.js || (echo "::error::Chưa có engine.js – chạy python3 src/build.py rồi commit"; exit 1)
+      - name: Sinh project Xcode (XcodeGen)
+        working-directory: ios-native
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build cho máy ảo (kiểm tra biên dịch)
+        working-directory: ios-native
+        run: |
+          st=0
+          xcodebuild -project ConNuoc.xcodeproj -scheme ConNuoc -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || st=$?
+          grep -E "error:|warning: .*ConNuoc/|BUILD (SUCCEEDED|FAILED)" build.log | sort -u | head -150 || true
+          [ $st -ne 0 ] && tail -40 build.log
+          exit $st
+      - name: Archive + ký + đẩy TestFlight
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.testflight == '1'
+        working-directory: ios-native
+        run: |
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_KEY_P8" ] || [ -z "$TEAM_ID" ]; then
+            echo "::error::Thiếu secret Apple (APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_KEY_P8, APPLE_TEAM_ID)"; exit 1; fi
+          KEY="$RUNNER_TEMP/AuthKey.p8"; printf '%s' "$ASC_KEY_P8" > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project ConNuoc.xcodeproj -scheme ConNuoc -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ConNuoc.xcarchive" "${AUTH[@]}" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic MARKETING_VERSION="$VERSION_NAME" CURRENT_PROJECT_VERSION="$VERSION_CODE" archive
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/ConNuoc.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}"
+          rm -f "$KEY"
+          echo "Đã đẩy bản native $VERSION_NAME ($VERSION_CODE) lên App Store Connect – vào TestFlight để thử."

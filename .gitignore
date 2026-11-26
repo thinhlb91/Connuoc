@@ -1,0 +1,15 @@
+src/node_modules/
+src/index.html
+
+# Dữ liệu nằm trong CSDL Supabase (tools/db_sync.js); job chỉ tạo tệp tạm khi chạy
+/data/
+/tides/
+__pycache__/
+
+# JSON mẫu app Hồ Sơ – tests/h1.test.js sinh lại mỗi lượt (h2 tự gọi h1 khi thiếu)
+tests/fixtures/hoso/
+
+# Cấu hình máy chủ / CSDL thật (repo công khai) – mẫu: config.example.json, xem server/config.js
+config.local.json
+.env
+.env.*

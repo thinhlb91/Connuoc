@@ -1,0 +1,30 @@
+# Dữ liệu tham khảo (refdata/*.js: loài, tập tính, điểm câu biên soạn, khảo sát, ảnh, trạm KTTV) → CSDL app_data.ref.
+# App và máy chủ tính toán đọc từ CSDL. Chạy khi sửa refdata/ hoặc chạy tay.
+name: Dữ liệu tham khảo
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'refdata/**'
+      - 'tools/ref_build.js'
+permissions:
+  contents: read
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Gói refdata/ và ghi vào CSDL
+        run: node tools/ref_build.js
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

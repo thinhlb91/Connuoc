@@ -1,0 +1,42 @@
+{
+"_": "Ảnh ATLANTIS (adk/dataset) chọn tay 23/11/2026 cho kiểm định phản chiếu: cao = mặt nước soi trời / bóng cây rõ (hồ, biển, sông chụp ngang); thaptroi = nước đục / đặc màu, ảnh CÓ trời nhưng mặt nước gần như không soi trời.",
+"cao": [
+"s1n/lake/15983681202",
+"s1n/lake/25452045713",
+"s1n/lake/49309027153",
+"s1n/lake/49309538166",
+"s1n/lake/49310739861",
+"s1n/lake/49323306568",
+"s1n/lake/49364928172",
+"s1n/lake/49367072793",
+"s1n/sea/31276645837",
+"s1n/sea/49280197232",
+"s1n/sea/49283506363",
+"s1n/sea/49318996082",
+"s1n/sea/49336581801",
+"s1n/sea/49336972648",
+"s1n/sea/49337656382",
+"s1n/sea/49341096332",
+"s1n/sea/49342265732",
+"s1n/sea/49346443823",
+"s1n/sea/49346453393",
+"s1n/sea/49354855632",
+"s1n/sea/49362455161",
+"s1n/sea/49363881238",
+"s1n/sea/49379795276",
+"s1n/river/49376859568",
+"s1n/river/49369425742"
+],
+"thaptroi": [
+"s1a/canal/48949115427",
+"s1a/canal/49303386342",
+"s1a/canal/49348087697",
+"s1a/canal/49368793498",
+"s1a/canal/49368807338",
+"s1n/river/31928452560",
+"s1n/river/48688065447",
+"s1n/river/49206784553",
+"s1n/river/49369226598",
+"s1n/river/49370874983"
+]
+}

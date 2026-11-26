@@ -1,0 +1,23 @@
+{
+  "appId": "io.github.thinhlebaodn.connuoc",
+  "appName": "Con Nước",
+  "webDir": "www",
+  "backgroundColor": "#0A1020",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0A1020"
+  },
+  "android": {
+    "backgroundColor": "#0A1020"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#0A1020",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#4FE3C1"
+    }
+  }
+}

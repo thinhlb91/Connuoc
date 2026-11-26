@@ -1,0 +1,35 @@
+# Thứ Hai hằng tuần: chụp dữ liệu loài ghi nhận ≤ 6 tháng → CSDL (app_data: fresh)
+name: Dữ liệu loài 6 tháng
+on:
+  schedule:
+    - cron: '20 20 * * 0'   # 03:20 sáng thứ Hai, giờ Việt Nam
+  workflow_dispatch: {}
+concurrency:
+  group: fresh-species
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lấy trạng thái mới nhất từ CSDL
+        run: node tools/db_sync.js pull fresh
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Chụp dữ liệu loài ≤ 6 tháng
+        run: node tools/fresh_species.js --out data/fresh.json
+      - name: Ghi kết quả vào CSDL
+        run: node tools/db_sync.js push fresh
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

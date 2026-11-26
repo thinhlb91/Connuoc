@@ -1,0 +1,1 @@
+var CN_CFG=function(){const ph={db:"__CN_SUPABASE_URL__",key:"__CN_SUPABASE_KEY__",api:"__CN_API_URL__"},o={};let ov=null;try{ov=typeof __CN_CFG<"u"&&__CN_CFG||typeof window<"u"&&window.CONNUOC_CFG||null}catch{}for(const k in ph){const v=String(ov&&ov[k]||ph[k]);o[k]=/^__CN_/.test(v)?"":v.replace(/\/+$/,"")}return o}();

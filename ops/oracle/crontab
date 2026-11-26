@@ -1,0 +1,18 @@
+# Lịch job dữ liệu Con Nước trên Oracle – GIỜ VIỆT NAM (setup.sh đặt múi giờ máy = Asia/Ho_Chi_Minh).
+# Job nhẹ: GitHub chạy chính; Oracle hỏi GitHub ~25 phút sau giờ GitHub chạy, GitHub chưa xong / lỗi / hết hạn mức thì Oracle chạy thay.
+# Job nặng (vùng ô nhiễm – kèm luôn nguồn thải OSM cho app): Oracle chạy chính; GitHub chỉ chạy khi Oracle im lặng (tools/runner_state.js gate).
+# phút giờ ngày tháng thứ   lệnh                                          (giờ GitHub)
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+35 6,17 * * *   @BIN@ pollution-rss        # dự phòng – GitHub 06:10, 17:10; Oracle chạy thì tự tính lại vùng ô nhiễm
+10 10 * * *     @BIN@ kttv-tide            # dự phòng – GitHub 09:45
+40 11 * * *     @BIN@ kttv-tide            # dự phòng – GitHub 11:15
+5 8 * * *       @BIN@ stocking-rss         # dự phòng – GitHub 07:40
+50 3 * * 1      @BIN@ fresh-species        # dự phòng – GitHub 03:20 thứ Hai
+20 3 * * 0      @BIN@ occ-map              # dự phòng – GitHub 02:50 Chủ nhật (chờ tới 60 phút nếu GitHub đang chạy)
+15 7,18 * * *   @BIN@ pollution-zones      # CHÍNH – sau lượt tin ô nhiễm (bỏ nếu vừa tính < 50 phút)
+40 2 * * 1      @BIN@ pollution-zones      # CHÍNH – OSM mới hằng tuần
+10 4 * * 2      @BIN@ calib                # CHÍNH – học lại hệ số giờ cá ăn từ pha bắt (thứ Ba 04:10)
+*/30 * * * *      @BIN@ alerts               # app Hồ Sơ Con Nước – luật cảnh báo của người dùng (ngưỡng, thiếu dữ liệu, sự kiện, mặn)
+20 * * * *        @BIN@ stations             # app Hồ Sơ – trạm quan trắc công khai + CHUỖI số đo (mỗi giờ; mỗi nguồn nhịp riêng minHours)
+45 3 * * 0        @BIN@ stations-thin        # thưa chuỗi trạm tự động > 180 ngày còn 1 lượt / 6 giờ (Chủ nhật 03:45)

@@ -1,0 +1,41 @@
+# Trang web Con Nước (GitHub Pages). Repo công khai chỉ chứa chỗ giữ chỗ __CN_…__ cho địa chỉ CSDL / máy chủ;
+# workflow này chép bản build (index.html, assets/…) sang thư mục tạm, chèn giá trị thật từ GitHub Secrets rồi xuất bản.
+# Cần: Settings → Pages → Source = "GitHub Actions"; Secrets CN_SUPABASE_URL, CN_SUPABASE_KEY, CN_API_URL.
+name: Trang web (GitHub Pages)
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'assets/**', 'sw.js', 'manifest.webmanifest', 'icons/**', 'privacy.html', 'server/config.js', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gom bản web + chèn cấu hình
+        run: |
+          mkdir -p _site
+          cp -r index.html assets icons manifest.webmanifest sw.js privacy.html _site/
+          node server/config.js apply _site
+          ! grep -rl "__CN_[A-Z_]*__" _site || { echo "::error::Còn chỗ giữ chỗ chưa thay"; exit 1; }
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: dep
+        uses: actions/deploy-pages@v4

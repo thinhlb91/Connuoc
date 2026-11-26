@@ -1,0 +1,42 @@
+# Chủ nhật hằng tuần: gom bản ghi cá (iNaturalist, GBIF) theo ô lưới + ghép vào từng vùng nước OSM → CSDL (app_data: occ_vn, water_species)
+name: Bản đồ ghi nhận cá
+on:
+  schedule:
+    - cron: '50 19 * * 6'   # 02:50 sáng Chủ nhật, giờ Việt Nam
+  workflow_dispatch: {}
+concurrency:
+  group: occ-map
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lấy trạng thái mới nhất từ CSDL
+        run: node tools/db_sync.js pull occ_vn
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Gom bản ghi cá
+        run: node tools/occ_build.js
+        env:
+          # Tuỳ chọn: tài khoản GBIF để dùng API tải hàng loạt; thiếu thì tự phân trang song song
+          GBIF_USER: ${{ secrets.GBIF_USER }}
+          GBIF_PWD: ${{ secrets.GBIF_PWD }}
+          GBIF_EMAIL: ${{ secrets.GBIF_EMAIL }}
+      - name: Ghép bản ghi cá vào từng sông, kênh, rạch, hồ (OpenStreetMap)
+        run: node tools/water_match.js
+      - name: Ghi kết quả vào CSDL
+        run: node tools/db_sync.js push occ_vn water_species
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

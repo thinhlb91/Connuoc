@@ -1,0 +1,78 @@
+# Vùng nước ô nhiễm tính sẵn: chạy mô hình lan truyền ô nhiễm theo dòng chảy (src/wqmodel.js) cho mọi sông kênh Việt Nam
+# và ghi vào CSDL (app_data pz_<i>_<j> + pz_meta) → app chỉ đọc kết quả, không phải tự lần dòng chảy trên điện thoại.
+# Chạy lại sau mỗi lượt quét tin ô nhiễm (tin mới đổi kết quả) và hằng tuần (bản đồ OSM mới).
+name: Vùng nước ô nhiễm
+on:
+  workflow_run:
+    workflows: ['Tin ô nhiễm nguồn nước']
+    types: [completed]
+  schedule:
+    - cron: '40 19 * * 0'   # 02:40 thứ Hai, giờ VN
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Chạy trên GitHub dù máy Oracle đang lo (1 = có)'
+        required: false
+        default: ''
+  push:
+    paths:
+      - 'tools/pollution_zones_build.js'
+      - 'tools/pollution_zones_prep.sh'
+      - 'src/wqmodel.js'
+      - '.github/workflows/pollution-zones.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pollution-zones
+  cancel-in-progress: false
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      # Máy Oracle (ops/oracle) là nơi chạy chính job nặng này để tiết kiệm phút GitHub; GitHub chỉ chạy khi Oracle im lặng
+      # hoặc Oracle chưa chạy được (vùng ô nhiễm) – kiểm tra mất < 1 phút
+      - name: Oracle có đang lo job này không?
+        id: gate
+        run: |
+          if [ "${{ github.event.inputs.force }}" = 1 ]; then echo run=1 >> "$GITHUB_OUTPUT"; else node tools/runner_state.js gate pollution-zones 14; fi
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == '1'
+        with:
+          node-version: '22'
+      - name: Cài osmium-tool
+        if: steps.gate.outputs.run == '1'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      # bản OSM Việt Nam (Geofabrik, ~300 MB) chỉ tải lại mỗi tuần
+      - name: Mã tuần
+        if: steps.gate.outputs.run == '1'
+        id: wk
+        run: echo "w=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.run == '1'
+        with:
+          path: /tmp/pz/osm
+          key: pz-osm-${{ steps.wk.outputs.w }}
+      - name: Tải & trích OSM (sông kênh + nguồn thải)
+        if: steps.gate.outputs.run == '1'
+        run: |
+          if [ ! -s /tmp/pz/osm/ways.opl ]; then
+            mkdir -p /tmp/pz/osm
+            curl -fsSL --retry 4 -A "ConNuoc data job" -o /tmp/pz/vietnam.osm.pbf https://download.geofabrik.de/asia/vietnam-latest.osm.pbf
+            bash tools/pollution_zones_prep.sh /tmp/pz/vietnam.osm.pbf /tmp/pz/osm
+            rm -f /tmp/pz/vietnam.osm.pbf
+          fi
+          ls -la /tmp/pz/osm
+      - name: Tính vùng ô nhiễm và ghi vào CSDL
+        if: steps.gate.outputs.run == '1'
+        run: node --max-old-space-size=12000 tools/pollution_zones_build.js /tmp/pz/osm/ways.opl /tmp/pz/osm/src.geojsonseq
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

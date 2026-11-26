@@ -1,0 +1,49 @@
+{
+ "note": "Bộ phân biệt trong/ngoài ~125 loài của app (tools/lens_router.py, hồi quy logistic, đặc trưng chuẩn hoá). Học 24/11/2026 trên 354 ảnh kiểm tra trong danh sách (protos/eval.json) + 378 ảnh iNaturalist loài ngoài danh sách (taxa/out_eval.json). Đánh giá chéo 5 phần, ngưỡng 0,8: chuyển nhầm 3,7% ảnh trong danh sách (tầng 1 78,8% → 76,6% nếu coi ảnh chuyển nhầm là sai), bắt 75% ảnh ngoài danh sách. Tầng 2 thang 100, OPEN_PRIOR 0,5.",
+ "feat": [
+  "simMax",
+  "knnMax",
+  "knnMargin",
+  "p1",
+  "headMax",
+  "inP",
+  "openTop",
+  "openFamTop",
+  "logInP"
+ ],
+ "mu": [
+  0.84414,
+  0.82467,
+  0.03129,
+  0.60291,
+  0.52703,
+  0.25621,
+  0.41241,
+  0.70506,
+  -3.13896
+ ],
+ "sd": [
+  0.05373,
+  0.05638,
+  0.03376,
+  0.25059,
+  0.2702,
+  0.3231,
+  0.27296,
+  0.27001,
+  2.61772
+ ],
+ "w": [
+  -1.0591,
+  -0.4753,
+  -0.1353,
+  -0.2038,
+  -0.0245,
+  -1.38,
+  -0.0827,
+  0.8675,
+  -0.841
+ ],
+ "b": 0.2857,
+ "th": 0.8
+}

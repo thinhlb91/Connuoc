@@ -1,0 +1,8 @@
+# do XcodeGen sinh ra từ project.yml
+HoSo.xcodeproj/
+HoSo/Info.plist
+build/
+build.log
+DerivedData/
+xcuserdata/
+.DS_Store

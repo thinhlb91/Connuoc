@@ -1,0 +1,4 @@
+# Mô hình Hugging Face dịch vụ AI cần (ai-setup.sh tải khi cài; ai-update.sh tự tải khi danh sách đổi – dịch vụ chạy HF_HUB_OFFLINE=1)
+florence-community/Florence-2-base
+imageomics/bioclip-2
+CIDAS/clipseg-rd64-refined

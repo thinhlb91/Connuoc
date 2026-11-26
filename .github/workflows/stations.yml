@@ -1,0 +1,36 @@
+# Trạm quan trắc công khai – các nguồn máy Oracle KHÔNG vào được (quantrac.cantho.gov.vn chặn IP Oracle; Overpass không trả lời Oracle).
+# Máy Oracle chạy các nguồn còn lại (job "stations", mỗi giờ). Mỗi lượt ~1 phút. Chuỗi số đo → bảng mstation_readings.
+name: Trạm quan trắc (nguồn chặn Oracle)
+on:
+  schedule:
+    - cron: '35 */2 * * *'  # 2 giờ / lần – Cần Thơ lưu chuỗi mặn; OSM tự bỏ lượt tới khi đủ 7 ngày (minHours)
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: 'Nguồn (cách nhau dấu cách), vd: cantho osm'
+        required: false
+        default: 'cantho osm'
+concurrency:
+  group: stations-sync
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Đồng bộ trạm
+        run: node tools/stations_sync.js ${{ github.event.inputs.sources || 'cantho osm' }}
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CN_UA: 'ConNuoc-data-job/1.0 (+https://github.com/thinhlb91/Fishing)'

@@ -1,0 +1,170 @@
+
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script language="javascript" src="https://kttv.gov.vn/kttv/js/mobile.js" type="text/javascript"></script>
+    <script type="text/javascript">mobile.detect('https://www.nchmf.gov.vn/kttv/');</script>
+    <link rel="alternate" media="only screen and (max-width: 768px)" href="https://www.nchmf.gov.vn/kttvsite/" hreflang="vi" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Content-Style-Type" content="text/css" /><title>
+	Trung tâm Dự báo KTTV quốc gia
+</title><meta name="description" content="Web site nchmf.gov.vn -  website thông tin dự báo thời tiết, thiên tai khí tượng thủy văn." /><meta name="keywords" content="dự báo thời tiết biển, đất liền, thiên tai khí tượng thủy văn." /><meta name="author" content="kttv.gov.vn" /><meta name="robots" content="INDEX,FOLLOW" /><meta http-equiv="X-UA-Compatible" content="IE=10" /><meta content="width=device-width; initial-scale=1.0; maximum-scale=1.0; user-scalable=0;" name="viewport" /><meta property="og:site_name" content="Trung tâm Dự báo KTTV quốc gia" /><meta property="og:type" content="website" /><meta property="og:url" content="https://kttv.gov.vn" /><meta property="og:title" content="Trung tâm Dự báo KTTV quốc gia" />
+    <!--Bật Responsive-->
+    <link rel="stylesheet" type="text/css" href="../../css/uikit.min.css" /><link rel="stylesheet" type="text/css" href="../../css/style.css" /><link rel="stylesheet" type="text/css" href="../../css/responsive.css" /><link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700" rel="stylesheet" /><link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700" rel="stylesheet" /><link type="text/css" rel="stylesheet" href="../../css/jquery.galleryview-3.0-dev.css" /><link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+	    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+	    <![endif]-->
+
+    
+        <script type="text/javascript" src="/kttv/js/jquery.min.js"></script>
+        <script type="text/javascript" src="/kttv/js/uikit.min.js"></script>
+        <script type="text/javascript" src="/kttv/js/uikit-icons.min.js"></script>
+<link rel="stylesheet" href="https://kttv.gov.vn/kttv/css/jquery-ui.css"/>
+    	<script type="text/javascript" src="https://kttv.gov.vn/kttv//data/highcharts.js"></script>
+	<script type="text/javascript" src="https://kttv.gov.vn/kttv//data/exporting.js"></script>
+
+        <script type="text/javascript">
+            var urlsite = 'https://kttv.gov.vn/kttv'; 
+            var site = '/kttv';
+        </script>
+       
+        <script src="/kttv/js/modernizr-2.6.2.js"></script>
+    </head>
+<body>
+    <form method="post" action="./maphydroinfor.html?cul=vi-VN&amp;id=74165" id="form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="w26L6HNiKCmr1itcmDcxQvVHL8Pyz5ViIXPUi9H/TUhF7kKOFToXxhGeLE7EsFAeZiiychH2yDkql6Nukn/d0qYUizzBnfgPnwDWu3goXhk=" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="2320C86A" />
+
+       
+        <div id="wrapper_news">
+            <div class="uk-container uk-position-relative">
+                
+                
+    <div class="uk-container">
+       
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+
+
+
+
+    <table width="100%" border="1" cellspacing="1" cellpadding="1" style="BORDER-COLLAPSE: collapse;background-color:#fff"
+									bordercolor="#f1f1f1">
+									<tr>
+										<td width="30%" class="tieude_dubao_yeuto_content_tram" align="left">
+											<span id="_ctl1__ctl1__ctl0_dl_Tram__ctl0_lbl_BDTentram">Tên trạm:</span></td>
+										<td class="tieude_dubao_yeuto_content_tram" align="left">Hà Nội</td>
+									</tr>
+									<tr>
+										<td class="tieude_dubao_yeuto_content_tram" align="left">
+											<span id="_ctl1__ctl1__ctl0_dl_Tram__ctl0_lbl_BDMatram">Mã trạm:</span></td>
+										<td class="tieude_dubao_yeuto_content_tram" align="left">74165</td>
+									</tr>
+									<tr>
+										<td class="tieude_dubao_yeuto_content_tram" align="left">
+											<span id="_ctl1__ctl1__ctl0_dl_Tram__ctl0_lbl_BDSong">Sông:</span></td>
+										<td class="tieude_dubao_yeuto_content_tram" align="left">Sông Hồng</td>
+									</tr>
+									<tr>
+										<td class="tieude_dubao_yeuto_content_tram" align="left">
+											<span id="_ctl1__ctl1__ctl0_dl_Tram__ctl0_lbl_BDTinhThanhPho">Tỉnh/ Thành phố:</span></td>
+										<td class="tieude_dubao_yeuto_content_tram" align="left"></td>
+									</tr>
+									
+								</table>
+
+
+
+<div id="chartContainerLine" style="height: 300px; width: 100%;position: relative;"></div>
+
+
+<script type="text/javascript">
+ window.onload = function () {
+        Highcharts.chart('chartContainerLine', {
+                chart: {
+                    type: 'spline'
+                },
+                title: {
+                    text: 'Quá trình mực nước thực đo và dự báo'
+                },
+                subtitle: {
+                    text: 'Nguồn: khituongvietnam.gov.vn'
+                },
+                xAxis: {
+                    categories: ['20/11(09h)','20/11(07h)','20/11(11h)','20/11(05h)','20/11(03h)','20/11(13h)','20/11(01h)','20/11(15h)','20/11(19h)','20/11(17h)','21/11(07h)','21/11(09h)','21/11(05h)','21/11(03h)','21/11(01h)','21/11(11h)','21/11(13h)','21/11(19h)','21/11(15h)','21/11(17h)','22/11(19h)','22/11(01h)','22/11(03h)','22/11(11h)','22/11(17h)','22/11(09h)','22/11(13h)','22/11(15h)','22/11(05h)','22/11(07h)','23/11(19h)','23/11(17h)','23/11(01h)','23/11(15h)','23/11(13h)','23/11(03h)','23/11(11h)','23/11(09h)','23/11(05h)','23/11(07h)','24/11(01h)','24/11(19h)','24/11(03h)','24/11(17h)','24/11(05h)','24/11(15h)','24/11(13h)','24/11(07h)','24/11(11h)','24/11(09h)','25/11(01h)','25/11(03h)','25/11(19h)','25/11(05h)','25/11(17h)','25/11(15h)','25/11(07h)','25/11(13h)','25/11(09h)','25/11(11h)','26/11(01h)','26/11(03h)','26/11(05h)','26/11(07h)'],
+                    crosshair: true,
+                    tickInterval: 4
+                },
+                    yAxis: {
+                        title: {
+                            text: 'Mực nước',
+                            x: -15
+                        },
+                        labels: {
+                            enabled: true,
+                            x: -18,
+                            y: 4,
+                            formatter: function() {
+                                return this.value + 'cm';
+                            }
+                        },
+                        lineWidth : 1,
+                        tickWidth : 1,
+                        gridLineColor : '#efefef',
+                        gridLineWidth : 0
+                },
+                tooltip: {
+                    crosshairs: true,
+                    shared: true
+                },
+                plotOptions: {
+                    spline: {
+                        dataLabels: {
+                            enabled: false
+                        },
+                        marker: {
+                            radius: 4,
+                            lineColor: '#000',
+                            lineWidth: 1
+                        }
+                    },
+                    series: {
+                        tooltip: {
+                            pointFormatter: function () {
+                               
+                                return '<span style="color:{point.color}">\u25CF</span> '
+                                   + this.series.name + ': <b>' + this.y + ' cm</b> <br/>';
+                            }
+                        }
+                    }
+                    ,
+                    enableMouseTracking: false
+                },
+                series: [{
+                    showInLegend: false,
+                    name: ' ',
+                    marker: {
+                        symbol: 'circle'
+                    },
+                    
+                    data: [{ color: 'blue',y:60},{ color: 'blue',y:65},{ color: 'blue',y:65},{ color: 'blue',y:74},{ color: 'blue',y:82},{ color: 'blue',y:83},{ color: 'blue',y:92},{ color: 'blue',y:95},{ color: 'blue',y:96},{ color: 'blue',y:99},{ color: 'blue',y:63},{ color: 'blue',y:65},{ color: 'blue',y:66},{ color: 'blue',y:67},{ color: 'blue',y:71},{ color: 'blue',y:72},{ color: 'blue',y:90},{ color: 'blue',y:98},{ color: 'blue',y:103},{ color: 'blue',y:107},{ color: 'blue',y:78},{ color: 'blue',y:85},{ color: 'blue',y:86},{ color: 'blue',y:86},{ color: 'blue',y:86},{ color: 'blue',y:88},{ color: 'blue',y:88},{ color: 'blue',y:88},{ color: 'blue',y:89},{ color: 'blue',y:89},{ color: 'blue',y:73},{ color: 'blue',y:85},{ color: 'blue',y:88},{ color: 'blue',y:97},{ color: 'blue',y:107},{ color: 'blue',y:110},{ color: 'blue',y:116},{ color: 'blue',y:126},{ color: 'blue',y:127},{ color: 'blue',y:132},{ color: 'blue',y:66},{ color: 'blue',y:95},{ color: 'blue',y:96},{ color: 'blue',y:109},{ color: 'blue',y:122},{ color: 'blue',y:126},{ color: 'blue',y:141},{ color: 'blue',y:150},{ color: 'blue',y:152},{ color: 'blue',y:163},{ color: 'blue',y:53},{ color: 'blue',y:69},{ color: 'blue',y:84},{ color: 'blue',y:97},{ color: 'blue',y:101},{ color: 'blue',y:117},{ color: 'blue',y:120},{ color: 'blue',y:131},{ color: 'blue',y:140},{ color: 'blue',y:144},{ color: 'blue',y:42},{ color: 'blue',y:56},{ color: 'blue',y:89},{ color: 'blue',y:120}]
+                    
+                }]
+        
+            });
+    }
+</script>
+
+     
+    </div>
+    
+
+            </div>
+        </div>
+      
+    </form>
+</body>
+</html>

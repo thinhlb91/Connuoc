@@ -1,0 +1,46 @@
+# Hằng ngày: bản tin thủy triều KTTV (PDF) + bản tin xâm nhập mặn Nam Bộ → CSDL (app_data: kttv, salinity)
+name: Thuỷ triều KTTV
+on:
+  schedule:
+    - cron: '45 2 * * *'   # 09:45 giờ Việt Nam
+    - cron: '15 4 * * *'   # 11:15 giờ Việt Nam (phòng khi bản tin ra muộn)
+  workflow_dispatch: {}
+concurrency:
+  group: kttv-tide
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cài pdftotext
+        run: |
+          # mirror Ubuntu đôi khi lỗi DNS: thử cài bằng chỉ mục sẵn có trước, rồi mới cập nhật; mỗi lần tối đa 4 phút
+          for i in 1 2 3; do
+            timeout 240 sudo apt-get install -y -qq -o Acquire::Retries=3 poppler-utils && break
+            timeout 240 sudo apt-get update -qq -o Acquire::Retries=3 || true; sleep 15
+          done
+          command -v pdftotext
+      - name: Lấy trạng thái mới nhất từ CSDL
+        run: node tools/db_sync.js pull kttv salinity geocache
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Tải & đọc bản tin
+        run: python3 tools/kttv_tide.py --out tides/kttv.json
+      - name: Bản tin xâm nhập mặn Nam Bộ
+        run: python3 tools/salinity_kttv.py || echo 'Chưa có bản tin mặn mới'
+      - name: Ghi kết quả vào CSDL
+        run: node tools/db_sync.js push kttv salinity geocache
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

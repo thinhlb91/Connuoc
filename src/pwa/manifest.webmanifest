@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Con Nước – Trợ lý câu cá",
+  "short_name": "Con Nước",
+  "description": "Dự báo cá ăn theo giờ, thuỷ triều, điểm câu và nhật ký pha bắt.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1020",
+  "theme_color": "#0A1020",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

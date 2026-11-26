@@ -1,0 +1,525 @@
+{
+ "made": "2026-11-24",
+ "model": "Qwen3-VL-4B-Instruct Q4_K_M (llama.cpp)",
+ "cases": [
+  {
+   "id": "u1_kenh_den",
+   "truth": 4,
+   "src": "ảnh người dùng 24/11/2026",
+   "raw": {
+    "waterRgb": [
+     168,
+     172,
+     149
+    ],
+    "reflect": 0.221,
+    "waterFrac": 0.465,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.99,
+    "captionWater": null,
+    "judge": {
+     "color": "dark_grey",
+     "signs": [
+      "black_water",
+      "sludge",
+      "trash_dense",
+      "foam",
+      "bank_trash"
+     ],
+     "level": 4,
+     "spots": [
+      {
+       "k": "beo",
+       "box": [
+        0.521,
+        0.406,
+        0.917,
+        0.885
+       ],
+       "water": 0.939
+      },
+      {
+       "k": "co_bo",
+       "box": [
+        0.573,
+        0.896,
+        0.781,
+        0.979
+       ],
+       "water": 0.984
+      }
+     ],
+     "note": "Nước gần bờ sẫm màu, có bùn, rác và bọt, bờ trái đầy rác thải.",
+     "vlm": {
+      "s": 161.9,
+      "in": 816,
+      "out": 111
+     }
+    }
+   },
+   "ms": {
+    "spot": 28805,
+    "judge": 162378
+   }
+  },
+  {
+   "id": "u2_kenh_den",
+   "truth": 4,
+   "src": "ảnh người dùng 24/11/2026",
+   "raw": {
+    "waterRgb": [
+     158,
+     157,
+     157
+    ],
+    "reflect": 0.697,
+    "waterFrac": 0.504,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.997,
+    "captionWater": null,
+    "judge": {
+     "color": "dark_grey",
+     "signs": [
+      "black_water",
+      "sludge",
+      "trash_some",
+      "foam",
+      "bank_trash"
+     ],
+     "level": 3,
+     "spots": [
+      {
+       "k": "beo",
+       "box": [
+        0.125,
+        0.427,
+        0.74,
+        0.896
+       ],
+       "water": 0.939
+      },
+      {
+       "k": "co_bo",
+       "box": [
+        0.875,
+        0.312,
+        0.958,
+        0.583
+       ],
+       "water": 0.0
+      }
+     ],
+     "note": "Nước gần bờ sẫm màu, có bọt, rác và bùn, bên phải có cây cối và rác thải.",
+     "vlm": {
+      "s": 32.7,
+      "in": 816,
+      "out": 114
+     }
+    }
+   },
+   "ms": {
+    "spot": 1378,
+    "judge": 33110
+   }
+  },
+  {
+   "id": "atl_49366629463",
+   "truth": 0,
+   "src": "ATLANTIS (Flickr CC) river",
+   "raw": {
+    "waterRgb": [
+     112,
+     107,
+     87
+    ],
+    "reflect": 0.072,
+    "waterFrac": 0.278,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.324,
+    "captionWater": null,
+    "judge": {
+     "color": "brown",
+     "signs": [],
+     "level": 0,
+     "spots": [],
+     "note": "Nước gần bờ nâu, có cây trôi nổi, cây cối rậm rạp, có cột cầu và nhà nổi giữa sông.",
+     "vlm": {
+      "s": 24.2,
+      "in": 764,
+      "out": 85
+     }
+    }
+   },
+   "ms": {
+    "spot": 700,
+    "judge": 24565
+   }
+  },
+  {
+   "id": "atl_49376857588",
+   "truth": 0,
+   "src": "ATLANTIS (Flickr CC) river",
+   "raw": {
+    "waterRgb": [
+     147,
+     156,
+     169
+    ],
+    "reflect": 0.82,
+    "waterFrac": 0.15,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.448,
+    "captionWater": null,
+    "judge": {
+     "color": "clear",
+     "signs": [],
+     "level": 0,
+     "spots": [
+      {
+       "k": "beo",
+       "box": [
+        0.031,
+        0.677,
+        0.469,
+        0.833
+       ],
+       "water": 0.0
+      },
+      {
+       "k": "co_bo",
+       "box": [
+        0.042,
+        0.656,
+        0.51,
+        0.823
+       ],
+       "water": 0.0
+      },
+      {
+       "k": "ke_da",
+       "box": [
+        0.192,
+        0.854,
+        0.562,
+        0.906
+       ],
+       "water": 0.028
+      }
+     ],
+     "note": "Nước gần bờ trong xanh, không có rác, cỏ dại và cây cối bờ sông, đá chắn bờ.",
+     "vlm": {
+      "s": 29.8,
+      "in": 864,
+      "out": 81
+     }
+    }
+   },
+   "ms": {
+    "spot": 950,
+    "judge": 30238
+   }
+  },
+  {
+   "id": "atl_49376859568",
+   "truth": 0,
+   "src": "ATLANTIS (Flickr CC) river",
+   "raw": {
+    "waterRgb": [
+     141,
+     158,
+     177
+    ],
+    "reflect": 0.966,
+    "waterFrac": 0.512,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.253,
+    "captionWater": null,
+    "judge": {
+     "color": "clear",
+     "signs": [],
+     "level": 0,
+     "spots": [],
+     "note": "Nước gần bờ trong xanh, không có gì nổi trên mặt nước, không có dấu hiệu ô nhiễm rõ ràng.",
+     "vlm": {
+      "s": 23.8,
+      "in": 864,
+      "out": 59
+     }
+    }
+   },
+   "ms": {
+    "spot": 1052,
+    "judge": 23852
+   }
+  },
+  {
+   "id": "atl_49275657563",
+   "truth": 0,
+   "src": "ATLANTIS (Flickr CC) river",
+   "raw": {
+    "waterRgb": [
+     91,
+     92,
+     96
+    ],
+    "reflect": 0.582,
+    "waterFrac": 0.27,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.206,
+    "captionWater": null,
+    "judge": {
+     "color": "grey",
+     "signs": [],
+     "level": 0,
+     "spots": [
+      {
+       "k": "tru_cau",
+       "box": [
+        0.021,
+        0.323,
+        0.448,
+        0.365
+       ],
+       "water": 0.03
+      },
+      {
+       "k": "ben",
+       "box": [
+        0.021,
+        0.312,
+        0.438,
+        0.354
+       ],
+       "water": 0.002
+      }
+     ],
+     "note": "Nước gần bờ màu xám, không có rác nổi, có cây cỏ ven bờ và cây cầu.",
+     "vlm": {
+      "s": 27.4,
+      "in": 864,
+      "out": 76
+     }
+    }
+   },
+   "ms": {
+    "spot": 839,
+    "judge": 27890
+   }
+  },
+  {
+   "id": "atl_49245417771",
+   "truth": 0,
+   "src": "ATLANTIS (Flickr CC) canal",
+   "raw": {
+    "waterRgb": [
+     101,
+     101,
+     80
+    ],
+    "reflect": 0.341,
+    "waterFrac": 0.197,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.148,
+    "captionWater": null,
+    "judge": {
+     "color": "grey",
+     "signs": [],
+     "level": 0,
+     "spots": [
+      {
+       "k": "tru_cau",
+       "box": [
+        0.49,
+        0.458,
+        0.646,
+        0.5
+       ],
+       "water": 0.0
+      },
+      {
+       "k": "ke_da",
+       "box": [
+        0.171,
+        0.469,
+        0.802,
+        0.569
+       ],
+       "water": 0.0
+      }
+     ],
+     "note": "Nước gần bờ màu xám, không có rác, có cây cối và cầu bắc qua.",
+     "vlm": {
+      "s": 25.8,
+      "in": 824,
+      "out": 74
+     }
+    }
+   },
+   "ms": {
+    "spot": 964,
+    "judge": 26162
+   }
+  },
+  {
+   "id": "atl_49224649807",
+   "truth": 0,
+   "src": "ATLANTIS (Flickr CC) canal",
+   "raw": {
+    "waterRgb": [
+     62,
+     84,
+     118
+    ],
+    "reflect": 0.498,
+    "waterFrac": 0.208,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.513,
+    "captionWater": null,
+    "judge": {
+     "color": "clear",
+     "signs": [],
+     "level": 0,
+     "spots": [],
+     "note": "Nước gần bờ trong veo, không có gì nổi trên mặt, hai bên bờ có cây cỏ và đường đi.",
+     "vlm": {
+      "s": 24.9,
+      "in": 864,
+      "out": 61
+     }
+    }
+   },
+   "ms": {
+    "spot": 937,
+    "judge": 24927
+   }
+  },
+  {
+   "id": "atl_49190376643",
+   "truth": 0,
+   "src": "ATLANTIS (Flickr CC) canal",
+   "raw": {
+    "waterRgb": [
+     51,
+     68,
+     61
+    ],
+    "reflect": 0.444,
+    "waterFrac": 0.269,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.041,
+    "captionWater": null,
+    "judge": {
+     "color": "clear",
+     "signs": [],
+     "level": 0,
+     "spots": [
+      {
+       "k": "tru_cau",
+       "box": [
+        0.573,
+        0.521,
+        0.896,
+        0.677
+       ],
+       "water": 0.0
+      },
+      {
+       "k": "ben",
+       "box": [
+        0.573,
+        0.562,
+        0.854,
+        0.667
+       ],
+       "water": 0.0
+      }
+     ],
+     "note": "Nước gần bờ trong veo, không có rác, có vài chiếc thuyền neo đậu bên bờ.",
+     "vlm": {
+      "s": 28.2,
+      "in": 844,
+      "out": 74
+     }
+    }
+   },
+   "ms": {
+    "spot": 877,
+    "judge": 28534
+   }
+  },
+  {
+   "id": "atl_49363237761",
+   "truth": 0,
+   "src": "ATLANTIS (Flickr CC) river",
+   "raw": {
+    "waterRgb": [
+     62,
+     57,
+     52
+    ],
+    "reflect": 0.238,
+    "waterFrac": 0.646,
+    "trashPct": 0.0,
+    "trashBoxes": [],
+    "polClip": 0.095,
+    "captionWater": null,
+    "judge": {
+     "color": "grey",
+     "signs": [],
+     "level": 0,
+     "spots": [
+      {
+       "k": "beo",
+       "box": [
+        0.104,
+        0.417,
+        0.875,
+        0.906
+       ],
+       "water": 0.97
+      },
+      {
+       "k": "co_bo",
+       "box": [
+        0.03,
+        0.302,
+        0.906,
+        0.345
+       ],
+       "water": 0.165
+      },
+      {
+       "k": "cay_ven",
+       "box": [
+        0.031,
+        0.062,
+        0.354,
+        0.281
+       ],
+       "water": 0.0
+      }
+     ],
+     "note": "Nước gần bờ màu xám, có cỏ dại và cành cây rủ xuống, không có rác hoặc bẩn.",
+     "vlm": {
+      "s": 28.2,
+      "in": 864,
+      "out": 82
+     }
+    }
+   },
+   "ms": {
+    "spot": 915,
+    "judge": 28557
+   }
+  }
+ ]
+}

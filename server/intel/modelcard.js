@@ -1,0 +1,42 @@
+// ================= Thẻ mô hình công khai (model card) – học WebGIS sông Hương nhưng nêu CẢ phần chưa kiểm định =================
+'use strict';
+const A=require('./assess');
+const CARDS=[
+  {id:'assess-v2',name:'Đánh giá v2 (tách 4 chiều)',version:A.VERSION,
+    purpose:'Sàng lọc rủi ro ô nhiễm tại 1 điểm / 1 đoạn sông để quyết định nơi cần xác minh – KHÔNG phải kết quả quan trắc.',
+    inputs:['Áp lực nguồn thải theo mô hình lan truyền (OSM + HydroRIVERS)','Sự kiện báo chí đã định vị (≤ 365 ngày)','Quan sát có đồng ý (≤ 30 ngày)','Số đo đã duyệt theo QCVN 08:2023 (≤ 365 ngày)'],
+    rules:['Có số đo đã duyệt → kết luận theo số đo (verified); lệch ≥ 2 mức với suy luận → "mâu thuẫn"','"Cao" chỉ do khu dân cư, không có tin / quan sát → hạ "Trung bình – cần xác minh"','Không chiều nào có dữ liệu → "Không đủ dữ liệu" (không tô màu)'],
+    validated:['Đối chiếu 49 điểm ô nhiễm nêu trên báo chí 2026 (41 có toạ độ OSM): khớp phần lớn kênh đen nội đô'],
+    not_validated:['Chưa có phép đo hoá học nào để hiệu chỉnh hệ số tải khu dân cư','Chưa kiểm định ở sông lớn, hồ chứa, vùng triều mạnh','Lưu lượng là trung bình nhiều năm, không phải lưu lượng ngày'],
+    last_review:'2026-11-25'},
+  {id:'flow',name:'Lần dòng chảy & nguồn phía trên',version:'flow-2026.11',
+    purpose:'Tìm nguồn có khả năng liên quan phía thượng lưu (~5–15 km) và đối tượng phía hạ lưu (~3–8 km).',
+    inputs:['Mạng đường nước OpenStreetMap','HydroRIVERS (lưu lượng trung bình nhiều năm)','Trạm triều KTTV (vùng triều)'],
+    rules:['Vùng triều: lần cả 2 chiều','Thuỷ điện không bao giờ là nguồn thải; vùng trên đập Trị An / Dầu Tiếng / Phước Hòa không coi là vùng triều','Qua đập / thuỷ điện: nguồn phía sau bị đánh dấu "có thể bị chặn"'],
+    validated:['Test hồi quy các kênh TP.HCM (Tham Lương, Nhiêu Lộc – Thị Nghè, Cần Giuộc)'],
+    not_validated:['Không biết trạng thái vận hành cống / đập','Đường nước OSM có thể đứt hoặc gắn nhãn sai','Chưa có 20 điểm được người địa phương xem lại'],last_review:'2026-11-25'},
+  {id:'geocode',name:'Định vị tin báo (thực thể địa danh)',version:'geocode-2026.11',
+    purpose:'Gắn toạ độ cho tin báo chí: tách tên sông/kênh/hồ khỏi tên tỉnh, sinh ứng viên + độ tin cậy, người duyệt chốt.',
+    inputs:['Tiêu đề + đoạn trích ≤ 300 ký tự','Danh bạ địa danh OSM','Nominatim'],
+    rules:['Bắt buộc khớp loại (sông ≠ tỉnh)','Dưới ngưỡng tin cậy → hàng chờ duyệt, không tự gán'],
+    validated:['Bộ 100 tin gắn nhãn tay: tin có tên nơi định vị được 76,3%, tự nhận sai 0, báo động giả 0'],
+    not_validated:['59% tin chỉ nêu tỉnh / chính sách – không định vị được','Sông dài chỉ ra 1 điểm đại diện'],last_review:'2026-11-26'},
+  {id:'pollution-map',name:'Bản đồ ô nhiễm sông kênh – mô hình kết hợp số đo',version:'pollution-map-2.0',
+    purpose:'Ước lượng mức ô nhiễm cho MỌI đoạn sông/kênh: mô hình nguồn thải v2 (như app Con Nước) làm nền, hiệu chỉnh bằng số đo thật của trạm quan trắc.',
+    inputs:['Mô hình v2 (pz_*: đoạn Trung bình/Cao; đoạn không có = Thấp)','Trạm quan trắc công khai có ≥ 2 chỉ tiêu chính thực đo (TP.HCM, MKDC/các Sở ĐBSCL…)','Số đo người dùng / đối tác đã duyệt','Mạng sông kênh OpenStreetMap'],
+    rules:['Số đo: QCVN 08:2023 A, B → Thấp · C → Trung bình · D → Cao; vượt Bảng 1 do ô nhiễm (Amoni, Nitrit, E.coli, kim loại) → Cao; Fe, Mn, Cl, F có thể tự nhiên → không nâng mức',
+      'Phần dư tại trạm (số đo − mô hình) lan ra xung quanh, giảm theo khoảng cách ~1,5 km; cùng sông / cùng mặt nước mạnh gấp 2,5 và tới 6 km; khác sông yếu (×0,3), ≤ 1,5 km; số đo cũ trọng số 0,35',
+      'Trạm gắn đúng sông: tên trạm chứa tên sông > trạm nằm trong mặt nước sông lớn > đoạn gần nhất ≤ 300 m','Mặt nước (sông lớn, hồ, ao): trạm bên trong > trung bình theo độ dài đường tim bên trong > mô hình trong mặt nước + hiệu chỉnh trạm','Trạm xả thải (đo ống xả) và nước dưới đất KHÔNG dùng'],
+    validated:['Test hồi quy (h4): đo trực tiếp, lan cùng dòng, giảm theo khoảng cách, gắn đúng sông','Thử thật khu Nhà Bè – quận 7: 189/189 đoạn có mức, sông Nhà Bè / Sài Gòn theo trạm mức D','Thử thật Thủ Đức: 356/356 đoạn, 553/553 mặt nước có mức'],
+    not_validated:['Các hệ số lan (1,5 km, ×2,5, 6 km) chọn theo kinh nghiệm – chưa hiệu chỉnh bằng số đo độc lập','Không tính hướng dòng chảy / triều khi lan số đo','Số đo định kỳ là 1 thời điểm – không đại diện cả năm','Số đo MKDC phần lớn 2021–2022 (số đo cũ)'],
+    last_review:'2026-11-26'},
+  {id:'salinity',name:'Bản tin mặn theo điểm',version:'salinity-brief-1.0',
+    purpose:'Cho biết trạm mặn gần nhất, số đo mới nhất, tuổi dữ liệu, xu hướng – để quyết định có cần đo tại chỗ.',
+    inputs:['Bản tin xâm nhập mặn KTTV (Smax kỳ bản tin) – lưu chuỗi từ 11/2026','Số đo đối tác đã duyệt'],
+    rules:['KHÔNG nội suy','Trạm > 20 km hoặc số liệu > 15 ngày → cảnh báo không đại diện'],
+    validated:[],not_validated:['Chuỗi mới bắt đầu 11/2026 – xu hướng chưa đủ mùa'],last_review:'2026-11-26'}];
+function modelCard({national=null}={}){return{generated:new Date().toISOString(),cards:CARDS,
+  live:national?{segments:national.segments,high:national.high,mid:national.mid,high_res_only:national.highResOnly,high_res_only_pct:national.highResOnlyPct,
+    note:'"Cao" chỉ do khu dân cư được hiển thị là "Trung bình – cần xác minh" trong bản đồ v2.'}:null,
+  not_doing:['Không dự báo nồng độ ô nhiễm','Không có quan trắc thời gian thực của riêng Con Nước','Không kết luận ai chịu trách nhiệm ô nhiễm','Không điều phối ứng cứu sự cố','Không nội suy độ mặn xa trạm','Không bán dữ liệu phái sinh từ OpenStreetMap']}}
+module.exports={modelCard,CARDS};

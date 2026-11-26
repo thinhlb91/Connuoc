@@ -1,0 +1,1 @@
+document.addEventListener("click",e=>{const b=e.target.closest("#mapLayers"),p=document.getElementById("layerPanel");if(p){if(b){const o=p.classList.toggle("hidden");b.setAttribute("aria-expanded",String(!o));return}e.target.closest("#layerPanel")||p.classList.add("hidden")}});

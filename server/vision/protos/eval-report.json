@@ -1,0 +1,123 @@
+{
+ "at": "2026-11-25T11:59:42.440Z",
+ "n": 354,
+ "top1": 0.652542372881356,
+ "top3": 0.8135593220338984,
+ "common": {
+  "n": 36,
+  "top1": 0.6944444444444444
+ },
+ "puffer": {
+  "n": 6,
+  "warned": 6
+ },
+ "falseAlarm": {
+  "n": 348,
+  "warned": 8
+ },
+ "avgMs": 0,
+ "worst": [
+  [
+   "lich",
+   0,
+   3
+  ],
+  [
+   "tramden",
+   0,
+   3
+  ],
+  [
+   "troi",
+   0,
+   3
+  ],
+  [
+   "dieuhong",
+   0,
+   3
+  ],
+  [
+   "ngat",
+   0,
+   3
+  ],
+  [
+   "coc",
+   0,
+   3
+  ],
+  [
+   "mangsong",
+   0,
+   3
+  ],
+  [
+   "romo",
+   0,
+   3
+  ],
+  [
+   "caho",
+   0,
+   3
+  ],
+  [
+   "hongvi",
+   0,
+   3
+  ],
+  [
+   "safe_scleropages",
+   0,
+   3
+  ],
+  [
+   "du",
+   0,
+   3
+  ]
+ ],
+ "confusions": [
+  [
+   "ngat→tre",
+   3
+  ],
+  [
+   "chien→uc",
+   2
+  ],
+  [
+   "troi→mevinh",
+   2
+  ],
+  [
+   "dieuhong→rophi",
+   2
+  ],
+  [
+   "mehoi→diec",
+   2
+  ],
+  [
+   "safe_scleropages→loc",
+   2
+  ],
+  [
+   "muc→mucong",
+   2
+  ],
+  [
+   "co→thungang",
+   2
+  ],
+  [
+   "chep→tra",
+   1
+  ],
+  [
+   "chep→taituong",
+   1
+  ]
+ ]
+}

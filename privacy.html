@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Con Nước – Chính sách quyền riêng tư</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1020;--card:#131B2E;--text:#E8EEF8;--mute:#93A0B8;--teal:#4FE3C1}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Manrope,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:8px 0 4px}h2{font-size:18px;margin:28px 0 8px;color:var(--teal)}
+.card{background:var(--card);border-radius:18px;padding:16px 18px;margin:12px 0}
+small,.mute{color:var(--mute)}a{color:var(--teal)}ul{padding-left:20px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:6px 4px;vertical-align:top;border-bottom:1px solid #1E2942}
+</style></head><body><main>
+<h1>Chính sách quyền riêng tư – Con Nước</h1>
+<p class="mute">Hiệu lực từ 22/11/2026 · áp dụng cho app Con Nước trên iOS và Android</p>
+
+<div class="card"><b>Tóm tắt:</b> Con Nước là công cụ dự báo giờ cá ăn, loài cá và chất lượng nước. App không có tài khoản, không quảng cáo, không theo dõi, không bán dữ liệu, không lưu nhật ký hay ảnh của bạn. Toạ độ bạn đang xem được gửi tới máy chủ Con Nước để tính dự báo rồi trả kết quả về. Ảnh bạn chụp trong mục Ống kính được gửi tới máy chủ Con Nước để phân tích tức thời rồi xoá, không lưu, không chuyển cho bên thứ ba.</div>
+
+<h2>1. Dữ liệu lưu trên máy bạn</h2>
+<p>Loài cá và hình thức câu đã chọn, vị trí đang xem, bản dự báo gần nhất (để vẫn xem được khi mất sóng). Lưu trong bộ nhớ của app; xoá app là xoá hết. App không có tính năng ghi nhật ký hay chia sẻ pha bắt. Khi mất sóng, ảnh Ống kính được giữ tạm trên máy (tối đa 2 ảnh, tự xoá sau khi có kết quả hoặc sau 24 giờ).</p>
+
+<h2>2. Vị trí và máy chủ tính toán</h2>
+<p>App xin quyền vị trí khi đang dùng để dự báo giờ cá ăn, thời tiết, thủy triều, loài cá và chất lượng nước quanh bạn. Không theo dõi nền.</p>
+<p>Toạ độ (hoặc khung bản đồ) được gửi tới máy chủ Con Nước để tính dự báo. Máy chủ không nhận tên, email hay mã định danh của bạn; kết quả chỉ được lưu đệm theo ô lưới bản đồ (không gắn với người dùng) để trả lời nhanh hơn cho lần sau. Máy chủ có thể gọi các dịch vụ dữ liệu công cộng ở mục 3 với toạ độ đó.</p>
+
+<h2>3. Ống kính: camera, ảnh và cảm biến</h2>
+<p>Ống kính có 4 chế độ. <b>Soi chỗ câu</b> và <b>Soi con cá</b>: ảnh được thu nhỏ còn 1024 điểm ảnh và mã hoá lại (bỏ toàn bộ thông tin EXIF, kể cả vị trí trong ảnh) rồi gửi tới máy chủ AI của Con Nước (Oracle Cloud, mô hình mã nguồn mở do Con Nước tự chạy). Ảnh chỉ nằm trong bộ nhớ khi xử lý, không ghi ra đĩa, không ghi nhật ký, không gửi cho dịch vụ AI bên ngoài; kết quả phân tích sâu (chỉ có chữ) được giữ tối đa 1 giờ để app lấy về. Để chống lạm dụng, app gửi kèm một mã ngẫu nhiên của máy (không gắn với danh tính) dùng để đếm lượt phân tích mỗi ngày.</p>
+<p><b>Đo dòng chảy</b> và <b>Kính câu</b> chạy hoàn toàn trên máy: hình camera, góc nghiêng (cảm biến chuyển động) và la bàn không rời điện thoại.</p>
+
+<h2>4. Dịch vụ bên thứ ba</h2>
+<table><tr><th>Dịch vụ</th><th>Để làm gì</th><th>Gửi gì</th></tr>
+<tr><td>Máy chủ Con Nước (Oracle Cloud), Supabase</td><td>Tính dự báo; dữ liệu loài cá, điểm câu, thủy triều, độ mặn, tin ô nhiễm, vùng nước ô nhiễm; phân tích ảnh Ống kính</td><td>Toạ độ / khung bản đồ đang xem; ảnh Ống kính (xoá ngay sau khi phân tích)</td></tr>
+<tr><td>Open-Meteo</td><td>Thời tiết, sóng (máy chủ gọi thay app)</td><td>Toạ độ</td></tr>
+<tr><td>Apple (app iOS), BigDataCloud (app Android)</td><td>Tên địa danh, bản đồ, ảnh vệ tinh</td><td>Toạ độ, ô bản đồ đang xem</td></tr>
+<tr><td>OpenStreetMap, OpenFreeMap, Esri (ArcGIS)</td><td>Bản đồ, ảnh vệ tinh, sông/kênh</td><td>Ô bản đồ đang xem</td></tr>
+<tr><td>GBIF, iNaturalist, OBIS</td><td>Ghi nhận loài cá</td><td>Khung toạ độ</td></tr>
+<tr><td>Wikimedia, iNaturalist</td><td>Ảnh loài cá</td><td>Tên loài</td></tr>
+<tr><td>Google Fonts (app Android)</td><td>Phông chữ</td><td>Yêu cầu tải phông</td></tr>
+</table>
+<p class="mute">Mỗi dịch vụ có chính sách riêng; như mọi trang web, họ thấy địa chỉ IP khi trả dữ liệu.</p>
+
+<h2>5. Thông báo</h2>
+<p>Nếu bạn bật “Nhắc trước giờ đẹp”, thông báo được lên lịch ngay trên máy; không có máy chủ đẩy thông báo.</p>
+
+<h2>6. Trẻ em</h2>
+<p>App không nhắm tới trẻ dưới 13 tuổi và không cố ý thu dữ liệu của trẻ.</p>
+
+<h2>7. Thông tin sức khoẻ, an toàn</h2>
+<p>Mục “Có nên ăn cá câu ở đây?” và đánh giá ô nhiễm là ước tính từ báo chí, bản đồ và mô hình, không phải kết quả xét nghiệm. Nhận diện cá (kể cả cảnh báo cá nóc, cá có gai độc) chỉ để tham khảo: chưa chắc chắn loài thì đừng ăn.</p>
+
+<h2>8. Xoá dữ liệu</h2>
+<p>Mọi dữ liệu của bạn chỉ nằm trên máy: xoá app là xoá hết. Máy chủ không giữ dữ liệu nào gắn với bạn.</p>
+
+<h1 lang="en" style="font-size:20px">Privacy Policy (English summary)</h1>
+<div class="card" lang="en">Con Nước is a forecasting tool with no accounts, ads, tracking, data sales, catch log or stored photos. Photos taken in the Lens tab are downscaled, stripped of EXIF and sent to the Con Nước AI server (self-hosted open-source models) for immediate analysis, then deleted – never stored or shared. While the app is open, the coordinates you are viewing are sent to the Con Nước server (Oracle Cloud / Supabase) to compute bite forecasts, weather, tides, species and water-quality estimates; the server calls public data services (Open-Meteo, GBIF, iNaturalist, OBIS, OpenStreetMap) with those coordinates and caches results per map grid cell, not per user. Settings and the last forecast are stored on your device only; deleting the app deletes them.</div>
+</main></body></html>

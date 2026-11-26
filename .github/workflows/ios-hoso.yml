@@ -1,0 +1,41 @@
+# App iOS "Hồ Sơ Con Nước" (ios-hoso/) – CHỈ CHẠY KHI BẤM TAY (repo private: máy Mac tốn gấp 10 lần phút Actions):
+# Actions → "App iOS Hồ Sơ" → Run workflow. Build cho máy ảo (kiểm tra biên dịch, không cần khoá Apple).
+name: App iOS Hồ Sơ
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-hoso-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chèn địa chỉ máy chủ / CSDL vào app (GitHub Secrets → chỗ giữ chỗ __CN_…__)
+        run: node server/config.js apply ios-hoso
+      - name: Chọn Xcode mới nhất
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Sinh project Xcode (XcodeGen)
+        working-directory: ios-hoso
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build cho máy ảo (kiểm tra biên dịch)
+        working-directory: ios-hoso
+        run: |
+          st=0
+          xcodebuild -project HoSo.xcodeproj -scheme HoSo -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || st=$?
+          grep -E "error:|warning: .*HoSo/|BUILD (SUCCEEDED|FAILED)" build.log | sort -u | head -150 || true
+          [ $st -ne 0 ] && tail -40 build.log
+          exit $st

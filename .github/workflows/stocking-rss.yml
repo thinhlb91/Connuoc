@@ -1,0 +1,42 @@
+# Hằng ngày: tin thả cá giống / tái tạo nguồn lợi thủy sản (Google News RSS → bài gốc) → CSDL (bảng stocking_news)
+name: Tin thả cá tái tạo
+on:
+  schedule:
+    - cron: '40 0 * * *'   # 07:40 giờ Việt Nam
+  workflow_dispatch:
+    inputs:
+      reprocess:
+        description: 'Đọc lại toàn bộ tin (1 = có)'
+        required: false
+        default: ''
+concurrency:
+  group: stocking-rss
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  # địa chỉ CSDL / máy chủ (không ghi trong repo công khai – xem server/config.js)
+  CN_SUPABASE_URL: ${{ secrets.CN_SUPABASE_URL }}
+  CN_SUPABASE_KEY: ${{ secrets.CN_SUPABASE_KEY }}
+  CN_API_URL: ${{ secrets.CN_API_URL }}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lấy trạng thái mới nhất từ CSDL
+        run: node tools/db_sync.js pull stocking geocache places_vn
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Đọc RSS & cập nhật
+        run: node tools/stocking_rss.js
+        env:
+          REPROCESS: ${{ github.event.inputs.reprocess }}
+      - name: Ghi kết quả vào CSDL
+        run: node tools/db_sync.js push stocking geocache
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
