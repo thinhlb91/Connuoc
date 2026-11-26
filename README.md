@@ -1,90 +1,74 @@
 <div align="center">
 
-<img src="icons/icon-512.png" width="112" alt="Con Nước" />
+<img src="icons/icon-512.png" width="96" alt="Con Nước" />
 
 # Con Nước
 
-### Câu cá & nước sạch cho Việt Nam
-**Fishing assistant & surface-water intelligence for Vietnam's rivers and canals**
+Trợ lý câu cá và thông tin chất lượng nước cho sông, kênh, rạch<br/>
+<sub>A fishing companion and water-quality information for rivers and canals</sub>
 
-<p>
-<img alt="iOS" src="https://img.shields.io/badge/iOS-SwiftUI-0A1020?logo=swift&logoColor=F05138" />
-<img alt="Android" src="https://img.shields.io/badge/Android-Capacitor-0A1020?logo=android&logoColor=3DDC84" />
-<img alt="Web" src="https://img.shields.io/badge/Web-PWA-0A1020?logo=pwa&logoColor=5A0FC8" />
-<img alt="Node.js" src="https://img.shields.io/badge/Node.js-22-0A1020?logo=nodedotjs&logoColor=5FA04E" />
-<img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres-0A1020?logo=supabase&logoColor=3FCF8E" />
-<img alt="OpenStreetMap" src="https://img.shields.io/badge/OpenStreetMap-Leaflet-0A1020?logo=openstreetmap&logoColor=7EBC6F" />
-<img alt="AI" src="https://img.shields.io/badge/AI-tự_chạy_·_self--hosted-0A1020?logo=pytorch&logoColor=EE4C2C" />
-<img alt="Tests" src="https://img.shields.io/badge/kiểm_thử-760%2B-4FE3C1" />
-</p>
-
-**[🇻🇳 Tiếng Việt](#-tiếng-việt)** · **[🇬🇧 English](#-english)**
+[Tiếng Việt](#tiếng-việt) · [English](#english)
 
 <br/>
 
-<img src="docs/images/showcase-connuoc.jpg" width="100%" alt="Con Nước – app câu cá: dự báo, bản đồ sông kênh, Ống kính AI" />
+<img src="docs/images/showcase-connuoc.jpg" width="100%" alt="Con Nước – app câu cá: dự báo, bản đồ sông kênh, Ống kính" />
 
-<img src="docs/images/showcase-hoso.jpg" width="100%" alt="Hồ Sơ Con Nước – app ô nhiễm nước: Hôm nay, bản đồ ô nhiễm, hồ sơ sự cố, trạm quan trắc" />
+<img src="docs/images/showcase-hoso.jpg" width="100%" alt="Hồ Sơ Con Nước – app theo dõi ô nhiễm nước: Hôm nay, bản đồ ô nhiễm, hồ sơ sự cố, trạm quan trắc" />
 
 </div>
 
 ---
 
-## 🇻🇳 Tiếng Việt
+## Tiếng Việt
 
-> **"Cá câu ở con kênh này có ăn được không?"**
->
-> Con Nước bắt đầu từ câu hỏi đó. Việt Nam có hàng nghìn kênh rạch nhỏ, nơi người dân câu cá, tưới rau, nuôi cá… nhưng **gần như không có số liệu quan trắc** cho từng đoạn kênh. Để trả lời, Con Nước ghép ba loại tín hiệu: **cấu trúc** (nguồn thải + dòng chảy), **sự kiện** (tin tức) và **quan sát** (ảnh chụp). Riêng lẻ thì yếu, gộp lại thì khớp với thực tế.
+Con Nước bắt đầu từ một câu hỏi rất đời thường của người đi câu: *cá câu ở con kênh này có ăn được không?*
 
-### ✨ Điểm nổi bật
+Để trả lời, cần biết đoạn kênh đó có ô nhiễm không – mà hầu hết kênh rạch nhỏ, nơi người dân câu cá, tưới rau, nuôi tôm cá, đều chưa có số liệu quan trắc. Dự án thử lấp khoảng trống đó bằng cách ghép những gì đang có: bản đồ nguồn thải và dòng chảy, tin báo, số đo công khai và ảnh chụp mặt nước. Mỗi nguồn riêng lẻ còn yếu; ghép lại, chúng cho một ước tính có lý do để người dùng tự cân nhắc.
 
-| | |
+**Mong muốn:** ai đứng cạnh một con kênh cũng biết được nước ở đó đang thế nào, vì sao, và nên làm gì.
+
+**Làm cho điều kiện ở đây:** kênh rạch chịu triều chảy hai chiều trong ngày, xâm nhập mặn ở đồng bằng sông Cửu Long, bản tin triều và mặn của KTTV, quy chuẩn QCVN 08:2023, tin báo tiếng Việt với tên kênh rạch, tên tỉnh cũ và mới, cùng các cổng quan trắc của từng địa phương.
+
+Dự án còn nhiều chỗ chưa đúng. Mọi đánh giá ô nhiễm là ước tính, không thay cho kết quả xét nghiệm.
+
+### Hai app
+
+**Con Nước** – app câu cá (iOS, Android, web)
+
+- Dự báo giờ cá ăn theo giờ trong 7 ngày, theo loài và cách câu; hệ số giờ được hiệu chỉnh từ các pha bắt thực tế.
+- Thuỷ triều từ bản tin KTTV (hiệu chỉnh lệch giờ so với mô hình quốc tế) và bản tin xâm nhập mặn.
+- Bản đồ sông, kênh, rạch, hồ, ao từ OpenStreetMap, nối thành mạng có hướng chảy và lưu lượng: chạm để xem ở đây có cá gì, bấm giữ để xem dòng chảy và nguồn ô nhiễm phía thượng lưu.
+- "Có nên ăn cá câu ở đây?": mô hình lan truyền ô nhiễm theo dòng chảy và triều; thiếu dữ liệu thì không báo là sạch.
+- Ống kính: soi chỗ câu, nhận diện cá, đo dòng chảy. Mô hình AI mã nguồn mở chạy trên máy chủ riêng; ảnh xử lý xong là xoá.
+
+**Hồ Sơ Con Nước** – app theo dõi ô nhiễm nước (iOS), cho hộ nuôi tôm cá, điểm lấy nước, phóng viên, cán bộ môi trường. Không cần đăng nhập.
+
+| Tab | Nội dung |
 |---|---|
-| 🎣 **Dự báo giờ cá ăn** | Theo giờ, 7 ngày, theo từng loài và cách câu: thời tiết, áp suất, gió, mặt trăng, con nước. Hệ số giờ học từ ~22.000 pha bắt thật. |
-| 🌊 **Thuỷ triều & độ mặn** | 17 trạm KTTV (tự đọc bản tin PDF, hiệu chỉnh lệch giờ so với mô hình quốc tế) + bản tin xâm nhập mặn ĐBSCL. |
-| 🗺️ **Bản đồ mọi sông kênh** | Sông, kênh, rạch, hồ, ao từ OpenStreetMap, nối thành mạng có hướng chảy và lưu lượng (HydroRIVERS). Chạm → "ở đây có cá gì"; bấm giữ → dòng chảy, nguồn ô nhiễm ngược dòng. |
-| 🐟 **Có nên ăn cá câu ở đây?** | Mô hình lan truyền ô nhiễm toàn quốc: tải lượng → pha loãng → phân huỷ theo thời gian nước chảy → triều đẩy ngược. Thiếu dữ liệu thì **không bao giờ báo "sạch"**. |
-| 📰 **Máy đọc tin ô nhiễm** | Quét báo 2 lần/ngày, trích loại sự cố (cá chết, xả thải, nước đen…), tên kênh sông, tỉnh (theo địa giới mới), tự định vị. Có kênh RSS công khai. |
-| 📷 **Ống kính AI** | Soi chỗ câu (tách mặt nước, khử phản chiếu, đo rác nổi), nhận diện cá (125 loài phổ biến, tra 12.400 loài thế giới), đo dòng chảy và "kính câu" chạy ngay trên máy. AI mã nguồn mở **tự chạy**, không thuê API; ảnh xử lý trong RAM rồi xoá. |
-| 📡 **7.500+ trạm quan trắc** | 16 nguồn công khai (TP.HCM, Cần Thơ, Cà Mau, MRC, KTTV, MKDC…), chuẩn hoá về một bảng, **lưu cả chuỗi số đo** để vẽ diễn biến. Phân loại theo QCVN 08:2023. |
-| 🗂️ **App Hồ Sơ Con Nước** | App thứ hai cho ô nhiễm nước: sự kiện, bản đồ ô nhiễm mọi sông kênh (mô hình + số đo), thẻ điểm, hồ sơ sự cố (giả thuyết, bằng chứng, chia sẻ), theo dõi điểm + cảnh báo. |
+| Hôm nay | Cảnh báo, điểm đang theo dõi, sự kiện mới (toàn quốc và quanh tôi), hồ sơ đang mở, độ mới của dữ liệu |
+| Sự kiện | Tin cá chết, xả thải, nước đen đã định vị, kèm bài gốc; từ một sự kiện có thể tạo hồ sơ |
+| Bản đồ | Mức ô nhiễm theo từng đoạn sông kênh (mô hình kết hợp số đo); chế độ Xem, Thẻ điểm, Bán kính, Vẽ vùng |
+| Hồ sơ | Hồ sơ sự cố: nguồn phía thượng lưu, đối tượng phía hạ lưu, điểm lấy mẫu đề xuất, các giả thuyết cạnh tranh (luôn ít nhất 2), việc cần làm, bằng chứng; xuất PDF / CSV, link chia sẻ có hạn |
+| Thêm | Theo dõi điểm và luật cảnh báo, trạm quan trắc công khai với biểu đồ diễn biến (WQI, QCVN 08:2023), số đo và nhập CSV |
 
-### 🗂️ Hồ Sơ Con Nước – app ô nhiễm nước
+### Kiến trúc
 
-App thứ hai (iOS, SwiftUI) dành cho người cần **theo dõi và xác minh ô nhiễm**: hộ nuôi tôm cá, điểm lấy nước tưới, phóng viên, cán bộ môi trường. Công khai, **không cần đăng nhập** (định danh theo máy).
-
-| Tab | Làm gì |
-|---|---|
-| ☀️ **Hôm nay** | Cảnh báo chưa đọc, điểm đang theo dõi, sự kiện mới (toàn quốc + quanh tôi ≤ 20 km), hồ sơ đang mở, độ mới của dữ liệu |
-| 📰 **Sự kiện** | Tin cá chết / xả thải / nước đen đã định vị, mức độ, nguồn bài gốc; mở một sự kiện → "Tạo hồ sơ" |
-| 🗺️ **Bản đồ** | Mức ô nhiễm **mọi đoạn sông kênh** (mô hình + số đo). 4 chế độ: Xem · **Thẻ điểm** (mức + căn cứ) · Bán kính · Vẽ vùng |
-| 📁 **Hồ sơ** | Hồ sơ sự cố: tổng quan (nguồn phía thượng lưu, đối tượng phía hạ lưu, điểm lấy mẫu đề xuất), **giả thuyết cạnh tranh** (luôn ≥ 2), việc cần làm, bằng chứng, nhật ký; xuất PDF / CSV, link chia sẻ có hạn |
-| ⋯ **Thêm** | Theo dõi điểm + luật cảnh báo, 7.500+ trạm quan trắc công khai + biểu đồ diễn biến (WQI, QCVN 08:2023), số đo & nhập CSV, trạm của tôi, duyệt vị trí tin |
-
-### 📊 Con số
-
-| ~51.000 | 7.500+ | 125 / 12.400 | ~22.000 | 760+ | ~0 đ |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| ghi nhận cá có toạ độ (iNaturalist, GBIF) | trạm / điểm quan trắc từ 16 nguồn | loài nhận diện bằng ảnh / loài tra cứu | pha bắt dùng để hiệu chỉnh giờ cá ăn | mục kiểm thử tự động | chi phí hạ tầng mỗi tháng (gói miễn phí) |
-
-### 🏗️ Kiến trúc
-
-Repo chứa **2 app** dùng chung một máy chủ và một CSDL:
+Hai app dùng chung một máy chủ và một CSDL.
 
 ```mermaid
 flowchart LR
-  subgraph Apps["📱 Ứng dụng"]
-    A1["Con Nước<br/>iOS SwiftUI · Android Capacitor · Web PWA"]
-    A2["Hồ Sơ Con Nước<br/>iOS SwiftUI"]
+  subgraph Apps["Ứng dụng"]
+    A1["Con Nước<br/>iOS · Android · Web"]
+    A2["Hồ Sơ Con Nước<br/>iOS"]
   end
-  subgraph Server["🖥️ Máy chủ (server/api.js)"]
+  subgraph Server["Máy chủ (server/api.js)"]
     V1["/v1/call<br/>engine dự báo"]
     V2["/v2/*<br/>lớp bằng chứng"]
-    VI["/v1/vision<br/>Ống kính AI"]
+    VI["/v1/vision<br/>Ống kính"]
   end
-  DB[("🗄️ Supabase<br/>Postgres + RLS")]
-  JOBS["⏱️ Job dữ liệu<br/>cron máy chủ + GitHub Actions"]
-  SRC["🌐 Dữ liệu mở<br/>Open-Meteo · OSM · KTTV<br/>GBIF · iNaturalist · MRC…"]
+  DB[("Supabase<br/>Postgres + RLS")]
+  JOBS["Job dữ liệu<br/>cron máy chủ + GitHub Actions"]
+  SRC["Dữ liệu mở<br/>Open-Meteo · OSM · KTTV · GBIF…"]
   A1 -->|HTTPS| V1
   A1 --> VI
   A2 -->|HTTPS| V2
@@ -94,18 +78,21 @@ flowchart LR
   SRC --> Server
 ```
 
-| | **Con Nước** – app câu cá | **Hồ Sơ Con Nước** – app ô nhiễm nước |
-|---|---|---|
-| Nền tảng | iOS (SwiftUI, `ios-native/`), Android (Capacitor, `mobile/`), web | iOS (SwiftUI, `ios-hoso/`) – web, Android làm sau |
-| Máy chủ | `/v1` (engine dự báo) + `/v2` | `/v2` (lớp bằng chứng) |
-| Tính năng chính | Dự báo cá ăn theo giờ 7 ngày theo loài, thời tiết, thuỷ triều KTTV, con nước, bản đồ vùng nước + loài, có nên ăn cá câu ở đây, Ống kính (nhận diện cá / soi chỗ câu) | **Hôm nay** (tổng quan), **Sự kiện** ô nhiễm (tin báo đã định vị), **Bản đồ** ô nhiễm mọi sông kênh (mô hình + số đo), thẻ điểm, tra bán kính / vùng vẽ, **Hồ sơ** sự cố, theo dõi điểm + cảnh báo, trạm quan trắc công khai + biểu đồ diễn biến, nhập số đo |
-
-- **Một engine, mọi nền tảng**: mã dự báo viết một lần trong `src/`. Web/Android chạy trực tiếp; máy chủ chạy bản đầy đủ `server/engine.js`; app iOS chỉ mang client mỏng `src/client.js` và gọi máy chủ (có lưu bản gần nhất khi mất sóng).
+- **Một engine cho mọi nền tảng**: mã dự báo viết một lần trong `src/`. Web/Android chạy trực tiếp; máy chủ chạy bản đầy đủ `server/engine.js`; app iOS chỉ mang client mỏng `src/client.js` và gọi máy chủ (lưu bản gần nhất khi mất sóng).
 - **Máy chủ** tự `git pull` và khởi động lại khi `server/engine.js`, `server/api.js`, `server/intel/*.js` đổi.
-- **/v2** cần mã thiết bị (`x-device-id`, 16–64 ký tự) cho app công khai, hoặc khoá API (`x-api-key`) cho đối tác / người duyệt. Danh sách đường dẫn: `server/intel/routes.js`. Trả gzip.
-- **Không có bí mật trong repo**: không khoá, không địa chỉ máy chủ hay CSDL. Cấu hình bằng `CN_SUPABASE_URL`, `CN_SUPABASE_KEY`, `CN_API_URL` – xem [`docs/CAU_HINH.md`](docs/CAU_HINH.md). Test `s1` chặn việc lỡ ghi vào.
+- **/v2** cần mã thiết bị (`x-device-id`) cho app công khai, hoặc khoá API (`x-api-key`) cho đối tác / người duyệt. Danh sách đường dẫn: `server/intel/routes.js`.
+- **Repo không chứa khoá, địa chỉ máy chủ hay CSDL**. Cấu hình bằng `CN_SUPABASE_URL`, `CN_SUPABASE_KEY`, `CN_API_URL` – xem [`docs/CAU_HINH.md`](docs/CAU_HINH.md).
 
-### 🚀 Bắt đầu nhanh
+| Lớp | Công nghệ |
+|---|---|
+| App | SwiftUI + MapKit + Charts (iOS) · JavaScript + Leaflet (web/PWA) · Capacitor (Android) |
+| Engine | JavaScript dùng chung; JavaScriptCore trên iOS, `vm` trên máy chủ |
+| Máy chủ | Node.js 22, Caddy, systemd, cron |
+| AI | CLIPSeg, Florence-2, BioCLIP 2, Qwen3-VL (llama.cpp), chạy CPU |
+| Dữ liệu | Supabase (Postgres, RLS, PostgREST), OpenStreetMap / Overpass, HydroRIVERS, osmium |
+| Vận hành | Oracle Cloud Always Free (ARM) + GitHub Actions, dự phòng lẫn nhau |
+
+### Chạy thử
 
 Cần Node 22, Python 3.
 
@@ -116,24 +103,11 @@ cd src && npm install --no-save leaflet@1.9.4 esbuild@0.24.2 && python3 build.py
 bash tests/run.sh                              # mọi test (hoặc: bash tests/run.sh p1 web)
 ```
 
-`build.py` sinh `index.html`, `assets/`, `server/engine.js`, `ios-native/ConNuoc/Resources/engine.js`.
+- CSDL: tạo dự án Supabase, áp lần lượt `supabase/migrations/`, nạp dữ liệu tham khảo bằng `tools/ref_build.js`.
+- Máy chủ: `ops/oracle/setup.sh` + `api-setup.sh` – xem [`ops/oracle/README.md`](ops/oracle/README.md).
+- App iOS: `./ios-native/open-xcode.sh` (Con Nước), `./ios-hoso/open-xcode.sh` (Hồ Sơ) – xem [`docs/BUILD_2_APP_IOS.md`](docs/BUILD_2_APP_IOS.md). Android: `mobile/` ([`docs/mobile-store.md`](docs/mobile-store.md)).
 
-- **Tự dựng CSDL**: tạo dự án Supabase, áp lần lượt `supabase/migrations/` (SQL Editor; chạy lại không sao), nạp dữ liệu tham khảo bằng `tools/ref_build.js`.
-- **Tự dựng máy chủ**: `ops/oracle/setup.sh` + `api-setup.sh` (Ubuntu ARM, HTTPS tự động bằng Caddy) – chi tiết [`ops/oracle/README.md`](ops/oracle/README.md).
-- **2 app iOS trên Mac**: `./ios-native/open-xcode.sh` (Con Nước) · `./ios-hoso/open-xcode.sh` (Hồ Sơ) – từng bước: [`docs/BUILD_2_APP_IOS.md`](docs/BUILD_2_APP_IOS.md). Android: `mobile/` ([`docs/mobile-store.md`](docs/mobile-store.md)).
-
-### 🧰 Công nghệ
-
-| Lớp | Dùng gì |
-|---|---|
-| App | SwiftUI + MapKit + Charts (iOS, không thư viện ngoài) · JavaScript thuần + Leaflet (web/PWA) · Capacitor (Android) |
-| Engine | JavaScript dùng chung; JavaScriptCore trên iOS, `vm` trên máy chủ |
-| Máy chủ | Node.js 22 (không framework), Caddy (HTTPS), systemd, cron |
-| AI | CLIPSeg, Florence-2, BioCLIP 2, Qwen3-VL (llama.cpp) – CPU, tự chạy |
-| Dữ liệu | Supabase (Postgres, RLS, PostgREST), OpenStreetMap / Overpass, HydroRIVERS, vector tile, osmium |
-| Vận hành | Oracle Cloud Always Free (ARM) + GitHub Actions, dự phòng lẫn nhau |
-
-### 🔬 Chi tiết kỹ thuật
+### Chi tiết kỹ thuật
 
 <details>
 <summary><b>Bản đồ ô nhiễm & đánh giá</b></summary>
@@ -207,90 +181,76 @@ Repo chỉ chứa code; dữ liệu nằm trong CSDL. Áp migration theo thứ t
 
 </details>
 
-### 🔒 Quyền riêng tư
+### Quyền riêng tư
 
-Không tài khoản, không quảng cáo, không theo dõi, không bán dữ liệu. Toạ độ chỉ dùng để tính dự báo, máy chủ đệm kết quả theo ô lưới bản đồ, không theo người dùng. Ảnh Ống kính được thu nhỏ, bỏ EXIF, phân tích trong RAM rồi xoá. Chi tiết: [`privacy.html`](privacy.html).
+Không tài khoản, không quảng cáo, không theo dõi. Toạ độ chỉ dùng để tính dự báo; máy chủ đệm kết quả theo ô lưới bản đồ, không theo người dùng. Ảnh Ống kính được thu nhỏ, bỏ EXIF, phân tích trong bộ nhớ rồi xoá. Chi tiết: [`privacy.html`](privacy.html).
 
-> ⚠️ Đánh giá ô nhiễm và "có nên ăn cá" là **ước tính** từ bản đồ, mô hình và báo chí – không phải kết quả xét nghiệm. Nhận diện cá chỉ để tham khảo: chưa chắc loài thì đừng ăn.
+Đánh giá ô nhiễm và "có nên ăn cá" là ước tính từ bản đồ, mô hình và tin báo – không phải kết quả xét nghiệm. Nhận diện cá chỉ để tham khảo: chưa chắc loài thì đừng ăn.
 
-### 📚 Tài liệu
+### Tài liệu
 
 | Tệp | Nội dung |
 |---|---|
-| [`docs/CAU_HINH.md`](docs/CAU_HINH.md) | Cấu hình máy chủ / CSDL (đọc đầu tiên khi tự dựng) |
-| [`docs/CAU_CA_CHI_TIET.md`](docs/CAU_CA_CHI_TIET.md) | App câu cá: triều KTTV, loài ≤ 6 tháng, vùng nước, có nên ăn cá, dòng chảy, vùng ô nhiễm tính sẵn |
-| [`docs/ONG_KINH.md`](docs/ONG_KINH.md) | Ống kính (camera AI): mô hình, khử phản chiếu, kiểm định |
+| [`docs/CAU_HINH.md`](docs/CAU_HINH.md) | Cấu hình máy chủ / CSDL |
+| [`docs/CAU_CA_CHI_TIET.md`](docs/CAU_CA_CHI_TIET.md) | App câu cá: triều, loài, vùng nước, có nên ăn cá, dòng chảy, vùng ô nhiễm |
+| [`docs/ONG_KINH.md`](docs/ONG_KINH.md) | Ống kính: mô hình, khử phản chiếu, kiểm định |
 | [`docs/BUILD_2_APP_IOS.md`](docs/BUILD_2_APP_IOS.md) | Build 2 app iOS |
-| [`docs/supabase.md`](docs/supabase.md), [`ops/oracle/README.md`](ops/oracle/README.md) | CSDL, máy chủ & job |
+| [`docs/supabase.md`](docs/supabase.md), [`ops/oracle/README.md`](ops/oracle/README.md) | CSDL, máy chủ và job |
 | [`ios-native/README.md`](ios-native/README.md), [`ios-hoso/README.md`](ios-hoso/README.md), [`docs/mobile-store.md`](docs/mobile-store.md) | Từng app |
-
-### 🤝 Đóng góp
-
-Rất hoan nghênh báo lỗi, góp ý và pull request – nhất là **dữ liệu**: điểm ô nhiễm bạn biết, nguồn quan trắc công khai chưa có, ảnh kênh rạch (có đồng ý) để kiểm định Ống kính.
-
-1. Fork, tạo nhánh, sửa trong `src/` / `server/` / `tools/`.
-2. `cd src && python3 build.py` rồi `bash tests/run.sh` tới khi đạt hết.
-3. **Không** đưa địa chỉ máy chủ, khoá hay `config.local.json` vào commit (test `s1` sẽ chặn).
-
-### 🙏 Dữ liệu & ghi công
-
-Open-Meteo · OpenStreetMap & OpenFreeMap · HydroRIVERS (WWF) · Trung tâm Dự báo KTTV Quốc gia · Sở NN&MT TP.HCM, Cần Thơ, Cà Mau · MRC · MKDC · Viện Kỹ thuật Biển · GBIF · iNaturalist · OBIS · FishBase · Tedesco et al. (2017) – giấy phép từng nguồn ghi trong app và `/v2/datasets`.
 
 ---
 
-## 🇬🇧 English
+## English
 
-> **"Is the fish I just caught in this canal safe to eat?"**
->
-> Con Nước ("the tide" in Vietnamese) started from that question. Vietnam has thousands of small canals where people fish, irrigate and farm fish – yet **almost none of them are monitored**. Con Nước answers by fusing three kinds of signals: **structure** (pollution sources + flow), **events** (news reports) and **observations** (photos). Each is weak alone; together they match what is reported on the ground.
+Con Nước began with an everyday question from people who fish: *is the fish from this canal safe to eat?*
 
-### ✨ Highlights
+Answering it means knowing whether that stretch of water is polluted – yet most small canals, where people fish, water vegetables and farm shrimp, have no monitoring data. The project tries to fill that gap with what already exists: maps of pollution sources and flow, news reports, public measurements and photos of the water. Each source is weak on its own; combined, they give an estimate with reasons that people can weigh for themselves.
 
-| | |
+**The aim:** anyone standing by a canal should be able to know what the water there is like, why, and what to do.
+
+**Built for local conditions:** tidal canals that flow both ways within a day, salinity intrusion in the Mekong Delta, the national tide and salinity bulletins (KTTV), the QCVN 08:2023 water-quality standard, Vietnamese-language news with local canal names and old and new province names, and each province's monitoring portal.
+
+There is still a lot to get right. All pollution assessments are estimates, not lab results.
+
+### Two apps
+
+**Con Nước** – fishing app (iOS, Android, web)
+
+- Hourly bite forecast for 7 days, per species and fishing method; hour-of-day factors calibrated from real catches.
+- Tides from official KTTV bulletins (time offset calibrated against global models) and salinity-intrusion bulletins.
+- A map of rivers, canals, lakes and ponds from OpenStreetMap, stitched into a network with flow direction and discharge: tap to see which fish live there, long-press to see the flow path and upstream pollution sources.
+- "Is it safe to eat fish caught here?": a pollution-transport model that follows flow and tides; missing data never reads as clean.
+- Lens: fishing-spot scan, fish identification, flow measurement. Open-source AI models run on a self-hosted server; photos are deleted after processing.
+
+**Hồ Sơ Con Nước** – water-pollution monitoring app (iOS), for fish and shrimp farmers, water intakes, journalists and local environmental officers. No login.
+
+| Tab | Content |
 |---|---|
-| 🎣 **Bite forecast** | Hourly, 7 days, per species and fishing method: weather, pressure, wind, moon, tides. Hour-of-day factors learned from ~22,000 real catches. |
-| 🌊 **Tides & salinity** | 17 national tide stations (parsed from official PDF bulletins, time offset calibrated against global models) + Mekong Delta salinity intrusion bulletins. |
-| 🗺️ **Every river and canal** | Rivers, canals, lakes and ponds from OpenStreetMap, stitched into a directed flow network with discharge (HydroRIVERS). Tap → "which fish live here"; long-press → flow path and upstream pollution sources. |
-| 🐟 **Safe to eat?** | Nationwide pollution-transport model: load → dilution → decay over travel time → tidal back-flow. Missing data **never yields "clean"**. |
-| 📰 **News reader** | Scans Vietnamese news twice a day, extracts incident type (fish kill, illegal discharge, black water…), water body and province (current boundaries after the 2025 merger), then geocodes. Public RSS feed. |
-| 📷 **AI Lens** | Fishing-spot scan (water segmentation, glare removal, floating-trash ratio), fish ID (125 common species, lookup across 12,400 species worldwide), on-device flow meter and "fishing scope". Open-source models, **self-hosted** – no paid AI API; photos processed in RAM, then deleted. |
-| 📡 **7,500+ monitoring stations** | 16 public sources normalised into one table, **full time series stored** for trend charts. Classified against Vietnam's QCVN 08:2023 standard. |
-| 🗂️ **Hồ Sơ Con Nước app** | A second app focused on water pollution: incidents, pollution map for every waterway (model + measurements), site cards, case files (hypotheses, evidence, sharing), watch points and alerts. |
+| Today | Alerts, watched sites, new incidents (nationwide and nearby), open case files, data freshness |
+| Events | Geolocated fish-kill, discharge and black-water reports with source articles; a case can be opened from any event |
+| Map | Pollution level per waterway segment (model combined with measurements); View, Site card, Radius and Draw modes |
+| Cases | Incident files: upstream sources, downstream receptors, suggested sampling points, competing hypotheses (always at least 2), tasks, evidence; PDF / CSV export, expiring share links |
+| More | Watch points and alert rules, public monitoring stations with trend charts (WQI, QCVN 08:2023), measurements and CSV import |
 
-### 🗂️ Hồ Sơ Con Nước – water-pollution app
+### Architecture
 
-A second iOS app (SwiftUI) for people who need to **monitor and verify pollution**: shrimp and fish farmers, irrigation intakes, journalists, local environmental officers. Public, **no login** (device-based id).
+Both apps share one server and one database (diagram above).
 
-| Tab | What it does |
-|---|---|
-| ☀️ **Today** | Unread alerts, watched sites, new incidents (nationwide + within 20 km), open case files, data freshness |
-| 📰 **Events** | Geolocated fish-kill / discharge / black-water reports with severity and source articles; open one → "Create case" |
-| 🗺️ **Map** | Pollution level for **every waterway segment** (model + measurements). Four modes: View · **Site card** (level + evidence) · Radius · Draw area |
-| 📁 **Cases** | Incident case files: overview (upstream sources, downstream receptors, suggested sampling points), **competing hypotheses** (always ≥ 2), tasks, evidence, log; PDF / CSV export, expiring share links |
-| ⋯ **More** | Watch points + alert rules, 7,500+ public monitoring stations with trend charts (WQI, QCVN 08:2023), measurements & CSV import, my stations, review queue |
-
-### 📊 By the numbers
-
-| ~51,000 | 7,500+ | 125 / 12,400 | ~22,000 | 760+ | ~$0 |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| geolocated fish records (iNaturalist, GBIF) | monitoring stations from 16 sources | species identified by photo / species searchable | catches used to calibrate bite hours | automated test checks | monthly infrastructure cost (free tiers) |
-
-### 🏗️ Architecture
-
-Two apps share one server and one database (see the diagram above):
-
-| | **Con Nước** – fishing app | **Hồ Sơ Con Nước** – water-pollution app |
-|---|---|---|
-| Platforms | iOS (SwiftUI, `ios-native/`), Android (Capacitor, `mobile/`), web | iOS (SwiftUI, `ios-hoso/`) – web & Android later |
-| Server | `/v1` (forecast engine) + `/v2` | `/v2` (evidence layer) |
-| Main features | Hourly 7-day bite forecast per species, weather, official tides, water map + species, "safe to eat here?", AI Lens | **Today** overview, pollution **events**, pollution **map** for every waterway, site cards, radius / polygon queries, incident **case files**, watch points + alerts, public stations + trend charts, measurement entry |
-
-- **One engine, every platform**: the forecast code lives once in `src/`. Web/Android run it directly; the server runs the full build `server/engine.js`; the iOS app ships a thin client `src/client.js` that calls the server (with offline cache).
+- **One engine for every platform**: the forecast code lives once in `src/`. Web/Android run it directly; the server runs the full build `server/engine.js`; the iOS app ships a thin client `src/client.js` that calls the server (with an offline cache).
 - The **server** self-updates with `git pull` and restarts when `server/engine.js`, `server/api.js` or `server/intel/*.js` change.
-- **/v2** requires a device id (`x-device-id`, 16–64 chars) for public apps, or an API key (`x-api-key`) for partners / reviewers. Routes: `server/intel/routes.js`. Responses are gzipped.
-- **No secrets in this repo**: no keys, no server or database addresses. Configure with `CN_SUPABASE_URL`, `CN_SUPABASE_KEY`, `CN_API_URL` – see [`docs/CAU_HINH.md`](docs/CAU_HINH.md) (Vietnamese). Test `s1` blocks accidental leaks.
+- **/v2** requires a device id (`x-device-id`) for public apps, or an API key (`x-api-key`) for partners / reviewers. Routes: `server/intel/routes.js`.
+- **No keys, server or database addresses in this repo.** Configure with `CN_SUPABASE_URL`, `CN_SUPABASE_KEY`, `CN_API_URL` – see [`docs/CAU_HINH.md`](docs/CAU_HINH.md) (Vietnamese).
 
-### 🚀 Quick start
+| Layer | Tools |
+|---|---|
+| Apps | SwiftUI + MapKit + Charts (iOS) · JavaScript + Leaflet (web/PWA) · Capacitor (Android) |
+| Engine | Shared JavaScript; JavaScriptCore on iOS, Node `vm` on the server |
+| Server | Node.js 22, Caddy, systemd, cron |
+| AI | CLIPSeg, Florence-2, BioCLIP 2, Qwen3-VL (llama.cpp), CPU-only |
+| Data | Supabase (Postgres, RLS, PostgREST), OpenStreetMap / Overpass, HydroRIVERS, osmium |
+| Ops | Oracle Cloud Always Free (ARM) + GitHub Actions, each a fallback for the other |
+
+### Getting started
 
 Requires Node 22 and Python 3.
 
@@ -301,24 +261,11 @@ cd src && npm install --no-save leaflet@1.9.4 esbuild@0.24.2 && python3 build.py
 bash tests/run.sh                              # all tests (or: bash tests/run.sh p1 web)
 ```
 
-`build.py` generates `index.html`, `assets/`, `server/engine.js` and `ios-native/ConNuoc/Resources/engine.js`.
+- Database: create a Supabase project, apply `supabase/migrations/` in order, load reference data with `tools/ref_build.js`.
+- Server: `ops/oracle/setup.sh` + `api-setup.sh` – see [`ops/oracle/README.md`](ops/oracle/README.md).
+- iOS apps: `./ios-native/open-xcode.sh` (Con Nước), `./ios-hoso/open-xcode.sh` (Hồ Sơ) – see [`docs/BUILD_2_APP_IOS.md`](docs/BUILD_2_APP_IOS.md). Android: `mobile/` ([`docs/mobile-store.md`](docs/mobile-store.md)).
 
-- **Database**: create a Supabase project, apply `supabase/migrations/` in order (SQL Editor; idempotent), load reference data with `tools/ref_build.js`.
-- **Server**: `ops/oracle/setup.sh` + `api-setup.sh` (Ubuntu ARM, automatic HTTPS via Caddy) – see [`ops/oracle/README.md`](ops/oracle/README.md).
-- **iOS apps (Mac)**: `./ios-native/open-xcode.sh` (Con Nước) · `./ios-hoso/open-xcode.sh` (Hồ Sơ) – [`docs/BUILD_2_APP_IOS.md`](docs/BUILD_2_APP_IOS.md). Android: `mobile/` ([`docs/mobile-store.md`](docs/mobile-store.md)).
-
-### 🧰 Tech stack
-
-| Layer | Tools |
-|---|---|
-| Apps | SwiftUI + MapKit + Charts (iOS, zero third-party deps) · vanilla JavaScript + Leaflet (web/PWA) · Capacitor (Android) |
-| Engine | Shared JavaScript; JavaScriptCore on iOS, Node `vm` on the server |
-| Server | Node.js 22 (no framework), Caddy (HTTPS), systemd, cron |
-| AI | CLIPSeg, Florence-2, BioCLIP 2, Qwen3-VL (llama.cpp) – CPU-only, self-hosted |
-| Data | Supabase (Postgres, RLS, PostgREST), OpenStreetMap / Overpass, HydroRIVERS, vector tiles, osmium |
-| Ops | Oracle Cloud Always Free (ARM) + GitHub Actions, each a fallback for the other |
-
-### 🔬 Technical details
+### Technical details
 
 <details>
 <summary><b>Pollution map & assessment</b></summary>
@@ -390,27 +337,10 @@ This repo holds code only; data lives in the database. Apply migrations in order
 
 </details>
 
-### 🔒 Privacy
+### Privacy
 
-No accounts, no ads, no tracking, no data sales. Coordinates are only used to compute forecasts; the server caches results per map grid cell, never per user. Lens photos are downscaled, stripped of EXIF, analysed in RAM, then deleted. Details: [`privacy.html`](privacy.html).
+No accounts, no ads, no tracking. Coordinates are only used to compute forecasts; the server caches results per map grid cell, not per user. Lens photos are downscaled, stripped of EXIF, analysed in memory, then deleted. Details: [`privacy.html`](privacy.html).
 
-> ⚠️ Pollution levels and "safe to eat" are **estimates** from maps, models and news – not lab results. Fish identification is for reference only: if unsure of the species, don't eat it.
+Pollution levels and "safe to eat" are estimates from maps, models and news – not lab results. Fish identification is for reference only: if unsure of the species, don't eat it.
 
-### 🤝 Contributing
-
-Issues, ideas and pull requests are welcome – especially **data**: pollution hotspots you know, public monitoring sources we are missing, canal photos (with consent) to validate the Lens.
-
-1. Fork, branch, edit `src/` / `server/` / `tools/`.
-2. `cd src && python3 build.py`, then `bash tests/run.sh` until everything passes.
-3. **Never** commit server addresses, keys or `config.local.json` (test `s1` will catch it).
-
-Code comments and most docs are in Vietnamese – feel free to open issues in English.
-
-### 🙏 Data & credits
-
-Open-Meteo · OpenStreetMap & OpenFreeMap · HydroRIVERS (WWF) · Vietnam National Center for Hydro-Meteorological Forecasting · Departments of Agriculture & Environment of Ho Chi Minh City, Cần Thơ, Cà Mau · Mekong River Commission · MKDC · Institute of Coastal Engineering · GBIF · iNaturalist · OBIS · FishBase · Tedesco et al. (2017) – per-source licences are shown in the app and at `/v2/datasets`.
-
-<div align="center">
-<br/>
-<sub>Làm ở Việt Nam, cho kênh rạch Việt Nam 🇻🇳 · Made in Vietnam, for Vietnam's waterways</sub>
-</div>
+Code comments and most docs are in Vietnamese.
