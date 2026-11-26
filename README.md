@@ -22,11 +22,9 @@
 
 <br/>
 
-<img src="docs/images/forecast.jpg" width="250" alt="Dự báo 7 ngày" />&nbsp;
-<img src="docs/images/map.jpg" width="250" alt="Bản đồ sông kênh" />&nbsp;
-<img src="docs/images/lens.jpg" width="250" alt="Ống kính AI" />
+<img src="docs/images/showcase-connuoc.jpg" width="100%" alt="Con Nước – app câu cá: dự báo, bản đồ sông kênh, Ống kính AI" />
 
-<sub>Dự báo giờ cá ăn 7 ngày · Bản đồ mọi sông, kênh, rạch · Ống kính AI soi chỗ câu</sub>
+<img src="docs/images/showcase-hoso.jpg" width="100%" alt="Hồ Sơ Con Nước – app ô nhiễm nước: Hôm nay, bản đồ ô nhiễm, hồ sơ sự cố, trạm quan trắc" />
 
 </div>
 
@@ -50,6 +48,18 @@
 | 📷 **Ống kính AI** | Soi chỗ câu (tách mặt nước, khử phản chiếu, đo rác nổi), nhận diện cá (125 loài phổ biến, tra 12.400 loài thế giới), đo dòng chảy và "kính câu" chạy ngay trên máy. AI mã nguồn mở **tự chạy**, không thuê API; ảnh xử lý trong RAM rồi xoá. |
 | 📡 **7.500+ trạm quan trắc** | 16 nguồn công khai (TP.HCM, Cần Thơ, Cà Mau, MRC, KTTV, MKDC…), chuẩn hoá về một bảng, **lưu cả chuỗi số đo** để vẽ diễn biến. Phân loại theo QCVN 08:2023. |
 | 🗂️ **App Hồ Sơ Con Nước** | App thứ hai cho ô nhiễm nước: sự kiện, bản đồ ô nhiễm mọi sông kênh (mô hình + số đo), thẻ điểm, hồ sơ sự cố (giả thuyết, bằng chứng, chia sẻ), theo dõi điểm + cảnh báo. |
+
+### 🗂️ Hồ Sơ Con Nước – app ô nhiễm nước
+
+App thứ hai (iOS, SwiftUI) dành cho người cần **theo dõi và xác minh ô nhiễm**: hộ nuôi tôm cá, điểm lấy nước tưới, phóng viên, cán bộ môi trường. Công khai, **không cần đăng nhập** (định danh theo máy).
+
+| Tab | Làm gì |
+|---|---|
+| ☀️ **Hôm nay** | Cảnh báo chưa đọc, điểm đang theo dõi, sự kiện mới (toàn quốc + quanh tôi ≤ 20 km), hồ sơ đang mở, độ mới của dữ liệu |
+| 📰 **Sự kiện** | Tin cá chết / xả thải / nước đen đã định vị, mức độ, nguồn bài gốc; mở một sự kiện → "Tạo hồ sơ" |
+| 🗺️ **Bản đồ** | Mức ô nhiễm **mọi đoạn sông kênh** (mô hình + số đo). 4 chế độ: Xem · **Thẻ điểm** (mức + căn cứ) · Bán kính · Vẽ vùng |
+| 📁 **Hồ sơ** | Hồ sơ sự cố: tổng quan (nguồn phía thượng lưu, đối tượng phía hạ lưu, điểm lấy mẫu đề xuất), **giả thuyết cạnh tranh** (luôn ≥ 2), việc cần làm, bằng chứng, nhật ký; xuất PDF / CSV, link chia sẻ có hạn |
+| ⋯ **Thêm** | Theo dõi điểm + luật cảnh báo, 7.500+ trạm quan trắc công khai + biểu đồ diễn biến (WQI, QCVN 08:2023), số đo & nhập CSV, trạm của tôi, duyệt vị trí tin |
 
 ### 📊 Con số
 
@@ -246,6 +256,18 @@ Open-Meteo · OpenStreetMap & OpenFreeMap · HydroRIVERS (WWF) · Trung tâm D�
 | 📷 **AI Lens** | Fishing-spot scan (water segmentation, glare removal, floating-trash ratio), fish ID (125 common species, lookup across 12,400 species worldwide), on-device flow meter and "fishing scope". Open-source models, **self-hosted** – no paid AI API; photos processed in RAM, then deleted. |
 | 📡 **7,500+ monitoring stations** | 16 public sources normalised into one table, **full time series stored** for trend charts. Classified against Vietnam's QCVN 08:2023 standard. |
 | 🗂️ **Hồ Sơ Con Nước app** | A second app focused on water pollution: incidents, pollution map for every waterway (model + measurements), site cards, case files (hypotheses, evidence, sharing), watch points and alerts. |
+
+### 🗂️ Hồ Sơ Con Nước – water-pollution app
+
+A second iOS app (SwiftUI) for people who need to **monitor and verify pollution**: shrimp and fish farmers, irrigation intakes, journalists, local environmental officers. Public, **no login** (device-based id).
+
+| Tab | What it does |
+|---|---|
+| ☀️ **Today** | Unread alerts, watched sites, new incidents (nationwide + within 20 km), open case files, data freshness |
+| 📰 **Events** | Geolocated fish-kill / discharge / black-water reports with severity and source articles; open one → "Create case" |
+| 🗺️ **Map** | Pollution level for **every waterway segment** (model + measurements). Four modes: View · **Site card** (level + evidence) · Radius · Draw area |
+| 📁 **Cases** | Incident case files: overview (upstream sources, downstream receptors, suggested sampling points), **competing hypotheses** (always ≥ 2), tasks, evidence, log; PDF / CSV export, expiring share links |
+| ⋯ **More** | Watch points + alert rules, 7,500+ public monitoring stations with trend charts (WQI, QCVN 08:2023), measurements & CSV import, my stations, review queue |
 
 ### 📊 By the numbers
 
