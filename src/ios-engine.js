@@ -7,7 +7,7 @@ var CN=(function(){
   const txt=h=>String(h==null?'':h).replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[ \t]+/g,' ').trim();
   const nowT=()=>Date.now();
   const notify=k=>{try{__nativeNotify(k)}catch(e){}};
-  function resetCaches(){for(const c of [condCache,dayCache,serCache,rateCache,astroCache])for(const k in c)delete c[k]}
+  function resetCaches(){for(const c of [condCache,dayCache,serCache,rateCache,astroCache,...(typeof coefCache!=='undefined'?[coefCache]:[])])for(const k in c)delete c[k]}
 
   // Vẽ giao diện web → chỉ báo cho Swift "dữ liệu đã đổi"
   renderFishHere=()=>notify('here');
@@ -157,7 +157,9 @@ var CN=(function(){
             bite:t?`${t.ic} ${t.n}${sg?` · ${METHODS[sg[0]].n}: ${sg[1]}`:''}`:null,
             pos:e.R.filter(r=>r[0]>0).sort((x,y)=>y[0]-x[0]).slice(0,4).map(r=>({v:r[0],text:r[1]})),neg:e.R.filter(r=>r[0]<0).sort((x,y)=>x[0]-y[0]).slice(0,3).map(r=>({v:r[0],text:r[1]}))}}):[]};
       const commonNames=commonFish(S.water).map(k=>FISH[k].n);
-      return J({day,t:d0,isToday,heroTime:heroT,selTime:selT,alerts,wxCard,waterCard,tideCard,moonWins,sun,spotInfo,advice,hourDetail,commonNames,manual:{...S.manual},hero:{p:he.p,label:lb,color:col},days,
+      // câu lure bờ biển (shore.js): an toàn theo giờ, sóng tại bờ, gió so với bờ, độ trong, hệ số triều, gợi ý mồi
+      const shoreCard=(()=>{const D=typeof shoreData==='function'?shoreData(d0,selT,hrs):null;if(!D)return null;return{...D,lines:shoreLines(D).map(([k,v,i])=>({k,v,info:i}))}})();
+      return J({day,t:d0,isToday,heroTime:heroT,selTime:selT,alerts,wxCard,waterCard,tideCard,shoreCard,moonWins,sun,spotInfo,advice,hourDetail,commonNames,manual:{...S.manual},hero:{p:he.p,label:lb,color:col},days,
         hours:hrs.map((x,h)=>({h,p:x.p,color:label(x.p)[1],past:d0+(h+1)*H<now})),best:wins.map(w=>({b:w.b,e:w.e,avg:w.avg})),species,
         common:!S.fish.length,
         astro:{sunrise:a.sunrise,sunset:a.sunset,moonrise:a.moonrise?+a.moonrise:null,moonset:a.moonset?+a.moonset:null,moonPhase:a.ill.phase,moonIllum:a.ill.fraction,

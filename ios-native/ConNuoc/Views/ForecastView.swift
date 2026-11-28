@@ -92,6 +92,7 @@ struct ForecastView: View {
             weather(f)
             waterCard(f.waterCard)
             tide(f)
+            if let sc = f.shoreCard { shore(sc) }
             moon(f)
             sun(f.sun)
             advice(f)
@@ -309,6 +310,42 @@ struct ForecastView: View {
             }
             ForEach(w.prefs, id: \.self) { Text($0).font(.caption) }
             if let n = w.note { Text(n).font(.caption2).foregroundStyle(Theme.mute) }
+        }
+    }
+
+    // câu lure bờ biển: an toàn theo giờ, sóng tại bờ, gió so với bờ, gợi ý mồi
+    private func shore(_ s: ShoreCard) -> some View {
+        Card(title: "🎣 Câu lure bờ biển · \(s.habName)") {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(s.safety.label).font(.subheadline.bold()).foregroundStyle(Color(hex: s.safety.color))
+                if !s.safety.why.isEmpty { Text(s.safety.why.joined(separator: " · ")).font(.caption) }
+            }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Color(hex: s.safety.color).opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+            ForEach(s.lines, id: \.self) { l in
+                HStack(alignment: .firstTextBaseline) {
+                    Text(l.k).font(.caption).foregroundStyle(Theme.mute).frame(width: 110, alignment: .leading)
+                    Text(l.v).font(.subheadline.bold()).foregroundStyle(Theme.text)
+                    Text(l.info).font(.caption2).foregroundStyle(Theme.mute)
+                }
+            }
+            HStack(spacing: 2) {
+                ForEach(s.hours, id: \.self) { x in
+                    RoundedRectangle(cornerRadius: 2).fill(Color(hex: x.color).opacity(x.lv > 0 ? 0.95 : 0.55)).frame(height: 14)
+                }
+            }
+            Text(s.wins.isEmpty ? "Không có khung giờ đủ an toàn và tốt trong ngày." : "Khung câu lure đẹp (bỏ giờ nguy hiểm): " + s.wins.map { String(format: "%02d–%02dh · %d%%", $0.b, $0.e % 24, $0.avg) }.joined(separator: ", "))
+                .font(.caption).foregroundStyle(Theme.mute)
+            ForEach(s.lures, id: \.self) { x in
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("\(x.name) – \(x.type)").font(.subheadline.bold())
+                    Text(x.why).font(.caption2).foregroundStyle(Theme.mute)
+                    Text("⚖️ \(x.weight) · 🎨 \(x.color)").font(.caption)
+                    Text("🌀 Kéo: \(x.retrieve)").font(.caption)
+                    Text("📍 \(x.spot)").font(.caption)
+                    Text("🧵 \(x.leader)").font(.caption)
+                }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Theme.card.opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
+            }
+            Text("Sóng, sóng lừng, nhiệt độ biển, dòng chảy: Open-Meteo Marine (mô hình) – sát bờ có thể khác thực tế. Hướng bờ: OpenStreetMap. Luôn quan sát sóng thật trước khi ra ghềnh; mặc áo phao, giày đinh.")
+                .font(.caption2).foregroundStyle(Theme.mute)
         }
     }
 

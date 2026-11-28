@@ -81,6 +81,8 @@ function cond(t){
     const pr=g('pressure_msl'),pr3=at(series(S.wx,'pressure_msl'),t-3*H);c.pr=pr;c.dp=pr!=null&&pr3!=null?pr-pr3:0;c.code=nearestV(series(S.wx,'weather_code'),t);c.rain6=sumRange(series(S.wx,'precipitation'),t-6*H,t-H);c.src='live'}
   else{const M=S.manual;c.p={nang:0,may:0,mua:1,giong:5}[M.sky];c.w={lang:2,nhe:10,vua:22,manh:35}[M.wind];c.g=c.w*1.4;c.cl={nang:15,may:80,mua:90,giong:100}[M.sky];c.code=M.sky==='giong'?95:M.sky==='mua'?61:M.sky==='may'?3:1;c.dp={giam:-1.5,on:0,tang:2}[M.pres];c.rain6=0;c.src='manual'}
   c.wt=waterTemp(t);
+  // câu biển từ bờ: sóng hiệu dụng, gió vào/ra bờ, độ trong, nhiệt độ biển đổi (shore.js)
+  if(S.online&&S.water!=='ngot'&&typeof shoreCond==='function')c.shore=shoreCond(t);
   return condCache[key]=c;
 }
 
@@ -132,6 +134,8 @@ function evalFish(k,t){
   if(c.wt!=null){const [lo,hi]=F.temp,mid=(lo+hi)/2;
     if(c.wt>=lo&&c.wt<=hi)add(Math.abs(c.wt-mid)<(hi-lo)/4?9:6,`Nhiệt độ nước ${c.wt.toFixed(1)}°C nằm trong khoảng ưa thích ${lo}–${hi}°C: trao đổi chất cao, cá cần ăn nhiều.`);
     else{const d=c.wt<lo?lo-c.wt:c.wt-hi;add(-Math.min(20,3.5*d),c.wt<lo?`Nước ${c.wt.toFixed(1)}°C lạnh hơn mức ưa thích (${lo}°C): cá chậm chạp, ăn ít.`:`Nước ${c.wt.toFixed(1)}°C nóng hơn mức ưa thích (${hi}°C): thiếu oxy, cá lừ đừ, xuống sâu.`)}}
+  // 6b. Câu biển từ bờ: sóng tại bờ, gió so với hướng bờ, nhiệt độ biển đổi đột ngột, độ trong (shore.js)
+  if(c.shore&&typeof shoreFactors==='function')shoreFactors(k,c,add);
   // 7. Hiệu chỉnh theo giờ từ dữ liệu lớn (calib.js – học từ pha bắt thực tế, đã khử thói quen giờ đi câu, kiểm định ngược)
   if(typeof calibFactor==='function'){const cf=calibFactor(k,t);if(cf){const v=s*(cf.f-1);
     if(Math.abs(v)>=1)add(v,`${cf.n.toLocaleString('vi-VN')} pha bắt thực tế: ${nm} lúc ${cf.h}h được câu ${cf.f>1?'nhiều':'ít'} hơn mức chung ~${Math.round(Math.abs(cf.f-1)*100)}%.`)}}
@@ -213,7 +217,7 @@ async function getJSON(url,ms=10000){const c=new AbortController();const t=setTi
 async function fetchData(){
   const L=S.loc;if(!L)return;const q=`latitude=${L.lat.toFixed(4)}&longitude=${L.lon.toFixed(4)}&timezone=auto&timeformat=unixtime`;
   const wxP=getJSON(`https://api.open-meteo.com/v1/forecast?${q}&past_days=2&forecast_days=8&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,precipitation_probability,weather_code,pressure_msl,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max`);
-  const marP=getJSON(`https://marine-api.open-meteo.com/v1/marine?${q}&past_days=1&forecast_days=8&current=sea_level_height_msl,sea_surface_temperature,wave_height&hourly=sea_level_height_msl,sea_surface_temperature,wave_height,wave_period`);
+  const marP=getJSON(`https://marine-api.open-meteo.com/v1/marine?${q}&past_days=1&forecast_days=8&current=sea_level_height_msl,sea_surface_temperature,wave_height&hourly=sea_level_height_msl,sea_surface_temperature,wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height,ocean_current_velocity,ocean_current_direction`);
   const [wx,mar]=await Promise.allSettled([wxP,marP]);
   if(wx.status==='fulfilled'&&wx.value&&wx.value.hourly){S.wx=wx.value;S.online=true;S.cachedAt=0}else if(!S.wx)S.online=false;
   if(mar.status==='fulfilled'&&mar.value&&mar.value.hourly){const h=mar.value.hourly;const sea=(h.sea_level_height_msl||[]).some(v=>v!=null)||(h.sea_surface_temperature||[]).some(v=>v!=null);S.mar=sea?mar.value:null;S.coastal=sea}else if(mar.status==='fulfilled'){S.mar=null;S.coastal=false}
@@ -221,6 +225,8 @@ async function fetchData(){
   if(wx.status==='fulfilled'&&S.wx){store.set('wxcache',{at:Date.now(),lat:L.lat,lon:L.lon,wx:S.wx,mar:mar.status==='fulfilled'?S.mar:null,coastal:!!S.coastal})}
   else if(!S.wx){const c=store.get('wxcache');if(c&&c.wx&&Date.now()-c.at<7*DAY&&Math.abs(c.lat-L.lat)<.027&&Math.abs(c.lon-L.lon)<.03){S.wx=c.wx;S.mar=c.mar;S.coastal=c.coastal;S.cachedAt=c.at;S.online=true}}
   for(const c of [condCache,dayCache,serCache,rateCache])for(const k in c)delete c[k];S.lastUpd=Date.now();S.fetchOk=wx.status==='fulfilled';
+  // câu biển: hướng bờ từ OSM (tải nền, xong thì tính lại) – shore.js
+  if(typeof coastFetch==='function'&&S.water!=='ngot'&&S.coastal!==false)coastFetch();
 }
 async function setLoc(loc,go=true){
   S.loc=loc;store.set('loc',loc);S.wx=null;S.mar=null;S.cachedAt=0;S.coastal=undefined;S.online=false;S.day=0;S.hour=null;
@@ -255,7 +261,7 @@ function renderDash(){
   drawHours(hrs,d0,now);
   if(S.hour==null||S.hourDay!==S.day){S.hour=isToday?new Date(now).getHours():(wins[0]?wins[0].b:6);S.hourDay=S.day}
   showHour(S.hour);
-  renderAlerts(now);renderWx(now,d0);renderWater(now);renderTide(now,d0);renderMoon(d0);renderSun(d0);renderFishAdvice(now,d0,hrs);renderSpotInfo();renderFishHere();renderDepthCard();
+  renderAlerts(now);renderWx(now,d0);renderWater(now);renderTide(now,d0);renderMoon(d0);renderSun(d0);renderFishAdvice(now,d0,hrs);if(typeof renderShore==='function')renderShore(now,d0);renderSpotInfo();renderFishHere();renderDepthCard();
   $('foot').innerHTML=S.online?`Thời tiết & biển: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (mô hình toàn cầu). Mặt trời, mặt trăng, solunar, âm lịch tính tại máy. Xác suất cá ăn là ước tính dựa trên tập tính loài – dùng để tham khảo.`:`Ngoại tuyến: mặt trời, mặt trăng, solunar và con nước tính tại máy; thời tiết theo điều kiện bạn chọn.`;
 }
 function ring(v,col){const r=74,c=2*Math.PI*r,o=c*(1-v/100);return`<svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="${r}" fill="none" stroke="#1A2440" stroke-width="16"/><circle cx="95" cy="95" r="${r}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 95 95)"/></svg><div class="v"><div><b>${v}<span style="font-size:22px">%</span></b><small>xác suất cá ăn</small></div></div>`}
@@ -283,6 +289,7 @@ function condLine(c){const p=[];
   p.push(`${wmo(c.code)[1]} ${wmo(c.code)[0]}${c.pp!=null?` (${Math.round(c.pp)}% mưa)`:''}`);p.push(`💨 ${Math.round(c.w)} km/h`);
   if(c.pr!=null)p.push(`⏲️ ${Math.round(c.pr)} hPa ${c.dp<=-0.7?'↘':c.dp>=1?'↗':'→'}`);
   if(c.tide)p.push(`🌊 ${c.tide.n<.25?'nước đứng':c.tide.up?'nước lên':'nước rút'}${c.tide.n>.55?' mạnh':''}`);
+  if(c.shore)p.push(`🏄 sóng bờ ${c.shore.eff.toFixed(1)} m${c.shore.wind?' · gió '+WREL[c.shore.wind.k]:''}`);
   p.push(`${moonIc(c.phase)} ${c.ld} âm · ${c.cn.s}`);if(c.sol)p.push(c.sol==='major'?'⭐ solunar chính':'✦ solunar phụ');
   return p.join(' · ')}
 function showHour(h){
@@ -303,6 +310,8 @@ function renderAlerts(now){
     if(th)A.push(`⛈️ Có khả năng dông lúc ~${hm(th)}. Dông có sét – rời bãi, không cầm cần carbon ngoài trời.`);
     if(mg>=45)A.push(`💨 Gió giật tới ${Math.round(mg)} km/h trong 12 giờ tới. ${S.water==='man'?'Hạn chế ra khơi/ghềnh đá.':'Cẩn thận khi đứng mép bờ.'}`)}
   if(S.mar){const Wv=series(S.mar,'wave_height');let mw=0;if(Wv)for(let i=0;i<Wv.t.length;i++)if(Wv.t[i]>=now&&Wv.t[i]<=now+12*H)mw=Math.max(mw,Wv.v[i]||0);if(mw>=1.5&&S.water==='man')A.push(`🌊 Sóng cao tới ${mw.toFixed(1)} m. Câu ghềnh đá/thuyền nhỏ rất nguy hiểm.`)}
+  if(S.water!=='ngot'&&typeof shoreSafety==='function'&&S.online&&S.mar){let w=null;for(let t=now;t<=now+12*H;t+=H){const sf=shoreSafety(t);if(sf.lv===2){w={t,sf};break}}
+    if(w)A.push(`⛔ ${dayStart(w.t)===dayStart(now)&&w.t-now<H?'Lúc này':'Từ ~'+hm(w.t)}: ${w.sf.why.join(', ')}. Không nên đứng ghềnh đá, mỏm kè hay mép sóng.`)}
   if(!S.online&&S.manual.sky==='giong')A.push('⛈️ Có dông – tìm chỗ trú, không câu khi có sét.');
   const sp=S.loc&&nearestSpot(S.loc.lat,S.loc.lon);if(sp&&sp.d<5&&sp.s[8])A.push(`🏝️ Gần ${sp.s[0]}: có khu bảo tồn/vùng cấm. ${sp.s[6]}`);
   $('alerts').innerHTML=A.map(t=>`<div class="tip warn" style="margin-top:12px">${esc(t)}</div>`).join('');

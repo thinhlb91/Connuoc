@@ -10,7 +10,7 @@ function fixture(url){const u=new URL(url);const lat=+u.searchParams.get('latitu
   const pick=(names,fn)=>Object.fromEntries((names||'').split(',').filter(Boolean).map(n=>[n,fn(n)]));
   const hourlyNames=u.searchParams.get('hourly'),curNames=u.searchParams.get('current'),dailyNames=u.searchParams.get('daily');
   let hv;
-  if(/marine-api/.test(u.host))hv=(n,t)=>({sea_level_height_msl:1.1*Math.sin(2*Math.PI*(t/3600)/12.42+lon)+0.3*Math.sin(2*Math.PI*(t/3600)/23.93),sea_surface_temperature:base+1,wave_height:0.6+0.3*Math.sin(t/40000),wave_period:6}[n]);
+  if(/marine-api/.test(u.host))hv=(n,t)=>({sea_level_height_msl:1.1*Math.sin(2*Math.PI*(t/3600)/12.42+lon)+0.3*Math.sin(2*Math.PI*(t/3600)/23.93),sea_surface_temperature:base+1,wave_height:0.6+0.3*Math.sin(t/40000),wave_period:6,wave_direction:90,swell_wave_height:0.45,swell_wave_period:8,swell_wave_direction:95,wind_wave_height:0.3,ocean_current_velocity:0.8,ocean_current_direction:200}[n]);
   else hv=(n,t)=>({temperature_2m:+(base+4*diurnal(t)).toFixed(1),apparent_temperature:+(base+3+5*diurnal(t)).toFixed(1),relative_humidity_2m:75-15*diurnal(t),
     precipitation:hl(t)>=15&&hl(t)<17?0.4:0,precipitation_probability:hl(t)>=14&&hl(t)<18?45:15,weather_code:hl(t)>=15&&hl(t)<17?61:2,
     pressure_msl:+(1009+1.2*Math.sin(2*Math.PI*hl(t)/12)).toFixed(1),cloud_cover:40,wind_speed_10m:9+4*diurnal(t),wind_direction_10m:110,wind_gusts_10m:18}[n]);

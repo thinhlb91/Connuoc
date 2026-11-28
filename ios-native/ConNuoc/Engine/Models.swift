@@ -257,6 +257,7 @@ struct Forecast: Decodable {
     let wxCard: WxCard?
     let waterCard: WaterCard
     let tideCard: TideCard
+    let shoreCard: ShoreCard?
     let moonWins: [MoonWin]
     let sun: SunInfo
     let spotInfo: SpotInfoCard?
@@ -308,6 +309,31 @@ struct TideCard: Decodable {
     let current: TideNow?
     let next: [TideNext]
     let station: TideStation?
+}
+
+// Câu lure bờ biển (src/shore.js → ios-engine shoreCard)
+struct ShoreSafety: Decodable { let lv: Int; let label: String; let color: String; let why: [String] }
+struct ShoreLine: Decodable, Hashable { let k: String; let v: String; let info: String }
+struct ShoreHour: Decodable, Hashable { let h: Int; let lv: Int; let color: String; let eff: Double?; let p: Int? }
+struct ShoreLure: Decodable, Hashable {
+    let key: String
+    let name: String
+    let type: String
+    let why: String
+    let weight: String
+    let color: String
+    let retrieve: String
+    let spot: String
+    let leader: String
+    enum CodingKeys: String, CodingKey { case key, name, type, why, weight, color, retrieve, spot = "where", leader }
+}
+struct ShoreCard: Decodable {
+    let habName: String
+    let safety: ShoreSafety
+    let lines: [ShoreLine]
+    let hours: [ShoreHour]
+    let wins: [Window]
+    let lures: [ShoreLure]
 }
 
 struct MoonWin: Decodable, Hashable { let major: Bool; let b: Double; let e: Double }
