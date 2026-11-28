@@ -34,17 +34,20 @@ const waveExpo=ang=>ang==null?1:ang>=100?.2:Math.max(.2,Math.cos(ang*Math.PI/180
 
 // ---- tải đường bờ OSM (cache theo ô ~1 km trên máy) ----
 function coastKey(lat,lon){return(Math.round(lat*100)/100).toFixed(2)+','+(Math.round(lon*100)/100).toFixed(2)}
-async function coastFetch(){const L=S.loc;if(!L||S.water==='ngot'||S.coastal===false)return;const key=coastKey(L.lat,L.lon);
-  const all=store.get('coast')||{};const c=all[key];if(c&&Date.now()-c.at<60*DAY){S.coast=c.v?{...c.v,lat:L.lat,lon:L.lon}:null;return}
-  if(S.coastLoading===key||S.coastFail&&S.coastFail.k===key&&Date.now()-S.coastFail.at<10*MIN)return;S.coastLoading=key;
+// Trả Promise của lượt tải đang chạy (máy chủ chờ được trước khi trả dự báo – app iOS nhận luôn kết quả có hướng bờ).
+function coastFetch(){const L=S.loc;if(!L||S.water==='ngot'||S.coastal===false)return Promise.resolve();const key=coastKey(L.lat,L.lon);
+  const all=store.get('coast')||{};const c=all[key];if(c&&Date.now()-c.at<60*DAY){S.coast=c.v?{...c.v,lat:L.lat,lon:L.lon}:null;return Promise.resolve()}
+  if(S.coastLoading===key&&S.coastP)return S.coastP;
+  if(S.coastFail&&S.coastFail.k===key&&Date.now()-S.coastFail.at<10*MIN)return Promise.resolve();S.coastLoading=key;
   const d=.03,bb=`${(L.lat-d).toFixed(4)},${(L.lon-d).toFixed(4)},${(L.lat+d).toFixed(4)},${(L.lon+d).toFixed(4)}`;
-  try{const j=await overpass(`[out:json][timeout:15];way(around:3000,${L.lat},${L.lon})["natural"="coastline"];out geom(${bb});`,9000,true);
+  const same=()=>S.loc&&coastKey(S.loc.lat,S.loc.lon)===key;
+  return S.coastP=(async()=>{try{const j=await overpass(`[out:json][timeout:15];way(around:3000,${L.lat},${L.lon})["natural"="coastline"];out geom(${bb});`,9000,true);
     const ways=(j.elements||[]).map(e=>(e.geometry||[]).filter(Boolean)).filter(g=>g.length>1);
-    const v=coastNormal(ways,L.lat,L.lon);all[key]={at:Date.now(),v};
-    const ks=Object.keys(all);if(ks.length>60)ks.sort((a,b)=>all[a].at-all[b].at).slice(0,ks.length-60).forEach(k=>delete all[k]);store.set('coast',all);
-    if(S.loc===L){S.coast=v?{...v,lat:L.lat,lon:L.lon}:null;for(const x of [condCache,dayCache])for(const k in x)delete x[k];
+    const v=coastNormal(ways,L.lat,L.lon);const all2=store.get('coast')||{};all2[key]={at:Date.now(),v};
+    const ks=Object.keys(all2);if(ks.length>60)ks.sort((a,b)=>all2[a].at-all2[b].at).slice(0,ks.length-60).forEach(k=>delete all2[k]);store.set('coast',all2);
+    if(same()){S.coast=v?{...v,lat:L.lat,lon:L.lon}:null;for(const x of [condCache,dayCache])for(const k in x)delete x[k];
       if(typeof renderDash==='function'&&S.tab==='dash')try{renderDash()}catch(e){}}}
-  catch(e){S.coastFail={k:key,at:Date.now()}}finally{if(S.coastLoading===key)S.coastLoading=null}}   // lỗi mạng: thử lại sau 10 phút
+  catch(e){S.coastFail={k:key,at:Date.now()}}finally{if(S.coastLoading===key){S.coastLoading=null;S.coastP=null}}})()}   // lỗi mạng: thử lại sau 10 phút
 // hướng bờ hợp lệ cho vị trí hiện tại (≤ 3 km, cùng chỗ)
 function coastHere(){const c=S.coast;if(!c||!S.loc||c.dist>3000)return null;if(Math.abs(c.lat-S.loc.lat)>.015||Math.abs(c.lon-S.loc.lon)>.015)return null;return c}
 

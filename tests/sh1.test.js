@@ -38,6 +38,17 @@ const ref=require('../tools/ref_build').refData();
    &&sc.lures.every(x=>['key','name','type','why','weight','color','retrieve','where','leader'].every(k=>str(x[k]))));
  if(sc&&sc.coef)check('hệ số triều 20–120',sc.coef.v>=20&&sc.coef.v<=120,`${sc.coef.v} – ${sc.coef.label}`);
 
+ console.log('\n2b) App iOS đã phát hành (ui < 2): nội dung câu lure chèn vào các ô cũ; app mới (ui = 2) thì không');
+ check('setPlace chờ xong hướng bờ (không còn đang tải)',js('S.coastLoading')==null);
+ const old=JSON.parse(await E.call('forecast',0,6));
+ check('ô Nước có khối CÂU LURE BỜ BIỂN',old.waterCard.prefs.some(x=>x.includes('CÂU LURE BỜ BIỂN'))&&old.waterCard.prefs.some(x=>x.startsWith('• Sóng tại bờ')),old.waterCard.prefs.slice(-4).join(' | '));
+ const ac=old.advice.find(a=>a.key==='chem');check('gợi ý loài có mồi lure theo giờ',ac&&ac.bait.startsWith('🎣 Lure lúc 06h'),ac&&ac.bait.split('\n')[0]);
+ check('vẫn còn mồi gốc của loài',ac&&ac.bait.includes('Mồi khác:'));
+ E.call('setState',JSON.stringify({water:'man',fish:['chem','be'],methods:['lure'],ui:2}));js('for(const c of [condCache,dayCache])for(const k in c)delete c[k]');
+ const nw=JSON.parse(await E.call('forecast',0,6));
+ check('ui = 2: không chèn vào ô cũ, vẫn có shoreCard',!nw.waterCard.prefs.some(x=>x.includes('CÂU LURE'))&&!nw.advice[0].bait.startsWith('🎣')&&!!nw.shoreCard);
+ E.call('setState',JSON.stringify({water:'man',fish:['chem','be'],methods:['lure'],ui:0}));
+
  console.log('\n3) Sóng lớn → nguy hiểm, điểm cá ăn giảm');
  const t=`(dayStart(Date.now())+DAY+9*H+30*MIN)`;
  const p0=js(`evalFish('chem',${t}).p`);
