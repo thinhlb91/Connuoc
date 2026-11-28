@@ -2,6 +2,10 @@
 
 > Chuyển từ README cũ (11/2026). Tổng quan cả 2 app, kiến trúc và cách build: xem `README.md`.
 
+## Câu lure bờ biển (`src/shore.js`)
+
+Hướng bờ từ OSM, gió vào/ra bờ, sóng & sóng lừng tại bờ, độ trong, an toàn ghềnh theo giờ, hệ số triều, gợi ý mồi lure – chi tiết và so sánh với các app câu biển: `docs/CAU_BIEN_LURE.md`.
+
 ## Thuỷ triều KTTV
 
 - `.github/workflows/kttv-tide.yml` chạy mỗi ngày 9:45 và 11:15 (giờ VN): tải *Bản tin dự báo thủy triều 10 ngày* (PDF) của Trung tâm Dự báo KTTV Quốc gia, đọc bằng `tools/kttv_tide.py` (cần `pdftotext`) (17 trạm × 10 ngày) rồi ghi vào CSDL (`app_data.kttv`). Chạy tay: tab **Actions → Thuỷ triều KTTV → Run workflow**.

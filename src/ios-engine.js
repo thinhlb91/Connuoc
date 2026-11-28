@@ -7,7 +7,7 @@ var CN=(function(){
   const txt=h=>String(h==null?'':h).replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[ \t]+/g,' ').trim();
   const nowT=()=>Date.now();
   const notify=k=>{try{__nativeNotify(k)}catch(e){}};
-  function resetCaches(){for(const c of [condCache,dayCache,serCache,rateCache,astroCache])for(const k in c)delete c[k]}
+  function resetCaches(){for(const c of [condCache,dayCache,serCache,rateCache,astroCache,...(typeof coefCache!=='undefined'?[coefCache]:[])])for(const k in c)delete c[k]}
 
   // Vẽ giao diện web → chỉ báo cho Swift "dữ liệu đã đổi"
   renderFishHere=()=>notify('here');
@@ -24,6 +24,8 @@ var CN=(function(){
     let risk=null;try{risk=FM?flowRisk(F):await wqRisk(lat,lon)}catch(e){}
     const eat=eatAssess(hab,kind,name,pol,risk);if(risk&&onWater)try{store.set(eatKey(lat,lon,hab),{lv:eat.lv,risk:risk?risk.lvl[0]:null,at:Date.now()})}catch(e){}
     return{F,FM,pol,risk,eat}}
+  // câu biển: chờ tải hướng bờ (OSM) tối đa 10 s để dự báo trả về đã tính gió vào/ra bờ (máy chủ: cache Overpass dùng chung)
+  const coastWait=()=>typeof coastFetch!=='function'?Promise.resolve():Promise.race([coastFetch().catch(()=>{}),new Promise(r=>setTimeout(r,10000))]);
   function status(){return{online:!!S.online,cachedAt:S.cachedAt||0,lastUpd:S.lastUpd||0,coastal:S.coastal===undefined?null:!!S.coastal,fetchOk:!!S.fetchOk}}
   function biteInfo(k){const t=BITE_TYPES[BITE[k]];if(!t)return null;
     return{name:t.n,icon:t.ic,desc:t.d,note:BITE_NOTE[k]||null,signals:biteSignals(k).filter(([m])=>METHODS[m]).map(([m,s])=>({method:METHODS[m].n,text:s}))}}
@@ -82,13 +84,14 @@ var CN=(function(){
     // ================= trạng thái & dữ liệu thời tiết =================
     // st: {water, fish:[], methods:[], manual:{…}}
     setState(st){st=typeof st==='string'?JSON.parse(st):st;
+      S.ui=+st.ui||0;   // ui ≥ 2: app có thẻ Câu lure bờ biển riêng (shoreCard) – không chèn vào các ô cũ
       if(st.water)S.water=st.water;if(st.fish)S.fish=st.fish.filter(k=>FISH[k]);if(st.methods)S.methods=st.methods;if(st.manual)Object.assign(S.manual,st.manual);
       saveSel();for(const k in dayCache)delete dayCache[k];return'ok'},
     // đổi vị trí: tải thời tiết/biển (+ KTTV, dời đường triều), rồi chạy ngầm mọi nguồn "ở đây có cá gì"
     async setPlace(loc){loc=typeof loc==='string'?JSON.parse(loc):loc;
       S.loc=loc;store.set('loc',loc);S.wx=null;S.mar=null;S.cachedAt=0;S.coastal=undefined;S.online=false;S.day=0;S.hour=null;
-      await fetchData();S.gbif=null;try{fetchGBIF()}catch(e){}return J(status())},
-    async refresh(){if(!S.loc)return J(status());await fetchData();return J(status())},
+      await fetchData();await coastWait();S.gbif=null;try{fetchGBIF()}catch(e){}return J(status())},
+    async refresh(){if(!S.loc)return J(status());await fetchData();await coastWait();return J(status())},
     // nạp ngầm các bộ dữ liệu dùng chung (KTTV, nguồn bổ sung, ảnh chụp ≤ 6 tháng)
     async boot(){const loc=store.get('loc');if(loc)S.loc=loc;
       await Promise.allSettled([loadKTTV(),loadXSrc(),loadFreshSnap(),loadCalib()]);return'ok'},
@@ -102,7 +105,8 @@ var CN=(function(){
     hereLoad(){if(!S.loc)return'no';S.gbif=null;try{fetchGBIF()}catch(e){}return'ok'},
 
     // ================= dự báo 1 ngày =================
-    forecast(day,hour){if(!S.loc)return'null';day=+day||0;const now=nowT(),d00=dayStart(now),d0=d00+day*DAY;S.day=day;
+    forecast(day,hour){if(!S.loc)return'null';day=+day||0;
+      if(typeof coastFetch==='function'&&S.water!=='ngot'){const b=S.coast;coastFetch();if(S.coast!==b)resetCaches()}const now=nowT(),d00=dayStart(now),d0=d00+day*DAY;S.day=day;
       const days=[];for(let i=0;i<7;i++){const dd=d00+i*DAY;const v=dayEval(dd).map(x=>x.p).sort((a,b)=>b-a);const avg=Math.round(v.slice(0,4).reduce((a,b)=>a+b,0)/4);
         let icon=moonIc(astro(dd).ill.phase),sub=lunarDay(new Date(dd))+' âm';const D=S.online&&S.wx&&S.wx.daily;
         if(D){const j=D.time.findIndex(x=>Math.abs(x*1000-dd)<14*H);if(j>=0){icon=wmo(D.weather_code[j])[1];sub=`${Math.round(D.temperature_2m_min[j])}–${Math.round(D.temperature_2m_max[j])}°`}}
@@ -157,7 +161,19 @@ var CN=(function(){
             bite:t?`${t.ic} ${t.n}${sg?` · ${METHODS[sg[0]].n}: ${sg[1]}`:''}`:null,
             pos:e.R.filter(r=>r[0]>0).sort((x,y)=>y[0]-x[0]).slice(0,4).map(r=>({v:r[0],text:r[1]})),neg:e.R.filter(r=>r[0]<0).sort((x,y)=>x[0]-y[0]).slice(0,3).map(r=>({v:r[0],text:r[1]}))}}):[]};
       const commonNames=commonFish(S.water).map(k=>FISH[k].n);
-      return J({day,t:d0,isToday,heroTime:heroT,selTime:selT,alerts,wxCard,waterCard,tideCard,moonWins,sun,spotInfo,advice,hourDetail,commonNames,manual:{...S.manual},hero:{p:he.p,label:lb,color:col},days,
+      // câu lure bờ biển (shore.js): an toàn theo giờ, sóng tại bờ, gió so với bờ, độ trong, hệ số triều, gợi ý mồi
+      const shoreCard=(()=>{const D=typeof shoreData==='function'?shoreData(d0,selT,hrs):null;if(!D)return null;return{...D,lines:shoreLines(D).map(([k,v,i])=>({k,v,info:i}))}})();
+      // app iOS đã phát hành (chưa có thẻ shoreCard): chèn nội dung câu lure bờ biển vào các ô app cũ đã hiển thị sẵn
+      if(shoreCard&&!(S.ui>=2)){const D=shoreCard;
+        waterCard.prefs=[...waterCard.prefs,`🎣 CÂU LURE BỜ BIỂN · ${D.habName}`,`${D.safety.lv===2?'⛔':D.safety.lv===1?'⚠️':'✅'} ${D.safety.label}${D.safety.why.length?' – '+D.safety.why.join(', '):''}`,
+          ...D.lines.map(l=>`• ${l.k}: ${l.v}${l.info?' ('+l.info+')':''}`),
+          D.wins.length?`⏰ Khung câu lure đẹp (bỏ giờ nguy hiểm): ${D.wins.map(w=>`${pad(w.b)}–${pad(w.e%24)}h · ${w.avg}%`).join(', ')}`:'⏰ Không có khung giờ đủ an toàn và tốt trong ngày.'];
+        const LM=Object.fromEntries(D.lures.map(x=>[x.key,x]));const hh=pad(new Date(selT).getHours())+'h';
+        for(const a of advice){const x=LM[a.key];if(!x)continue;
+          a.bait=`🎣 Lure lúc ${hh}: ${x.type} (${x.why}) · ${x.weight} · màu ${x.color.charAt(0).toLowerCase()+x.color.slice(1)} · kéo: ${x.retrieve.charAt(0).toLowerCase()+x.retrieve.slice(1)} · ${x.leader}.\nMồi khác: ${a.bait}`;
+          a.where=`${x.where}\n${a.where}`;
+          if(D.stage||D.coef)a.tide=[D.stage&&D.stage.txt,D.coef&&`hệ số triều ${D.coef.v} (${D.coef.label.toLowerCase()})`,a.tide].filter(Boolean).join(' · ')}}
+      return J({day,t:d0,isToday,heroTime:heroT,selTime:selT,alerts,wxCard,waterCard,tideCard,shoreCard,moonWins,sun,spotInfo,advice,hourDetail,commonNames,manual:{...S.manual},hero:{p:he.p,label:lb,color:col},days,
         hours:hrs.map((x,h)=>({h,p:x.p,color:label(x.p)[1],past:d0+(h+1)*H<now})),best:wins.map(w=>({b:w.b,e:w.e,avg:w.avg})),species,
         common:!S.fish.length,
         astro:{sunrise:a.sunrise,sunset:a.sunset,moonrise:a.moonrise?+a.moonrise:null,moonset:a.moonset?+a.moonset:null,moonPhase:a.ill.phase,moonIllum:a.ill.fraction,

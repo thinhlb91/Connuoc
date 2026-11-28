@@ -10,6 +10,7 @@ var CN=(function(){
   const sset=(k,v)=>{try{__nativeStoreSet('cn_'+k,v==null?null:JSON.stringify(v))}catch(e){}};
   const notify=k=>{try{__nativeNotify(k)}catch(e){}};
   const st=sget('state')||{loc:null,water:'ngot',fish:[],methods:[],store:{}};st.store=st.store||{};
+  st.ui=2;   // giao diện có thẻ Câu lure bờ biển (shoreCard) – máy chủ không chèn nội dung đó vào các ô cũ nữa
   const save=()=>sset('state',st);
   // cn_api_override: địa chỉ máy chủ cố định (test / máy chủ thử) – không đọc từ CSDL
   const OVR=sget('api_override');let API=OVR||sget('api')||API0,online=null,lastOk=sget('lastok')||0;

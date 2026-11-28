@@ -23,7 +23,7 @@ def minify(code,loader='js'):
     return p.stdout.decode()
 
 # Thứ tự = thứ tự chạy (defer giữ đúng thứ tự). native0 phải chạy đầu tiên (đổi fetch/geolocation trong app Capacitor).
-MODULES=['native0','cfg','datasrc','suncalc.min','ref','app','calib','photos','where','depth',
+MODULES=['native0','cfg','datasrc','suncalc.min','ref','app','calib','photos','where','shore','depth',
 'kttv','fresh','sources','spots','mvt','osmtiles','think','watermap','entity','waterq','wqmodel','flow','pzones','waterfish','lensdata','lens','lensflow','lensar','catchdata','layerpanel','lensui','analytics','native']
 
 A=os.path.join(OUT,'assets'); shutil.rmtree(A,ignore_errors=True); os.makedirs(A)

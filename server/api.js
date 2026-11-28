@@ -82,7 +82,7 @@ async function boot(){const r=await loadRef();REF=r.data;refAt=r.at;
 // đặt trạng thái người dùng vào ngữ cảnh trước khi gọi hàm
 async function apply(c,st,fn){st=st||{};
   c.js(STORE_KEYS.map(k=>`store.set(${JSON.stringify(k)},${JSON.stringify(st.store&&st.store[k]!=null?st.store[k]:null)})`).join(';'));   // 1 lần chạy vm thay vì 4
-  const sel={water:st.water||'ngot',fish:Array.isArray(st.fish)?st.fish:[],methods:Array.isArray(st.methods)?st.methods:[],manual:st.store&&st.store.manual||{}};
+  const sel={water:st.water||'ngot',fish:Array.isArray(st.fish)?st.fish:[],methods:Array.isArray(st.methods)?st.methods:[],manual:st.store&&st.store.manual||{},ui:+st.ui||0};
   await c.call('setState',[JSON.stringify(sel)]);
   if(st.loc&&isFinite(st.loc.lat)&&isFinite(st.loc.lon)){const key=`${(+st.loc.lat).toFixed(4)},${(+st.loc.lon).toFixed(4)}`;
     const stale=Date.now()-c.locAt>20*60e3;
@@ -97,7 +97,7 @@ const readStore=c=>{const v=c.js(READ_STORE);return Object.fromEntries(STORE_KEY
 
 // ---------- đệm kết quả hàm ----------
 const RC=new Map();const RC_TTL=5*60e3;
-const stateKey=st=>JSON.stringify([st&&st.loc&&[(+st.loc.lat).toFixed(3),(+st.loc.lon).toFixed(3)],st&&st.water,st&&st.fish,st&&st.methods,st&&st.store]);
+const stateKey=st=>JSON.stringify([st&&st.loc&&[(+st.loc.lat).toFixed(3),(+st.loc.lon).toFixed(3)],st&&st.water,st&&st.fish,st&&st.methods,st&&st.store,st&&+st.ui||0]);   // ui: phiên bản giao diện app (app cũ/mới nhận JSON khác nhau)
 
 async function handle(fn,args,st){
   if(typeof fn!=='string'||!/^[a-zA-Z]{2,30}$/.test(fn))throw Object.assign(new Error('hàm không hợp lệ'),{code:400});
