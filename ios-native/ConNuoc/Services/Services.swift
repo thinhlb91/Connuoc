@@ -21,9 +21,24 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         return s == .denied || s == .restricted
     }
 
-    /// Lấy vị trí hiện tại (hỏi quyền nếu cần). nil = bị từ chối / không lấy được.
-    func current() async -> CLLocation? {
+    /// Đã được phép dùng vị trí (để đo lặng lẽ mà không bật hộp hỏi quyền).
+    var authorized: Bool {
+        let s = mgr.authorizationStatus
+        return s == .authorizedWhenInUse || s == .authorizedAlways
+    }
+
+    /// Lấy vị trí hiện tại (hỏi quyền nếu cần). nil = bị từ chối / không lấy được / quá `timeout` giây.
+    /// `maxAge` > 0: dùng luôn vị trí máy vừa đo trong khoảng đó (nhanh, không chờ GPS).
+    func current(timeout: Double = 15, maxAge: Double = 0) async -> CLLocation? {
         if denied { return nil }
+        if maxAge > 0, let l = mgr.location, -l.timestamp.timeIntervalSinceNow < maxAge, l.horizontalAccuracy >= 0, l.horizontalAccuracy < 1500 {
+            return l
+        }
+        let guardTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(timeout))
+            if !Task.isCancelled { self?.finish(nil) }
+        }
+        defer { guardTask.cancel() }
         return await withCheckedContinuation { c in
             waiters.append(c)
             if mgr.authorizationStatus == .notDetermined { mgr.requestWhenInUseAuthorization() }

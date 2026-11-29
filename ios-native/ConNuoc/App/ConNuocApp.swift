@@ -80,7 +80,13 @@ struct RootView: View {
         .animation(.spring(duration: 0.3), value: app.message)
         .onChange(of: phase) { _, p in
             // quay lại app sau lâu: cập nhật dữ liệu
-            if p == .active, let t = app.lastUpdate, Date().timeIntervalSince(t) > 600 { Task { await app.refresh(quiet: true) } }
+            guard p == .active else { return }
+            Task {
+                // quay lại app (vd: vừa đi câu về): xem bạn đang ở đâu trước, rồi mới làm mới dữ liệu
+                let before = app.place
+                await app.locateMe()
+                if app.place == before, let t = app.lastUpdate, Date().timeIntervalSince(t) > 600 { await app.refresh(quiet: true) }
+            }
         }
     }
 }

@@ -128,6 +128,7 @@ enum Fmt {
         guard let v else { return "—" }
         return String(format: "%.\(digits)f", v).replacingOccurrences(of: ".", with: ",")
     }
+    static func km(_ v: Double) -> String { v < 10 ? "\(num(v, 1)) km" : "\(Int(v.rounded())) km" }
     static func window(_ w: Window) -> String { String(format: "%02d:00–%02d:00", w.b, w.e % 24) }
 }
 

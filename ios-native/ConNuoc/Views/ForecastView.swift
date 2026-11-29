@@ -81,6 +81,7 @@ struct ForecastView: View {
     private func content(_ f: Forecast) -> some View {
         LazyVStack(alignment: .leading, spacing: 14) {
             header(f)
+            if let a = app.away { AwayCard(hint: a, pinned: app.place?.name ?? "") }
             DepthCard(depth: f.depth)
             ForEach(f.alerts, id: \.self) { Warn(text: $0) }
             days(f)
@@ -110,7 +111,7 @@ struct ForecastView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(app.place?.name ?? "").font(.title2.bold()).foregroundStyle(Theme.text).lineLimit(1)
                         if let p = app.place {
-                            Text(String(format: "%.4f, %.4f · %@", p.lat, p.lon, p.src)).font(.caption2).foregroundStyle(Theme.mute)
+                            Text(placeMode(p)).font(.caption).foregroundStyle(p.follows ? Theme.teal : Theme.mute)
                         }
                         Group {
                             if app.updating { Text("🔄 Đang cập nhật thời tiết, thuỷ triều…") }
@@ -135,6 +136,13 @@ struct ForecastView: View {
                 }.scrollIndicators(.hidden)
             }.buttonStyle(PressStyle())
         }
+    }
+
+    /// "📍 Theo vị trí của bạn" hoặc "📌 Điểm đã chọn · cách bạn 182 km" – thay cho toạ độ thô.
+    private func placeMode(_ p: Place) -> String {
+        if p.follows { return "📍 Theo vị trí của bạn · tự đổi khi bạn đi chỗ khác" }
+        if let km = app.kmFromMe(p.lat, p.lon), km >= 1 { return "📌 Điểm đã chọn · cách bạn \(Fmt.km(km))" }
+        return "📌 Điểm đã chọn"
     }
 
     private func hero(_ f: Forecast) -> some View {
@@ -558,6 +566,43 @@ struct KttvView: View {
 }
 
 // MARK: - Độ sâu
+
+/// Bạn đang ở xa điểm đã chọn → 1 chạm để xem dự báo tại chỗ đang đứng.
+struct AwayCard: View {
+    @Environment(AppState.self) private var app
+    let hint: AwayHint
+    let pinned: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: "location.fill").foregroundStyle(Theme.teal).padding(.top, 2)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Bạn đang ở \(hint.here.name)").font(.subheadline.bold()).foregroundStyle(Theme.text)
+                    Text("Cách \(pinned) \(Fmt.km(hint.km)). Dự báo bên dưới vẫn là của \(pinned).")
+                        .font(.caption).foregroundStyle(Theme.mute)
+                }
+            }
+            HStack(spacing: 8) {
+                Button { Task { await app.acceptAway() } } label: {
+                    Text("Xem dự báo ở đây").font(.subheadline.bold()).foregroundStyle(Theme.bg)
+                        .frame(maxWidth: .infinity).padding(.vertical, 10)
+                        .background(Theme.teal, in: Capsule())
+                }
+                Button { app.keepPin() } label: {
+                    Text("Giữ điểm này").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
+                        .padding(.horizontal, 14).padding(.vertical, 10)
+                        .background(Theme.card2, in: Capsule())
+                }
+            }.buttonStyle(PressStyle())
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.teal.opacity(0.35), lineWidth: 1))
+        .transition(.move(edge: .top).combined(with: .opacity))
+    }
+}
 
 struct DepthCard: View {
     @Environment(AppState.self) private var app

@@ -7,6 +7,16 @@ struct Place: Codable, Hashable {
     var lon: Double
     var name: String
     var src: String
+
+    /// Vị trí lấy từ GPS = chế độ "theo tôi": app tự đổi khi bạn đến chỗ mới.
+    /// Chọn điểm câu / dán toạ độ = "ghim": app giữ nguyên, chỉ nhắc khi bạn ở xa.
+    var follows: Bool { src == "GPS" }
+}
+
+/// Bạn đang ở xa điểm đã ghim → gợi ý xem dự báo tại chỗ đang đứng.
+struct AwayHint: Equatable {
+    var here: Place
+    var km: Double
 }
 
 /// Trạng thái chung của app: lựa chọn của người dùng, vị trí, dự báo, "ở đây có cá gì", dữ liệu tĩnh.
@@ -28,6 +38,16 @@ final class AppState {
     var methods: [String] = [] { didSet { save() } }
     var place: Place? { didSet { save() } }
     var notify: Bool = false { didSet { save() } }
+    /// Các nơi đã xem gần đây (mới nhất trước) – đổi qua lại 1 chạm
+    var recents: [Place] = [] { didSet { save() } }
+
+    // vị trí thật của người dùng (lần đo gần nhất) & gợi ý khi đang ở xa điểm ghim
+    var me: Place?
+    var away: AwayHint?
+    @ObservationIgnored private var keptPin: String?
+    @ObservationIgnored private var locating = false
+    @ObservationIgnored private var lastLocate: Date?
+    @ObservationIgnored private var booted = false
 
     // dự báo
     var forecast: Forecast?
@@ -55,6 +75,7 @@ final class AppState {
         methods = d.stringArray(forKey: "methods") ?? []
         notify = d.bool(forKey: "notify")
         if let data = d.data(forKey: "place") { place = try? JSONDecoder().decode(Place.self, from: data) }
+        if let data = d.data(forKey: "recents") { recents = (try? JSONDecoder().decode([Place].self, from: data)) ?? [] }
         ready = true
     }
 
@@ -63,6 +84,7 @@ final class AppState {
         let d = UserDefaults.standard
         d.set(water, forKey: "water"); d.set(fish, forKey: "fish"); d.set(methods, forKey: "methods"); d.set(notify, forKey: "notify")
         if let p = place, let data = try? JSONEncoder().encode(p) { d.set(data, forKey: "place") } else { d.removeObject(forKey: "place") }
+        if let data = try? JSONEncoder().encode(recents) { d.set(data, forKey: "recents") }
     }
 
     // MARK: - khởi động
@@ -91,7 +113,17 @@ final class AppState {
                 await recompute()
                 _ = await eng.call("hereLoad")
                 await rescheduleNotifications()
+                // 4) bạn đang ở đâu? (chỉ khi đã có quyền vị trí – không hỏi quyền lúc mở app).
+                //    Chạy sau khi tải xong để không chồng 2 lần tải thời tiết cho 2 nơi khác nhau.
+                booted = true
+                await locateMe(force: true)
             }
+        } else {
+            booted = true
+        }
+        if place == nil, LocationService.shared.authorized {
+            // lần đầu nhưng đã cho phép vị trí → vào thẳng dự báo tại chỗ, không bắt chọn
+            Task { _ = await useGPS(quiet: true) }
         }
         // 3) những thứ không cần cho màn hình đầu: chạy song song, không chặn
         Task { spots = await eng.spots(); spotsVersion += 1 }
@@ -190,6 +222,8 @@ final class AppState {
         place = p
         day = 0; hour = nil
         here = nil
+        away = nil
+        remember(p)
         let eng = Engine.shared
         await eng.setState(engineState)
         // hiện dự báo ngay (dữ liệu đã lưu nếu cùng chỗ, không thì điều kiện mặc định), thời tiết mới tải ngầm
@@ -208,16 +242,79 @@ final class AppState {
         fish = fish.filter { fishByKey[$0]?.waters.contains(w) ?? false }
     }
 
-    func useGPS() async -> Bool {
-        loading = true; loadingText = "Đang lấy vị trí chính xác…"
-        guard let l = await LocationService.shared.current() else { loading = false; return false }
+    func useGPS(quiet: Bool = false) async -> Bool {
+        if !quiet { loading = true; loadingText = "Đang lấy vị trí của bạn…" }
+        guard let l = await LocationService.shared.current(timeout: 15, maxAge: 60) else { loading = false; return false }
         loading = false
         let lat = l.coordinate.latitude, lon = l.coordinate.longitude
-        var name = "Vị trí của bạn"
-        if let n = await LocationService.placeName(lat: lat, lon: lon) { name = n }
-        else if let s = nearestSpot(lat: lat, lon: lon), s.1 < 3 { name = s.0.name }
-        await setPlace(Place(lat: lat, lon: lon, name: name, src: "GPS"))
+        let p = Place(lat: lat, lon: lon, name: await nameFor(lat: lat, lon: lon), src: "GPS")
+        me = p
+        await setPlace(p)
         return true
+    }
+
+    private func nameFor(lat: Double, lon: Double) async -> String {
+        if let s = nearestSpot(lat: lat, lon: lon), s.1 < 1.5 { return s.0.name }
+        if let n = await LocationService.placeName(lat: lat, lon: lon) { return n }
+        return "Vị trí của bạn"
+    }
+
+    /// Mỗi lần mở app / quay lại app: đo lại vị trí (lặng lẽ, chỉ khi đã có quyền).
+    /// - Đang "theo tôi" (GPS) và đã đi xa > 3 km → tự chuyển dự báo sang chỗ mới.
+    /// - Đang ghim một điểm và bạn ở xa > 25 km → hiện gợi ý "Xem dự báo ở đây", không tự đổi
+    ///   (người câu hay xem trước điểm sắp đi, đổi tự động sẽ phá kế hoạch).
+    func locateMe(force: Bool = false) async {
+        guard booted, LocationService.shared.authorized, !locating else { return }
+        if !force, let t = lastLocate, Date().timeIntervalSince(t) < 90 { return }
+        locating = true; defer { locating = false; lastLocate = Date() }
+        guard let l = await LocationService.shared.current(timeout: 10, maxAge: 300) else { return }
+        let lat = l.coordinate.latitude, lon = l.coordinate.longitude
+        guard let p = place else { return }
+        let km = distKm(p.lat, p.lon, lat, lon)
+        if let m = me, distKm(m.lat, m.lon, lat, lon) < 1 { me = Place(lat: lat, lon: lon, name: m.name, src: "GPS") }
+        else { me = Place(lat: lat, lon: lon, name: await nameFor(lat: lat, lon: lon), src: "GPS") }
+        guard let here = me else { return }
+        if p.follows {
+            if km > 3 {
+                await setPlace(here)
+                message = "📍 Đã chuyển về \(here.name) – theo vị trí của bạn"
+            }
+        } else if km > 25, keptPin != pinKey(p) {
+            withAnimation { away = AwayHint(here: here, km: km) }
+        } else {
+            away = nil
+        }
+    }
+
+    /// "Xem dự báo ở đây" từ gợi ý → chuyển sang chế độ theo tôi.
+    func acceptAway() async {
+        guard let a = away else { return }
+        await setPlace(a.here)
+    }
+
+    /// "Giữ điểm này" → không nhắc lại cho điểm ghim này trong lần dùng app này.
+    func keepPin() {
+        if let p = place { keptPin = pinKey(p) }
+        withAnimation { away = nil }
+    }
+
+    private func pinKey(_ p: Place) -> String { String(format: "%.3f,%.3f", p.lat, p.lon) }
+
+    /// Lưu vào "Gần đây": tối đa 6 nơi, gộp nơi trùng (< 1 km), vị trí GPS chỉ giữ 1 bản mới nhất.
+    private func remember(_ p: Place) {
+        var list = recents.filter { distKm($0.lat, $0.lon, p.lat, p.lon) >= 1 && !(p.follows && $0.follows) }
+        list.insert(p, at: 0)
+        recents = Array(list.prefix(6))
+    }
+
+    func forget(_ p: Place) {
+        recents.removeAll { $0 == p }
+    }
+
+    /// Khoảng cách từ bạn tới một điểm (nếu đã biết vị trí của bạn)
+    func kmFromMe(_ lat: Double, _ lon: Double) -> Double? {
+        guard let m = me else { return nil }
+        return distKm(m.lat, m.lon, lat, lon)
     }
 
     func nearestSpot(lat: Double, lon: Double) -> (Spot, Double)? {

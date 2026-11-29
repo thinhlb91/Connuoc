@@ -97,7 +97,8 @@ struct SetupView: View {
     }
 }
 
-/// Chọn vị trí: GPS, điểm câu có sẵn, hoặc dán toạ độ / link Google Maps.
+/// Chọn vị trí – theo thứ tự người câu hay dùng nhất:
+/// 1) Theo vị trí của tôi (tự đổi khi đi chỗ khác)  2) Gần đây (1 chạm)  3) Điểm câu gần bạn  4) Dán toạ độ / link Maps.
 struct PlacePickerView: View {
     @Environment(AppState.self) private var app
     @Environment(\.dismiss) private var dismiss
@@ -110,44 +111,76 @@ struct PlacePickerView: View {
             List {
                 Section {
                     Button { Task { dismiss(); if !(await app.useGPS()) { app.message = "Không lấy được vị trí. Bật quyền Vị trí cho Con Nước trong Cài đặt." } } } label: {
-                        Label("Dùng vị trí hiện tại (GPS)", systemImage: "location.fill")
+                        HStack(spacing: 12) {
+                            Image(systemName: "location.fill").foregroundStyle(Theme.teal).frame(width: 24)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Theo vị trí của tôi").foregroundStyle(Theme.text).bold()
+                                Text(app.me.map { "Đang ở \($0.name) · tự đổi khi bạn đi chỗ khác" } ?? "Tự đổi dự báo khi bạn đi chỗ khác")
+                                    .font(.caption).foregroundStyle(Theme.mute)
+                            }
+                            Spacer()
+                            if app.place?.follows == true { Image(systemName: "checkmark").foregroundStyle(Theme.teal) }
+                        }
                     }
                     if LocationService.shared.denied {
                         Text("Quyền vị trí đang tắt – vào Cài đặt > Con Nước > Vị trí để bật.").font(.caption).foregroundStyle(Theme.coral)
                     }
                 }
-                Section("Toạ độ hoặc link Google Maps") {
+                if q.isEmpty, !recents.isEmpty {
+                    Section("Gần đây") {
+                        ForEach(recents, id: \.self) { p in
+                            Button { pick(p) } label: { row(p.name, sub: p.src == "GPS" ? "📍 Vị trí đã đo" : p.src, lat: p.lat, lon: p.lon, on: p == app.place) }
+                                .swipeActions { Button("Xoá", role: .destructive) { app.forget(p) } }
+                        }
+                    }
+                }
+                Section(q.isEmpty ? "Điểm câu gần bạn" : "Điểm câu (\(spots.count))") {
+                    ForEach(spots) { s in
+                        Button {
+                            if app.water != s.water { app.setWater(s.water) }
+                            pick(Place(lat: s.lat, lon: s.lon, name: s.name, src: s.kind))
+                        } label: { row(s.name, sub: "\(app.waterIcon(s.water)) \(s.kind)", lat: s.lat, lon: s.lon, on: false) }
+                    }
+                }
+                Section {
                     HStack {
-                        TextField("10.346, 107.084", text: $coord).keyboardType(.numbersAndPunctuation).autocorrectionDisabled()
+                        TextField("10.346, 107.084 hoặc link Google Maps", text: $coord).keyboardType(.numbersAndPunctuation).autocorrectionDisabled()
                         Button("Đi") { go() }.bold()
                     }
                     if let err { Text(err).font(.caption).foregroundStyle(Theme.coral) }
-                }
-                Section("Điểm câu (\(spots.count))") {
-                    ForEach(spots) { s in
-                        Button {
-                            dismiss()
-                            Task {
-                                if app.water != s.water { app.setWater(s.water) }
-                                await app.setPlace(Place(lat: s.lat, lon: s.lon, name: s.name, src: s.kind))
-                            }
-                        } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(s.name).foregroundStyle(Theme.text)
-                                Text("\(app.waterIcon(s.water)) \(s.kind)").font(.caption).foregroundStyle(Theme.mute)
-                            }
-                        }
-                    }
+                } header: { Text("Toạ độ hoặc link Google Maps") } footer: {
+                    Text("Chọn điểm câu hoặc dán toạ độ = ghim điểm đó (xem trước nơi sắp đi). Khi bạn ở xa, app sẽ hỏi có muốn xem dự báo tại chỗ đang đứng không.")
                 }
             }
             .scrollContentBackground(.hidden)
             .background(Theme.bg.ignoresSafeArea())
             .searchable(text: $q, prompt: "Tìm điểm câu, tỉnh, loài cá…")
-            .navigationTitle("Chọn vị trí")
+            .navigationTitle("Bạn câu ở đâu?")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Đóng") { dismiss() } } }
+            .task { await app.locateMe() }
         }
     }
+
+    private func row(_ name: String, sub: String, lat: Double, lon: Double, on: Bool) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).foregroundStyle(Theme.text).lineLimit(1)
+                Text(sub).font(.caption).foregroundStyle(Theme.mute).lineLimit(1)
+            }
+            Spacer()
+            if on { Image(systemName: "checkmark").foregroundStyle(Theme.teal) }
+            else if let km = app.kmFromMe(lat, lon) { Text(Fmt.km(km)).font(.caption.monospacedDigit()).foregroundStyle(Theme.mute) }
+        }
+    }
+
+    private func pick(_ p: Place) {
+        dismiss()
+        Task { await app.setPlace(p) }
+    }
+
+    /// Gần đây, bỏ bản GPS cũ (đã có dòng "Theo vị trí của tôi" ở trên)
+    private var recents: [Place] { app.recents.filter { !$0.follows || $0 == app.place } }
 
     private var spots: [Spot] {
         let s = q.trimmingCharacters(in: .whitespaces).lowercased()
@@ -157,12 +190,12 @@ struct PlacePickerView: View {
                 (sp.name + " " + sp.kind + " " + sp.fish.map(app.fishName).joined(separator: " ")).lowercased().contains(s)
             }
         } else {
-            // chưa gõ gì: điểm câu có sẵn (biên soạn) + điểm gần vị trí hiện tại
-            let ref = app.place
+            // chưa gõ gì: điểm câu có sẵn (biên soạn), gần chỗ bạn ĐANG ĐỨNG nhất (không có GPS thì gần điểm đang xem)
+            let ref = app.me ?? app.place
             list = list.filter { !$0.community }
             if let ref { list.sort { distKm(ref.lat, ref.lon, $0.lat, $0.lon) < distKm(ref.lat, ref.lon, $1.lat, $1.lon) } }
         }
-        return Array(list.prefix(200))
+        return Array(list.prefix(s.isEmpty ? 40 : 200))
     }
 
     private func go() {
