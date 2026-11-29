@@ -126,11 +126,23 @@ struct PlacePickerView: View {
                         Text("Quyền vị trí đang tắt – vào Cài đặt > Con Nước > Vị trí để bật.").font(.caption).foregroundStyle(Theme.coral)
                     }
                 }
+                if q.isEmpty, !app.favorites.isEmpty {
+                    Section {
+                        ForEach(app.favorites, id: \.self) { p in
+                            Button { pick(p) } label: { row("⭐ " + p.name, sub: p.src, lat: p.lat, lon: p.lon, on: isCurrent(p)) }
+                                .swipeActions { Button("Bỏ ⭐", role: .destructive) { app.toggleFavorite(p) } }
+                        }
+                        .onMove { app.favorites.move(fromOffsets: $0, toOffset: $1) }
+                    } header: { Text("Bãi yêu thích") } footer: {
+                        Text("Vuốt ngang tên bãi trên màn Dự báo để đổi nhanh giữa Vị trí của tôi và các bãi ⭐. Giữ & kéo để sắp xếp.")
+                    }
+                }
                 if q.isEmpty, !recents.isEmpty {
                     Section("Gần đây") {
                         ForEach(recents, id: \.self) { p in
                             Button { pick(p) } label: { row(p.name, sub: p.src == "GPS" ? "📍 Vị trí đã đo" : p.src, lat: p.lat, lon: p.lon, on: p == app.place) }
                                 .swipeActions { Button("Xoá", role: .destructive) { app.forget(p) } }
+                                .swipeActions(edge: .leading) { Button("⭐ Lưu") { app.toggleFavorite(p) }.tint(Theme.sun) }
                         }
                     }
                 }
@@ -139,7 +151,10 @@ struct PlacePickerView: View {
                         Button {
                             if app.water != s.water { app.setWater(s.water) }
                             pick(Place(lat: s.lat, lon: s.lon, name: s.name, src: s.kind))
-                        } label: { row(s.name, sub: "\(app.waterIcon(s.water)) \(s.kind)", lat: s.lat, lon: s.lon, on: false) }
+                        } label: { row((app.isFavorite(Place(lat: s.lat, lon: s.lon, name: s.name, src: s.kind)) ? "⭐ " : "") + s.name, sub: "\(app.waterIcon(s.water)) \(s.kind)", lat: s.lat, lon: s.lon, on: false) }
+                        .swipeActions(edge: .leading) {
+                            Button("⭐") { app.toggleFavorite(Place(lat: s.lat, lon: s.lon, name: s.name, src: s.kind)) }.tint(Theme.sun)
+                        }
                     }
                 }
                 Section {
@@ -179,8 +194,13 @@ struct PlacePickerView: View {
         Task { await app.setPlace(p) }
     }
 
-    /// Gần đây, bỏ bản GPS cũ (đã có dòng "Theo vị trí của tôi" ở trên)
-    private var recents: [Place] { app.recents.filter { !$0.follows || $0 == app.place } }
+    /// Gần đây, bỏ bản GPS cũ (đã có dòng "Theo vị trí của tôi" ở trên) và bãi đã ⭐ (đã có mục riêng)
+    private var recents: [Place] { app.recents.filter { (!$0.follows || $0 == app.place) && !app.isFavorite($0) } }
+
+    private func isCurrent(_ p: Place) -> Bool {
+        guard let c = app.place, !c.follows else { return false }
+        return distKm(c.lat, c.lon, p.lat, p.lon) < 0.5
+    }
 
     private var spots: [Spot] {
         let s = q.trimmingCharacters(in: .whitespaces).lowercased()

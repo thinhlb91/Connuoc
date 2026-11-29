@@ -80,13 +80,14 @@ struct ForecastView: View {
     @ViewBuilder
     private func content(_ f: Forecast) -> some View {
         LazyVStack(alignment: .leading, spacing: 14) {
+            // thứ tự theo điều người câu cần nhất: ở đâu → có nên đi không (%, giờ đẹp) → an toàn → ngày → từng giờ
             header(f)
             if let a = app.away { AwayCard(hint: a, pinned: app.place?.name ?? "") }
-            DepthCard(depth: f.depth)
+            hero(f)
             ForEach(f.alerts, id: \.self) { Warn(text: $0) }
             days(f)
-            hero(f)
             hours(f)
+            DepthCard(depth: f.depth)
             if let h = app.here { HereCard(h: h) { fishInfo = $0 } }
             if let s = f.spotInfo { spotInfo(s) }
             if !f.online { ManualCard(m: f.manual) }
@@ -121,9 +122,25 @@ struct ForecastView: View {
                         }.font(.caption).foregroundStyle(Theme.mute)
                     }
                     Spacer()
+                    if let p = app.place {
+                        let fav = app.isFavorite(p)
+                        Image(systemName: fav ? "star.fill" : "star")
+                            .foregroundStyle(fav ? Theme.sun : Theme.mute)
+                            .frame(width: 36, height: 36).background(Theme.card2, in: Circle())
+                            .onTapGesture { app.toggleFavorite(p) }
+                            .sensoryFeedback(.selection, trigger: fav)
+                            .accessibilityLabel(fav ? "Bỏ khỏi bãi yêu thích" : "Lưu vào bãi yêu thích")
+                    }
                     Text("Đổi").font(.caption.bold()).padding(.horizontal, 10).padding(.vertical, 6).background(Theme.card2, in: Capsule())
                 }
             }.buttonStyle(PressStyle())
+            .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { g in
+                // vuốt ngang tên bãi: đổi giữa Vị trí của tôi và các bãi ⭐
+                let dx = g.translation.width, dy = g.translation.height
+                guard abs(dx) > 60, abs(dx) > abs(dy) * 2 else { return }
+                Task { await app.cyclePlace(dx < 0 ? 1 : -1) }
+            })
+            quickSwitch
             Button { showSetup = true } label: {
                 ScrollView(.horizontal) {
                     HStack(spacing: 6) {
@@ -135,6 +152,34 @@ struct ForecastView: View {
                     }
                 }.scrollIndicators(.hidden)
             }.buttonStyle(PressStyle())
+        }
+    }
+
+    /// Hàng chip đổi bãi 1 chạm: 📍 vị trí của tôi (khi đang xem bãi khác), ⭐ yêu thích, 🕘 gần đây.
+    @ViewBuilder private var quickSwitch: some View {
+        let list = app.quickPlaces
+        let showMe = app.place?.follows == false
+        if showMe || !list.isEmpty {
+            ScrollView(.horizontal) {
+                HStack(spacing: 6) {
+                    if showMe {
+                        Button { Task { if !(await app.useGPS()) { showPlace = true } } } label: {
+                            Label("Vị trí của tôi", systemImage: "location.fill").font(.caption.weight(.semibold))
+                                .foregroundStyle(Theme.teal)
+                                .padding(.horizontal, 10).padding(.vertical, 6)
+                                .overlay(Capsule().stroke(Theme.teal.opacity(0.5), lineWidth: 1))
+                        }
+                    }
+                    ForEach(list, id: \.self) { p in
+                        Button { Task { await app.setPlace(p) } } label: {
+                            Text((app.isFavorite(p) ? "⭐ " : "🕘 ") + p.name).font(.caption.weight(.semibold)).lineLimit(1)
+                                .foregroundStyle(Theme.text)
+                                .padding(.horizontal, 10).padding(.vertical, 6)
+                                .background(Theme.card, in: Capsule())
+                        }
+                    }
+                }
+            }.scrollIndicators(.hidden).buttonStyle(PressStyle())
         }
     }
 
@@ -608,9 +653,54 @@ struct DepthCard: View {
     @Environment(AppState.self) private var app
     let depth: DepthInfo?
     @State private var text = ""
+    @State private var editing = false
     @FocusState private var focused: Bool
 
     var body: some View {
+        Group {
+            if editing { editor }
+            else if let d = depth { saved(d) }
+            else { prompt }
+        }
+        .animation(.easeOut(duration: 0.2), value: editing)
+        .onAppear { text = depth.map { Fmt.num($0.d, 1) } ?? "" }
+        .onChange(of: depth) { _, d in if !focused { text = d.map { Fmt.num($0.d, 1) } ?? "" } }
+    }
+
+    /// Chưa nhập: 1 dòng mời (chỉ dân câu đài / phao cần) – không chiếm chỗ.
+    private var prompt: some View {
+        Button { editing = true } label: {
+            HStack(spacing: 10) {
+                Text("📏")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Câu đài / câu phao?").font(.subheadline.bold()).foregroundStyle(Theme.text)
+                    Text("Nhập độ sâu đáy để biết tầng nước theo mét").font(.caption).foregroundStyle(Theme.mute)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.mute)
+            }
+            .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }.buttonStyle(PressStyle())
+    }
+
+    /// Đã lưu: gọn 1 thẻ – đáy, tầng nước, nút Sửa.
+    private func saved(_ d: DepthInfo) -> some View {
+        Card {
+            HStack {
+                Text("📏 Đáy \(Fmt.num(d.d, 1)) m").font(.headline).foregroundStyle(Theme.text)
+                if let now = d.now, abs(now - d.d) >= 0.05 {
+                    Text("· theo triều ~\(Fmt.num(now, 1)) m").font(.caption).foregroundStyle(Theme.mute)
+                }
+                Spacer()
+                Button("Sửa") { editing = true }.font(.caption.bold())
+                    .padding(.horizontal, 10).padding(.vertical, 6).background(Theme.card2, in: Capsule())
+            }
+            ranges(d)
+        }
+    }
+
+    private var editor: some View {
         Card(title: "📏 Độ sâu đáy dò được") {
             Text(depth == nil ? "Câu đài / câu phao: nhập độ sâu đáy dò được để app tính tầng nước theo mét và khoảng phao → lưỡi."
                  : (depth!.tideAdjusted ? "Đã lưu cho điểm này · tự chỉnh theo triều" : "Đã lưu cho điểm này"))
@@ -631,17 +721,19 @@ struct DepthCard: View {
                     if depth != nil { Chip(text: "Xoá") { save(nil) } }
                 }
             }.scrollIndicators(.hidden)
-            if let d = depth, let now = d.now, let r = d.ranges, r.count == 3 {
-                HStack {
-                    KV(k: "⬆️ Mặt", v: "\(Fmt.num(r[0][0], 1))–\(Fmt.num(r[0][1], 1)) m")
-                    KV(k: "↔️ Giữa", v: "\(Fmt.num(r[1][0], 1))–\(Fmt.num(r[1][1], 1)) m")
-                    KV(k: "⬇️ Đáy", v: "\(Fmt.num(r[2][0], 1))–\(Fmt.num(r[2][1], 1)) m")
-                }
-                if abs(now - d.d) >= 0.05 { Text("Theo triều lúc này đáy sâu ~\(Fmt.num(now, 1)) m (lúc dò \(Fmt.num(d.d, 1)) m).").font(.caption).foregroundStyle(Theme.mute) }
+            Button("Đóng") { focused = false; editing = false }.font(.caption.bold()).foregroundStyle(Theme.mute)
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+    @ViewBuilder private func ranges(_ d: DepthInfo) -> some View {
+        if d.now != nil, let r = d.ranges, r.count == 3 {
+            HStack {
+                KV(k: "⬆️ Mặt", v: "\(Fmt.num(r[0][0], 1))–\(Fmt.num(r[0][1], 1)) m")
+                KV(k: "↔️ Giữa", v: "\(Fmt.num(r[1][0], 1))–\(Fmt.num(r[1][1], 1)) m")
+                KV(k: "⬇️ Đáy", v: "\(Fmt.num(r[2][0], 1))–\(Fmt.num(r[2][1], 1)) m")
             }
         }
-        .onAppear { text = depth.map { Fmt.num($0.d, 1) } ?? "" }
-        .onChange(of: depth) { _, d in if !focused { text = d.map { Fmt.num($0.d, 1) } ?? "" } }
     }
 
     private func parse(_ s: String) -> Double? {
@@ -656,6 +748,7 @@ struct DepthCard: View {
         focused = false
         if v == nil && !text.isEmpty && depth == nil { app.message = "Độ sâu không hợp lệ (0,1–100 m)"; return }
         text = v.map { Fmt.num($0, 1) } ?? ""
+        editing = false
         Task { await app.setDepth(v); app.message = v == nil ? "Đã xoá độ sâu" : "Đã lưu độ sâu \(Fmt.num(v!, 1)) m" }
     }
 }

@@ -40,6 +40,8 @@ final class AppState {
     var notify: Bool = false { didSet { save() } }
     /// Các nơi đã xem gần đây (mới nhất trước) – đổi qua lại 1 chạm
     var recents: [Place] = [] { didSet { save() } }
+    /// Bãi yêu thích ⭐ – ghim lâu dài, thứ tự do người dùng thêm (không tự xáo như "Gần đây")
+    var favorites: [Place] = [] { didSet { save() } }
 
     // vị trí thật của người dùng (lần đo gần nhất) & gợi ý khi đang ở xa điểm ghim
     var me: Place?
@@ -76,6 +78,7 @@ final class AppState {
         notify = d.bool(forKey: "notify")
         if let data = d.data(forKey: "place") { place = try? JSONDecoder().decode(Place.self, from: data) }
         if let data = d.data(forKey: "recents") { recents = (try? JSONDecoder().decode([Place].self, from: data)) ?? [] }
+        if let data = d.data(forKey: "favorites") { favorites = (try? JSONDecoder().decode([Place].self, from: data)) ?? [] }
         ready = true
     }
 
@@ -85,6 +88,7 @@ final class AppState {
         d.set(water, forKey: "water"); d.set(fish, forKey: "fish"); d.set(methods, forKey: "methods"); d.set(notify, forKey: "notify")
         if let p = place, let data = try? JSONEncoder().encode(p) { d.set(data, forKey: "place") } else { d.removeObject(forKey: "place") }
         if let data = try? JSONEncoder().encode(recents) { d.set(data, forKey: "recents") }
+        if let data = try? JSONEncoder().encode(favorites) { d.set(data, forKey: "favorites") }
     }
 
     // MARK: - khởi động
@@ -311,6 +315,49 @@ final class AppState {
         recents.removeAll { $0 == p }
     }
 
+    // MARK: - bãi yêu thích & đổi nhanh
+
+    func isFavorite(_ p: Place) -> Bool { favorites.contains { distKm($0.lat, $0.lon, p.lat, p.lon) < 0.5 } }
+
+    /// Thêm / bỏ ⭐. Lưu một nơi đo bằng GPS thành bãi yêu thích = ghim cố định chỗ đó
+    /// (chọn lại sau này sẽ xem đúng bãi đó, không nhảy theo vị trí của bạn).
+    func toggleFavorite(_ p: Place) {
+        if isFavorite(p) {
+            favorites.removeAll { distKm($0.lat, $0.lon, p.lat, p.lon) < 0.5 }
+            message = "Đã bỏ \(p.name) khỏi bãi yêu thích"
+        } else {
+            var f = p
+            if f.follows { f.src = "Bãi đã lưu" }
+            favorites.append(f)
+            message = "⭐ Đã lưu \(p.name) vào bãi yêu thích"
+        }
+    }
+
+    /// Các nơi để đổi nhanh trên màn Dự báo: ⭐ yêu thích trước, rồi gần đây (bỏ nơi đang xem, bỏ trùng).
+    var quickPlaces: [Place] {
+        var out: [Place] = []
+        for p in favorites + recents.filter({ !$0.follows }) {
+            if let cur = place, distKm(cur.lat, cur.lon, p.lat, p.lon) < 0.5 { continue }
+            if out.contains(where: { distKm($0.lat, $0.lon, p.lat, p.lon) < 0.5 }) { continue }
+            out.append(p)
+        }
+        return Array(out.prefix(8))
+    }
+
+    /// Vuốt ngang tên bãi: vòng cố định [Vị trí của tôi, ⭐1, ⭐2, …] – thứ tự không đổi nên dễ nhớ.
+    func cyclePlace(_ step: Int) async {
+        var ring: [Place?] = [nil] // nil = theo vị trí của tôi
+        ring += favorites.map { Optional($0) }
+        guard ring.count > 1, let cur = place else {
+            message = "Bấm ⭐ để lưu bãi quen – sau đó vuốt ngang tên bãi để đổi nhanh"
+            return
+        }
+        let idx = cur.follows ? 0 : (ring.firstIndex { $0.map { distKm($0.lat, $0.lon, cur.lat, cur.lon) < 0.5 } ?? false } ?? 0)
+        let next = ring[(idx + step + ring.count) % ring.count]
+        if let n = next { await setPlace(n) }
+        else if !(await useGPS()) { message = "Không lấy được vị trí. Bật quyền Vị trí cho Con Nước trong Cài đặt." }
+    }
+
     /// Khoảng cách từ bạn tới một điểm (nếu đã biết vị trí của bạn)
     func kmFromMe(_ lat: Double, _ lon: Double) -> Double? {
         guard let m = me else { return nil }
@@ -354,7 +401,8 @@ final class AppState {
     func rescheduleNotifications() async {
         guard notify, let p = place else { return }
         let wins = await Engine.shared.bestTimes(days: 3)
-        Notifier.schedule(wins, place: p.name)
+        // đang theo vị trí: nhắc ghi rõ là chỗ bạn đang ở (cập nhật lại mỗi lần mở app / đổi chỗ)
+        Notifier.schedule(wins, place: p.follows ? "\(p.name) (gần bạn)" : p.name)
     }
 
     func toggleNotify() async {
