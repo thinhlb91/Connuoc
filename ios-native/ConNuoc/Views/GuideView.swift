@@ -138,8 +138,8 @@ struct GuideView: View {
     }
 
     @ViewBuilder private var about: some View {
-        Section("Cách app tính xác suất cá ăn") {
-            Text("Mỗi giờ, app so tập tính của từng loài với: giờ solunar, ánh sáng (bình minh, hoàng hôn, đêm, nắng gắt, âm u), pha trăng, thuỷ triều (nước lên/rút/đứng, tốc độ chảy), mưa, gió, xu hướng áp suất 3 giờ, nhiệt độ nước. Tổng điểm quy ra % kèm lý do. Đây là ước tính dựa trên kinh nghiệm câu phổ biến, không phải đảm bảo – hãy kết hợp với nhật ký của chính bạn.")
+        Section("Cách app tính chỉ số cá ăn") {
+            Text("Mỗi giờ, app so tập tính của từng loài với: giờ solunar, ánh sáng (bình minh, hoàng hôn, đêm, nắng gắt, âm u), pha trăng, thuỷ triều (nước lên/rút/đứng, tốc độ chảy), mưa, gió, xu hướng áp suất 3 giờ, nhiệt độ nước. Tổng điểm là chỉ số 0–100 kèm lý do – để so giờ/ngày tốt hơn hay kém hơn, không phải xác suất câu được. Đối chiếu với ~21.800 pha bắt thật: hiệu chỉnh giờ ăn theo loài có ích một chút; giờ solunar và pha trăng chưa thấy tác dụng đo được; mưa, gió, áp suất chưa kiểm chứng. Đây là ước tính, không phải đảm bảo – hãy kết hợp với kinh nghiệm của chính bạn.")
                 .font(.subheadline)
         }.listRowBackground(Theme.card)
         Section("Quyền riêng tư & dữ liệu") {

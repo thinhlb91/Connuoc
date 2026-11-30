@@ -322,6 +322,28 @@ function bestWindows(vals,d0,from){
   for(const x of arr){if(x.s>=th){if(cur&&cur.e===x.h){cur.e=x.h+1;cur.sum+=x.s;cur.n++}else{cur={b:x.h,e:x.h+1,sum:x.s,n:1};wins.push(cur)}}else cur=null}
   return wins.map(w=>({...w,avg:Math.round(w.sum/w.n)})).sort((a,b)=>b.avg-a.avg).slice(0,3).sort((a,b)=>a.b-b.b);
 }
+// ---- Nguồn & độ tin cậy của dự báo (dùng chung web / máy chủ / iOS) ----
+// Điểm cá ăn là CHỈ SỐ 0–100 từ tập tính loài, KHÔNG phải xác suất đã kiểm chứng. Hàm này nói rõ từng đầu vào đo hay ước tính,
+// cũ hay mới, và loài nào đã được hiệu chỉnh bằng pha bắt thật – để giao diện không trình bày ước tính như số đo.
+// Mức: 'cao' (thời tiết trực tuyến mới + mọi loài có hiệu chỉnh), 'vừa', 'thấp' (điều kiện nhập tay / bản lưu quá 1 ngày).
+function forecastTrust(now){now=now||Date.now();const ks=evalList();
+  const wxAge=S.online&&S.lastUpd?now-S.lastUpd:null;
+  const wx=!S.online?{src:'manual',txt:'Thời tiết do bạn chọn (không có dữ liệu trực tuyến)'}
+    :S.cachedAt?{src:'cache',at:S.cachedAt,txt:'Thời tiết từ bản lưu (ngoại tuyến)'}
+    :{src:'live',at:S.lastUpd||null,txt:'Thời tiết mô hình Open-Meteo'};
+  const sea=S.water!=='ngot'&&S.mar&&series(S.mar,'sea_surface_temperature');
+  const wt=!S.online?{src:'manual',txt:'Nhiệt độ nước bạn nhập'}:sea?{src:'model_sst',txt:'Nhiệt độ mặt biển (mô hình)'}:{src:'estimated',txt:'Nhiệt độ nước ước tính từ nhiệt độ không khí 48 giờ'};
+  let tide=null;if(tideShow()){const c=S.tideCal;
+    tide=hasTideData()?(c&&c.ok?{src:'model_kttv',txt:`Triều mô hình, dời giờ theo bản tin KTTV (${c.st||'trạm gần'})`}:{src:'model',txt:'Triều mô hình Open-Meteo (chưa đối chiếu KTTV)'})
+      :{src:'lunar',txt:'Chỉ có con nước theo âm lịch (không có đường triều)'}}
+  const cal=ks.map(k=>{const C=typeof CALIB!=='undefined'&&CALIB&&CALIB.sp&&CALIB.sp[k];return{key:k,name:FISH[k]?FISH[k].n:k,n:C?C.n:0}});
+  const nCal=cal.filter(x=>x.n).length;
+  let lv=wx.src==='manual'||(wx.src==='cache'&&now-wx.at>DAY)?0:wx.src==='live'&&wxAge!=null&&wxAge<6*H&&ks.length&&nCal===ks.length?2:1;
+  const lvl=[['Thấp','#FF8A65'],['Vừa','#FFC36B'],['Cao','#4FE3C1']][lv];
+  return{level:lv,label:lvl[0],color:lvl[1],isIndex:true,
+    note:'Chỉ số 0–100 so sánh giờ/ngày tốt hơn hay kém hơn, không phải xác suất câu được.',
+    wx,waterTemp:wt,tide,calib:{n:nCal,of:ks.length,species:cal},
+    evidence:nCal?`${nCal}/${ks.length} loài đã hiệu chỉnh giờ ăn bằng pha bắt thật`:'Chưa loài nào được hiệu chỉnh bằng pha bắt thật – chỉ dựa trên tập tính loài'}}
 
 // @engine-end
 // ================= SETUP =================
@@ -405,18 +427,23 @@ function renderDash(){
   const he=isToday?hourEval(now):hrs[new Date(heroT).getHours()];const [lb,col]=label(he.p);
   $('ring').innerHTML=ring(he.p,col);
   $('nowLbl').innerHTML=`<span style="color:${col}">${lb}</span>`;
-  $('nowLbl').previousElementSibling.textContent=isToday?'Xác suất cá ăn lúc này':`Cao nhất ${WDL[new Date(d0).getDay()]} ${fmtDate(d0)} (lúc ${pad(new Date(heroT).getHours())}h)`;
+  $('nowLbl').previousElementSibling.textContent=isToday?'Chỉ số cá ăn lúc này':`Cao nhất ${WDL[new Date(d0).getDay()]} ${fmtDate(d0)} (lúc ${pad(new Date(heroT).getHours())}h)`;
   const wins=bestWindows(vals,d0,isToday?now:d0);
   $('bestWins').previousElementSibling.textContent=isToday?'Khung giờ đẹp nhất hôm nay':'Khung giờ đẹp nhất trong ngày';
   const topW=wins.length?wins.reduce((m,w)=>w.avg>m.avg?w:m,wins[0]):null;
   $('bestWins').innerHTML=wins.length?wins.map(w=>`<span class="pill ${w===topW?'hot':''}">${pad(w.b)}:00–${pad(w.e%24)}:00 · ${w.avg}%</span>`).join(''):'<span style="color:var(--mute)">Các khung tốt hôm nay đã qua – xem ngày mai.</span>';
   drawHours(hrs,d0,now);
+  renderTrust(now);
   if(S.hour==null||S.hourDay!==S.day){S.hour=isToday?new Date(now).getHours():(wins[0]?wins[0].b:6);S.hourDay=S.day}
   showHour(S.hour);
   renderAlerts(now);renderWx(now,d0);renderWater(now);renderTide(now,d0);renderMoon(d0);renderSun(d0);renderFishAdvice(now,d0,hrs);if(typeof renderShore==='function')renderShore(now,d0);renderSpotInfo();renderFishHere();renderDepthCard();
-  $('foot').innerHTML=S.online?`Thời tiết & biển: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (mô hình toàn cầu). Mặt trời, mặt trăng, solunar, âm lịch tính tại máy. Xác suất cá ăn là ước tính dựa trên tập tính loài – dùng để tham khảo.`:`Ngoại tuyến: mặt trời, mặt trăng, solunar và con nước tính tại máy; thời tiết theo điều kiện bạn chọn.`;
+  $('foot').innerHTML=S.online?`Thời tiết & biển: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (mô hình toàn cầu). Mặt trời, mặt trăng, solunar, âm lịch tính tại máy. Chỉ số cá ăn là ước tính dựa trên tập tính loài, không phải xác suất câu được – dùng để so sánh giờ/ngày.`:`Ngoại tuyến: mặt trời, mặt trăng, solunar và con nước tính tại máy; thời tiết theo điều kiện bạn chọn.`;
 }
-function ring(v,col){const r=74,c=2*Math.PI*r,o=c*(1-v/100);return`<svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="${r}" fill="none" stroke="#1A2440" stroke-width="16"/><circle cx="95" cy="95" r="${r}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 95 95)"/></svg><div class="v"><div><b>${v}<span style="font-size:22px">%</span></b><small>xác suất cá ăn</small></div></div>`}
+// nguồn & độ tin cậy (forecastTrust) – 1 dòng gọn, mở ra mới thấy chi tiết (progressive disclosure)
+function renderTrust(now){const el=$('trustLine');if(!el)return;const T=forecastTrust(now);
+  const items=[T.wx.txt+(T.wx.at?` · ${hm(T.wx.at)} ${new Date(T.wx.at).getDate()}/${new Date(T.wx.at).getMonth()+1}`:''),T.waterTemp.txt,T.tide&&T.tide.txt,T.evidence].filter(Boolean);
+  el.innerHTML=`<details><summary>Độ tin cậy: <b style="color:${T.color}">${T.label}</b> · ${esc(T.note)}</summary><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`}
+function ring(v,col){const r=74,c=2*Math.PI*r,o=c*(1-v/100);return`<svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="${r}" fill="none" stroke="#1A2440" stroke-width="16"/><circle cx="95" cy="95" r="${r}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 95 95)"/></svg><div class="v"><div><b>${v}<span style="font-size:22px">/100</span></b><small>chỉ số cá ăn</small></div></div>`}
 function renderDays(d00){
   const D=S.online&&S.wx&&S.wx.daily;let h='';
   for(let i=0;i<7;i++){const day=d00+i*DAY;const vals=dayEval(day).map(x=>x.p).sort((a,b)=>b-a);const v=Math.round(vals.slice(0,4).reduce((a,b)=>a+b,0)/4);const [,col]=label(v);
@@ -595,7 +622,7 @@ function renderGuide(){
   <div class="card guide"><h4>🎣 Các kiểu ăn mồi</h4>${Object.values(BITE_TYPES).map(t=>`<p><span class="k">${t.ic} ${t.n}:</span> ${esc(t.d)}</p>`).join('')}</div>
   <div class="card guide"><h4>⭐ Solunar</h4><p>Giờ chính (~2 tiếng) khi mặt trăng ở đỉnh hoặc đáy bầu trời; giờ phụ (~1,5 tiếng) khi trăng mọc/lặn. Khi trùng với bình minh/hoàng hôn là "giờ vàng".</p></div>
   <div class="card guide"><h4>⏲️ Áp suất khí quyển</h4><p>Áp suất giảm nhẹ trước khi đổi thời tiết: cá thường ăn dồn. Áp suất tụt mạnh (dông bão): cá bất an. Sau bão áp suất tăng nhanh, trời trong: cá ăn dè dặt 1–2 ngày.</p></div>
-  <div class="card guide"><h4>📊 Cách app tính xác suất cá ăn</h4><p>Mỗi giờ, app so tập tính của từng loài với: giờ solunar, ánh sáng (bình minh, hoàng hôn, đêm, nắng gắt, âm u), pha trăng, thuỷ triều (nước lên/rút/đứng, tốc độ chảy), mưa (đang mưa, vừa mưa), gió, xu hướng áp suất 3 giờ, nhiệt độ nước so với khoảng ưa thích. Tổng điểm được quy ra % và kèm lý do. Tầng nước gợi ý dựa trên tầng ưa thích của loài, điều chỉnh theo ánh sáng, nhiệt độ, áp suất, sóng gió.</p><p style="color:var(--mute)">Đây là mô hình ước tính dựa trên kinh nghiệm câu cá phổ biến, không phải đảm bảo – hãy kết hợp với kinh nghiệm của chính bạn.</p></div>`;
+  <div class="card guide"><h4>📊 Cách app tính chỉ số cá ăn</h4><p>Mỗi giờ, app so tập tính của từng loài với: giờ solunar, ánh sáng (bình minh, hoàng hôn, đêm, nắng gắt, âm u), pha trăng, thuỷ triều (nước lên/rút/đứng, tốc độ chảy), mưa (đang mưa, vừa mưa), gió, xu hướng áp suất 3 giờ, nhiệt độ nước so với khoảng ưa thích. Tổng điểm là <b>chỉ số 0–100</b> kèm lý do – dùng để so giờ/ngày tốt hơn hay kém hơn, <b>không phải xác suất câu được</b>. Tầng nước gợi ý dựa trên tầng ưa thích của loài, điều chỉnh theo ánh sáng, nhiệt độ, áp suất, sóng gió.</p><p><b>Đã kiểm chứng tới đâu (11/2026):</b> đối chiếu với ~21.800 pha bắt thật, phần <i>hiệu chỉnh giờ ăn theo loài</i> (học từ pha bắt) giúp dự báo giờ tốt hơn một chút; riêng giờ solunar và pha trăng <b>chưa thấy tác dụng đo được</b> trong dữ liệu này. Mưa, gió, áp suất chưa kiểm chứng được vì thiếu dữ liệu thời tiết lịch sử. Mỗi dự báo có dòng “Độ tin cậy” ghi rõ đầu vào nào là đo, ước tính hay nhập tay.</p><p style="color:var(--mute)">Đây là mô hình ước tính dựa trên kinh nghiệm câu cá phổ biến, không phải đảm bảo – hãy kết hợp với kinh nghiệm của chính bạn.</p></div>`;
 }
 function listFishGuide(){const q=guideQ.toLowerCase();if(guideW==null)guideW=S.water||'all';const ks=Object.keys(FISH).filter(k=>(guideW==='all'||FISH[k].w.includes(guideW))&&(!q||FISH[k].n.toLowerCase().includes(q)));$('gl').innerHTML=`<div class="hint">${ks.length} loài</div>`+ks.sort((a,b)=>(S.fish.includes(b)-S.fish.includes(a))).map(fishCard).join('')}
 
@@ -3648,7 +3675,7 @@ var CN=(function(){
         astro:{sunrise:a.sunrise,sunset:a.sunset,moonrise:a.moonrise?+a.moonrise:null,moonset:a.moonset?+a.moonset:null,moonPhase:a.ill.phase,moonIllum:a.ill.fraction,
           moonName:moonName(a.ill.phase),moonIcon:moonIc(a.ill.phase),lunarDay:lunarDay(new Date(d0+12*H)),conNuoc:conNuoc(lunarDay(new Date(d0+12*H))),
           solunar:solWindows(d0+12*H).filter(w=>w.c>=d0&&w.c<d0+DAY).map(w=>({t:w.c,major:w.type==='major'}))},
-        weather:weatherAt(selT),status:status(),online:!!S.online,coastal:!!S.coastal,tide,kttv:kttvInfo(d0),depth:depthInfo(selT)})},
+        weather:weatherAt(selT),trust:forecastTrust(now),status:status(),online:!!S.online,coastal:!!S.coastal,tide,kttv:kttvInfo(d0),depth:depthInfo(selT)})},
     bestTimes(n){const out=[];const now=nowT();for(let d=0;d<(+n||3);d++){const d0=dayStart(now)+d*DAY;const vals=dayEval(d0).map(x=>x.p);
       const w=bestWindows(vals,d0,now).reduce((m,x)=>!m||x.avg>m.avg?x:m,null);if(w)out.push({t:d0+w.b*H,b:w.b,e:w.e,avg:w.avg})}return J(out)},
     // độ sâu đáy dò được tại điểm này (null = xoá)

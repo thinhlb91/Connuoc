@@ -55,6 +55,7 @@ button{font-family:inherit}
 .pill{max-width:100%;display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;background:var(--card2);font-size:13px;font-weight:700;color:var(--text)}
 .pill.hot{background:var(--coral);color:var(--ink)}
 .hint{color:var(--mute);font-size:12.5px;margin-top:8px}
+.trust{font-size:12.5px;color:var(--mute);margin:10px 0 2px;line-height:1.45}.trust b{font-weight:800}.trust details summary{cursor:pointer;color:var(--text)}.trust ul{margin:6px 0 0 18px;padding:0}
 .btn{appearance:none;border:0;border-radius:18px;padding:15px 18px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;background:var(--teal);color:var(--ink);width:100%;margin-top:18px}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .btn.ghost{background:var(--card);color:var(--text);font-weight:700}
@@ -287,11 +288,12 @@ img{max-width:100%}
     <div class="card">
       <div class="hero">
         <div class="ring" id="ring"></div>
-        <div><div style="color:var(--mute);font-size:12.5px">Xác suất cá ăn lúc này</div><div class="lbl" id="nowLbl">—</div></div>
+        <div><div style="color:var(--mute);font-size:12.5px">Chỉ số cá ăn lúc này</div><div class="lbl" id="nowLbl">—</div></div>
         <div><div style="color:var(--mute);font-size:12.5px;margin-top:4px">Khung giờ đẹp nhất hôm nay</div><div class="windows" id="bestWins"></div></div>
       </div>
+      <div class="trust" id="trustLine" role="note"></div>
       <svg class="chart" id="hourChart" viewBox="0 0 720 170"></svg>
-      <div class="legend"><span><i style="background:#4FE3C1"></i>Xác suất theo giờ</span><span><i style="background:#4FE3C155"></i>Solunar chính</span><span><i style="background:#8C97B244"></i>Solunar phụ</span></div>
+      <div class="legend"><span><i style="background:#4FE3C1"></i>Chỉ số theo giờ</span><span><i style="background:#4FE3C155"></i>Solunar chính</span><span><i style="background:#8C97B244"></i>Solunar phụ</span></div>
       <div class="hint" id="hourTip">Chạm vào cột để xem chi tiết từng giờ.</div>
     </div>
     <div id="fishHere"></div>

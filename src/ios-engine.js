@@ -179,7 +179,7 @@ var CN=(function(){
         astro:{sunrise:a.sunrise,sunset:a.sunset,moonrise:a.moonrise?+a.moonrise:null,moonset:a.moonset?+a.moonset:null,moonPhase:a.ill.phase,moonIllum:a.ill.fraction,
           moonName:moonName(a.ill.phase),moonIcon:moonIc(a.ill.phase),lunarDay:lunarDay(new Date(d0+12*H)),conNuoc:conNuoc(lunarDay(new Date(d0+12*H))),
           solunar:solWindows(d0+12*H).filter(w=>w.c>=d0&&w.c<d0+DAY).map(w=>({t:w.c,major:w.type==='major'}))},
-        weather:weatherAt(selT),status:status(),online:!!S.online,coastal:!!S.coastal,tide,kttv:kttvInfo(d0),depth:depthInfo(selT)})},
+        weather:weatherAt(selT),trust:forecastTrust(now),status:status(),online:!!S.online,coastal:!!S.coastal,tide,kttv:kttvInfo(d0),depth:depthInfo(selT)})},
     bestTimes(n){const out=[];const now=nowT();for(let d=0;d<(+n||3);d++){const d0=dayStart(now)+d*DAY;const vals=dayEval(d0).map(x=>x.p);
       const w=bestWindows(vals,d0,now).reduce((m,x)=>!m||x.avg>m.avg?x:m,null);if(w)out.push({t:d0+w.b*H,b:w.b,e:w.e,avg:w.avg})}return J(out)},
     // độ sâu đáy dò được tại điểm này (null = xoá)

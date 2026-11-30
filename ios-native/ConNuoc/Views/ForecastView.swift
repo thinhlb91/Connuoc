@@ -50,7 +50,7 @@ struct ForecastView: View {
     private var welcome: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("🎣 Trợ lý câu cá").font(.largeTitle.bold()).foregroundStyle(Theme.text)
-            Text("Dự báo xác suất cá ăn theo giờ trong 7 ngày cho từng loài, kèm lý do và tầng nước – dựa trên thời tiết, thuỷ triều, mặt trăng, solunar và tập tính loài.")
+            Text("Dự báo chỉ số cá ăn theo giờ trong 7 ngày cho từng loài, kèm lý do và tầng nước – dựa trên thời tiết, thuỷ triều, mặt trăng, solunar và tập tính loài.")
                 .foregroundStyle(Theme.mute)
             Card(title: "1. Bạn câu ở đâu, câu loài gì?") {
                 Text(selectionText).foregroundStyle(Theme.mute).font(.subheadline)
@@ -96,7 +96,7 @@ struct ForecastView: View {
             moon(f)
             sun(f.sun)
             advice(f)
-            Text(f.online ? "Thời tiết & biển: Open-Meteo (mô hình toàn cầu). Mặt trời, mặt trăng, solunar, âm lịch tính tại máy. Xác suất cá ăn là ước tính dựa trên tập tính loài – dùng để tham khảo."
+            Text(f.online ? "Thời tiết & biển: Open-Meteo (mô hình toàn cầu). Mặt trời, mặt trăng, solunar, âm lịch tính tại máy. Chỉ số cá ăn là ước tính dựa trên tập tính loài, không phải xác suất câu được – dùng để so sánh giờ/ngày."
                  : "Ngoại tuyến: mặt trời, mặt trăng, solunar và con nước tính tại máy; thời tiết theo điều kiện bạn chọn ở trên.")
                 .font(.footnote).foregroundStyle(Theme.mute).padding(.horizontal, 4).padding(.bottom, 20)
         }
@@ -153,7 +153,7 @@ struct ForecastView: View {
                 .frame(width: 130, height: 130)
                 .animation(.easeOut(duration: 0.35), value: f.hero.p)
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(f.isToday ? "Xác suất cá ăn lúc này" : "Cao nhất \(Fmt.dayMonth(f.t)) (lúc \(Fmt.hm(f.heroTime)))")
+                    Text(f.isToday ? "Chỉ số cá ăn lúc này" : "Cao nhất \(Fmt.dayMonth(f.t)) (lúc \(Fmt.hm(f.heroTime)))")
                         .font(.subheadline).foregroundStyle(Theme.mute)
                     Text(f.isToday ? "Khung giờ đẹp nhất hôm nay" : "Khung giờ đẹp nhất trong ngày").font(.caption).foregroundStyle(Theme.mute)
                     if f.best.isEmpty {
@@ -449,7 +449,7 @@ struct ManualCard: View {
     let m: ManualCond
     var body: some View {
         Card(title: "Điều kiện lúc này (ngoại tuyến)") {
-            Text("Không lấy được thời tiết – chọn điều kiện bạn thấy để app tính xác suất cá ăn.").font(.caption).foregroundStyle(Theme.mute)
+            Text("Không lấy được thời tiết – chọn điều kiện bạn thấy để app tính chỉ số cá ăn.").font(.caption).foregroundStyle(Theme.mute)
             seg("Trời", \.sky, [("nang", "☀️ Nắng"), ("may", "⛅ Mây"), ("mua", "🌧️ Mưa"), ("giong", "⛈️ Dông")])
             seg("Gió", \.wind, [("lang", "Lặng"), ("nhe", "Nhẹ"), ("vua", "Vừa"), ("manh", "Mạnh")])
             seg("Áp suất", \.pres, [("giam", "↘ Giảm"), ("on", "→ Ổn định"), ("tang", "↗ Tăng")])

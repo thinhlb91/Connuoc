@@ -247,7 +247,7 @@ struct WaterInfoView: View {
                     }
                 }
                 if i.list.isEmpty {
-                    Text("Chưa có nguồn nào ghi nhận loài phù hợp loại nước này quanh đây. Nếu bạn câu được, hãy ghi pha bắt.").font(.caption).foregroundStyle(Theme.mute)
+                    Text("Chưa có nguồn nào ghi nhận loài phù hợp loại nước này quanh đây – chưa đủ dữ liệu, không có nghĩa là không có cá.").font(.caption).foregroundStyle(Theme.mute)
                 } else {
                     Text("**\(i.fresh)**/\(i.list.count) loài có ghi nhận trong 6 tháng · \(i.occ.records) bản ghi cá trong \(Fmt.num(i.R)) km").font(.caption).foregroundStyle(Theme.mute)
                     ForEach(i.list) { e in EvidenceRow(e: e) { fishInfo = e.key } }
