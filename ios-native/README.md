@@ -1,6 +1,6 @@
 # Con Nước – app iOS native (SwiftUI)
 
-App iOS viết bằng Swift/SwiftUI, **không** bọc trang web. Giao diện, bản đồ (MapKit), vị trí (CoreLocation), thông báo, ảnh, nhật ký đều là thành phần gốc của iOS.
+App iOS viết bằng Swift/SwiftUI, **không** bọc trang web. Giao diện, bản đồ (MapKit), vị trí (CoreLocation), thông báo, ảnh đều là thành phần gốc của iOS.
 
 **Toàn bộ logic** (mô hình dự báo, thuỷ triều KTTV, "ở đây có cá gì", vùng nước, ô nhiễm, độ mặn, dòng chảy, cộng đồng, ảnh loài) **dùng chung với bản web**: `src/build.py` ghép `src/headless.js` + nguyên các mô-đun web + `src/ios-engine.js` thành `ConNuoc/Resources/engine.js`. App chạy file này bằng **JavaScriptCore** (thư viện có sẵn của iOS, không phải WebView) ở chế độ "không giao diện":
 
@@ -12,10 +12,10 @@ App iOS viết bằng Swift/SwiftUI, **không** bọc trang web. Giao diện, b�
 
 | Thư mục | Nội dung |
 |---|---|
-| `ConNuoc/App` | `ConNuocApp` (tab chính), `AppState` (lựa chọn, vị trí, dự báo), `CatchStore` (nhật ký + ảnh) |
+| `ConNuoc/App` | `ConNuocApp` (4 tab: Dự báo · Bản đồ · Ống kính · Cẩm nang), `AppState` (lựa chọn, vị trí, dự báo) |
 | `ConNuoc/Engine` | `Engine` (JavaScriptCore, chạy trên hàng đợi riêng – không chặn giao diện), `Models` |
 | `ConNuoc/Services` | Open-Meteo, dữ liệu cộng đồng (Supabase, chỉ tải khi có bản mới), vị trí, thông báo |
-| `ConNuoc/Views` | Dự báo, Thiết lập, Chọn vị trí, Bản đồ (MapKit, gom cụm ~6.500 điểm), Nhật ký, Cẩm nang |
+| `ConNuoc/Views` | Dự báo, Thiết lập, Chọn vị trí, Bản đồ (MapKit, gom cụm ~6.500 điểm), Ống kính, Cẩm nang |
 | `project.yml` | cấu hình XcodeGen (sinh `ConNuoc.xcodeproj`) |
 
 Mã ứng dụng (bundle id) giữ nguyên `io.github.thinhlebaodn.connuoc` → bản native cập nhật thẳng lên app đã tạo trên App Store Connect.
@@ -25,11 +25,11 @@ Mã ứng dụng (bundle id) giữ nguyên `io.github.thinhlebaodn.connuoc` → 
 Cần: Mac có **Xcode 26** trở lên (App Store), [Homebrew](https://brew.sh), Apple ID (miễn phí là chạy được trên iPhone của bạn 7 ngày; tài khoản Apple Developer để chạy lâu dài và nộp App Store).
 
 ```bash
-git clone https://github.com/thinhlb91/Fishing.git
+git clone https://github.com/thinhlb91/Connuoc.git
 ```
 
 ```bash
-cd Fishing && git checkout main && git pull
+cd Connuoc && git checkout main && git pull
 ```
 
 ```bash
@@ -54,11 +54,10 @@ Script tự cài XcodeGen (nếu chưa có), sinh `ConNuoc.xcodeproj` từ `proj
 
 ## Tính năng
 
-- **Dự báo**: xác suất cá ăn theo giờ trong 7 ngày cho từng loài (lý do, tầng nước, giờ đẹp, kiểu ăn), chạm từng giờ để xem; thời tiết; mặt trời/mặt trăng/âm lịch/solunar; nhắc giờ cá ăn.
+- **Dự báo**: chỉ số cá ăn (0–100, không phải xác suất) theo giờ trong 7 ngày cho từng loài (lý do, tầng nước, giờ đẹp, kiểu ăn), chạm từng giờ để xem; thời tiết; mặt trời/mặt trăng/âm lịch/solunar; nhắc giờ cá ăn.
 - **Thuỷ triều**: mô hình Open-Meteo, tự dời giờ theo bản tin KTTV Quốc gia khi gần trạm; thẻ bản tin KTTV (nước lớn/ròng hôm nay và 3 ngày tới).
 - **Độ sâu đáy**: nhập độ sâu dò được → tầng nước theo mét, khoảng phao → lưỡi, tự chỉnh theo triều.
-- **Ở đây có cá gì?**: gộp nhật ký của bạn, iNaturalist (≤ 6 tháng & cũ hơn), GBIF/OBIS, khảo sát khoa học, lưu vực, thả cá tái tạo, pha bắt cộng đồng, điểm câu; tự nhận diện nơi câu (OSM) hoặc chọn tay; đánh dấu loài bạn câu được.
-- **Bản đồ (MapKit)**: ~6.500 điểm câu gom cụm, ảnh vệ tinh, lớp sông/kênh/hồ/ao (OpenFreeMap) – chạm để xem có cá gì, chất lượng nước, độ mặn, "có nên ăn"; bấm giữ để lần dòng chảy (thượng/hạ nguồn, nguồn ô nhiễm dọc dòng, ảnh hưởng triều); lớp ghi nhận cá, ô nhiễm & độ mặn, pha bắt cộng đồng 30 ngày.
-- **Nhật ký**: ảnh (thư viện / chụp), vị trí (GPS / ghim bản đồ), mồi, cách câu; chia sẻ lên bản đồ cộng đồng (vị trí làm mờ 1–5 km, đăng nhập ẩn danh), gỡ, xoá mọi bài đã chia sẻ; xuất JSON.
+- **Ở đây có cá gì?**: gộp iNaturalist (≤ 6 tháng & cũ hơn), GBIF/OBIS, khảo sát khoa học, lưu vực, thả cá tái tạo, pha bắt cộng đồng, điểm câu; tự nhận diện nơi câu (OSM) hoặc chọn tay; đánh dấu loài bạn câu được.
+- **Bản đồ (MapKit)**: ~6.500 điểm câu gom cụm, ảnh vệ tinh, lớp sông/kênh/hồ/ao (OpenFreeMap) – chạm để xem có cá gì, chất lượng nước, độ mặn, "có nên ăn"; bấm giữ để lần dòng chảy (thượng/hạ nguồn, nguồn ô nhiễm dọc dòng, ảnh hưởng triều); lớp ghi nhận cá, ô nhiễm & độ mặn.
 - **Cẩm nang**: loài cá (ảnh có ghi công tác giả, tập tính, tín hiệu cắn câu, tầng nước, mồi), kỹ thuật câu, quyền riêng tư.
-- **Mất mạng**: dự báo đã lưu ≤ 7 ngày cùng chỗ, dữ liệu KTTV/cộng đồng/vùng nước đã tải dùng lại.
+- **Mất mạng**: dự báo đã lưu ≤ 7 ngày cùng chỗ, dữ liệu KTTV/vùng nước đã tải dùng lại.
